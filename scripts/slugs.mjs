@@ -9,7 +9,7 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { leerJSON, escribirData, slugify, barrioDe } from './lib/datos.mjs';
+import { leerJSON, escribirData, slugify, barrioDe, leerBajas } from './lib/datos.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const data = leerJSON(path.join(ROOT, 'data.json'));
@@ -37,7 +37,9 @@ const vj = JSON.parse(readFileSync(path.join(ROOT, 'vercel.json'), 'utf8'));
 const fijos = [{ source: '/veterinarias-:barrio', destination: '/veterinarias/:barrio', permanent: true }];
 const fichas = [];
 for (const r of data) for (const v of r.slugs_anteriores || []) if (v !== r.slug && !todos.has(v)) fichas.push({ source: '/ficha/' + v, destination: '/ficha/' + r.slug, permanent: true });
-vj.redirects = [...fijos, ...fichas.sort((a, b) => a.source.localeCompare(b.source))];
+// Fichas dadas de baja: quien llega por el enlace viejo cae en la página de su barrio.
+const bajas = leerBajas(path.join(ROOT, 'sources', 'bajas.json')).filter((b) => !todos.has(b.slug)).map((b) => ({ source: '/ficha/' + b.slug, destination: b.redirige_a, permanent: true }));
+vj.redirects = [...fijos, ...bajas, ...fichas.sort((a, b) => a.source.localeCompare(b.source))];
 if (vj.redirects.length > 2000) throw new Error('Vercel admite hasta 2048 redirects: ' + vj.redirects.length);
 writeFileSync(path.join(ROOT, 'vercel.json'), JSON.stringify(vj, null, 2) + '\n');
 escribirData(path.join(ROOT, 'data.json'), data);

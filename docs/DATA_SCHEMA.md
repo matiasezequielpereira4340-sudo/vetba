@@ -112,6 +112,10 @@ Todos son opcionales. Los filtros y bloques asociados **solo aparecen si al meno
 
 Zonas de los partidos nuevos: General San Martín, Vicente López y San Isidro → `GBA Norte`; Tres de Febrero → `GBA Oeste` (definido en `scripts/lib/datos.mjs#ZONAS_PARTIDO`).
 
+### Bajas
+
+Si un lugar pide no figurar: borrar su línea de `data.json`, sumarlo a `sources/bajas.json` (`slug`, `nombre`, `placeId`, `redirige_a`, `fecha`, `motivo`) y correr `node scripts/slugs.mjs`. Así no vuelve al unir fuentes y su enlace viejo lleva a la página del barrio.
+
 ### Flujo de datos
 
 ```bash

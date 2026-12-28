@@ -10,6 +10,11 @@
       "permanent": true
     },
     {
+      "source": "/ficha/triton-vet-srl",
+      "destination": "/veterinarias/villa-maipu",
+      "permanent": true
+    },
+    {
       "source": "/ficha/amores-perros-peluqueria-canina-accesorios-vestimenta-envios-cortes-raza-154",
       "destination": "/ficha/amores-perros-peluqueria-canina-accesorios-vestimenta",
       "permanent": true
