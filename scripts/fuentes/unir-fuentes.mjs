@@ -85,7 +85,7 @@ for (const f of archivos.filter((f) => /^apify-.*\.json$/.test(f))) {
 let maxId = Math.max(...data.map((r) => r.id));
 const agregados = [], completados = [], dudosos = [];
 for (const c of candidatos) {
-  if (estaDeBaja(c, bajas)) { descartados.push(c.nombre + ': pidió la baja'); continue; }
+  if (estaDeBaja(c, bajas)) { descartados.push(c.nombre + ': dado de baja (sources/bajas.json)'); continue; }
   if (typeof c.lat !== 'number') { descartados.push(c.nombre + ': sin coordenadas'); continue; }
   const t = normalizarTelefono(c.telefono); if (t.valido) { c.telefono_e164 = t.e164; if (t.movil) c.celular = t.e164; }
   let match = null;

@@ -38,7 +38,7 @@ const fijos = [{ source: '/veterinarias-:barrio', destination: '/veterinarias/:b
 const fichas = [];
 for (const r of data) for (const v of r.slugs_anteriores || []) if (v !== r.slug && !todos.has(v)) fichas.push({ source: '/ficha/' + v, destination: '/ficha/' + r.slug, permanent: true });
 // Fichas dadas de baja: quien llega por el enlace viejo cae en la página de su barrio.
-const bajas = leerBajas(path.join(ROOT, 'sources', 'bajas.json')).filter((b) => !todos.has(b.slug)).map((b) => ({ source: '/ficha/' + b.slug, destination: b.redirige_a, permanent: true }));
+const bajas = leerBajas(path.join(ROOT, 'sources', 'bajas.json')).filter((b) => !todos.has(b.slug)).flatMap((b) => [b.slug, ...(b.slugs_anteriores || [])].map((v) => ({ source: '/ficha/' + v, destination: b.redirige_a, permanent: true })));
 vj.redirects = [...fijos, ...bajas, ...fichas.sort((a, b) => a.source.localeCompare(b.source))];
 if (vj.redirects.length > 2000) throw new Error('Vercel admite hasta 2048 redirects: ' + vj.redirects.length);
 writeFileSync(path.join(ROOT, 'vercel.json'), JSON.stringify(vj, null, 2) + '\n');

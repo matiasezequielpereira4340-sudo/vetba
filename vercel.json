@@ -15,6 +15,36 @@
       "permanent": true
     },
     {
+      "source": "/ficha/chinfield-s-a",
+      "destination": "/veterinarias/munro",
+      "permanent": true
+    },
+    {
+      "source": "/ficha/happy-pet-accesorios-venta-mayorista-de-productos-para",
+      "destination": "/veterinarias/chacarita",
+      "permanent": true
+    },
+    {
+      "source": "/ficha/happy-pet-accesorios-venta-mayorista-de-productos-para-mascotas",
+      "destination": "/veterinarias/chacarita",
+      "permanent": true
+    },
+    {
+      "source": "/ficha/distribuidora-carapachay",
+      "destination": "/veterinarias/villa-adelina-vicente-lopez",
+      "permanent": true
+    },
+    {
+      "source": "/ficha/laboratorio-dr-rapela",
+      "destination": "/veterinarias/flores",
+      "permanent": true
+    },
+    {
+      "source": "/ficha/laboratorio-dr-rapela-67",
+      "destination": "/veterinarias/flores",
+      "permanent": true
+    },
+    {
       "source": "/ficha/amores-perros-peluqueria-canina-accesorios-vestimenta-envios-cortes-raza-154",
       "destination": "/ficha/amores-perros-peluqueria-canina-accesorios-vestimenta",
       "permanent": true
@@ -310,11 +340,6 @@
       "permanent": true
     },
     {
-      "source": "/ficha/happy-pet-accesorios-venta-mayorista-de-productos-para-mascotas",
-      "destination": "/ficha/happy-pet-accesorios-venta-mayorista-de-productos-para",
-      "permanent": true
-    },
-    {
       "source": "/ficha/hernan-porfirio-4",
       "destination": "/ficha/hernan-porfirio",
       "permanent": true
@@ -357,11 +382,6 @@
     {
       "source": "/ficha/la-quinta-pata-14",
       "destination": "/ficha/la-quinta-pata",
-      "permanent": true
-    },
-    {
-      "source": "/ficha/laboratorio-dr-rapela-67",
-      "destination": "/ficha/laboratorio-dr-rapela",
       "permanent": true
     },
     {

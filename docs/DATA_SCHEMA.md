@@ -114,7 +114,7 @@ Zonas de los partidos nuevos: General San Martín, Vicente López y San Isidro �
 
 ### Bajas
 
-Si un lugar pide no figurar: borrar su línea de `data.json`, sumarlo a `sources/bajas.json` (`slug`, `nombre`, `placeId`, `redirige_a`, `fecha`, `motivo`) y correr `node scripts/slugs.mjs`. Así no vuelve al unir fuentes y su enlace viejo lleva a la página del barrio.
+Si un lugar pide no figurar o no atiende al público: borrar su línea de `data.json`, sumarlo a `sources/bajas.json` (`slug`, `slugs_anteriores`, `nombre`, `placeId` u `osm_id`, `redirige_a`, `fecha`, `motivo`) y correr `node scripts/slugs.mjs`. Así no vuelve al unir fuentes y su enlace viejo lleva a la página del barrio.
 
 ### Flujo de datos
 
