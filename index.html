@@ -6,7 +6,7 @@
 <title>VetBA — Veterinarias, urgencias 24 h y pet shops en CABA y GBA</title>
 <meta name="description" content="Directorio gratuito de veterinarias, urgencias 24 horas, peluquerías caninas, pet shops y laboratorios en CABA y GBA. Mirá quién está abierto ahora, llamá o pedí cómo llegar.">
 <link rel="canonical" href="https://www.vetba.com.ar/">
-<meta name="theme-color" content="#0E7490">
+<meta name="theme-color" content="#071522">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="VetBA">
 <meta property="og:locale" content="es_AR">
@@ -23,352 +23,227 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preload" href="data.json" as="fetch" crossorigin>
+<link rel="preload" href="/assets/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/data.json" as="fetch" crossorigin>
+<link rel="stylesheet" href="/assets/vetba.css">
+<link rel="stylesheet" href="/assets/portada.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"VetBA","url":"https://www.vetba.com.ar/","inLanguage":"es-AR","description":"Directorio de veterinarias, urgencias 24 horas, peluquerías, pet shops y laboratorios de CABA y GBA."}</script>
-<style>
-:root{
-  --brand:#0E7490;--brand-2:#0891B2;--brand-soft:#ECFEFF;--ink:#0F172A;--ink-2:#334155;--mute:#64748B;
-  --bg:#F8FAFC;--card:#FFFFFF;--line:#E2E8F0;--ok:#047857;--ok-bg:#ECFDF5;--warn:#B45309;--warn-bg:#FFFBEB;
-  --bad:#B91C1C;--bad-bg:#FEF2F2;--urg:#DC2626;--urg-2:#B91C1C;--wa:#128C7E;--gold:#B7791F;
-  --r:14px;--shadow:0 1px 2px rgba(15,23,42,.06),0 4px 16px rgba(15,23,42,.06);
-}
-*{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
-body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.5;padding-bottom:84px}
-@media(min-width:900px){body{padding-bottom:0}}
-a{color:var(--brand)}
-img{max-width:100%;height:auto}
-button,input,select{font:inherit}
-.wrap{max-width:1180px;margin:0 auto;padding:0 16px}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.ico{width:20px;height:20px;flex:none;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-[hidden]{display:none!important}
-
-/* header */
-.top{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.96);backdrop-filter:saturate(1.4) blur(8px);border-bottom:1px solid var(--line)}
-.top .wrap{display:flex;align-items:center;gap:12px;min-height:60px}
-.logo{display:flex;align-items:center;gap:8px;font-weight:800;font-size:20px;color:var(--ink);text-decoration:none;letter-spacing:-.3px}
-.logo svg{width:30px;height:30px}
-.nav{display:none;gap:4px;margin-left:auto}
-.nav a{padding:10px 12px;border-radius:10px;color:var(--ink-2);text-decoration:none;font-weight:600;font-size:15px}
-.nav a:hover{background:var(--brand-soft);color:var(--brand)}
-.menu-btn{margin-left:auto;min-width:44px;min-height:44px;border:1px solid var(--line);background:#fff;border-radius:10px;display:grid;place-items:center;cursor:pointer}
-.mnav{display:none;border-top:1px solid var(--line);padding:8px 16px 14px}
-.mnav.open{display:grid}
-.mnav a{padding:12px 4px;min-height:44px;color:var(--ink);text-decoration:none;font-weight:600;border-bottom:1px solid var(--line)}
-@media(min-width:900px){.nav{display:flex}.menu-btn,.mnav{display:none!important}}
-
-/* hero */
-.hero{background:linear-gradient(160deg,#0E7490 0%,#0891B2 55%,#06B6D4 100%);color:#fff;padding:28px 0 26px}
-.hero h1{font-size:clamp(26px,6.4vw,44px);line-height:1.12;margin:0 0 10px;letter-spacing:-.6px}
-.hero p.lead{margin:0 0 18px;font-size:clamp(15px,3.8vw,18px);opacity:.95;max-width:62ch}
-.search{display:flex;background:#fff;border-radius:14px;padding:5px;gap:6px;box-shadow:0 10px 30px rgba(2,6,23,.18);max-width:680px}
-.search input{flex:1;border:0;outline:0;padding:10px 12px;font-size:16px;min-width:0;color:var(--ink);border-radius:10px}
-.search button{border:0;background:var(--ink);color:#fff;font-weight:700;padding:0 18px;min-height:46px;border-radius:10px;cursor:pointer}
-.hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
-.btn-urg{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--urg);color:#fff;border:0;font-weight:800;font-size:16px;padding:12px 18px;min-height:52px;border-radius:14px;cursor:pointer;box-shadow:0 6px 18px rgba(220,38,38,.35);text-decoration:none}
-.btn-urg:hover{background:var(--urg-2)}
-.btn-ghost{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.35);font-weight:700;padding:12px 16px;min-height:52px;border-radius:14px;text-decoration:none}
-.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:20px;max-width:680px}
-@media(min-width:640px){.stats{grid-template-columns:repeat(4,1fr)}}
-.stat{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.22);border-radius:12px;padding:10px 12px}
-.stat b{display:block;font-size:22px;line-height:1.1}
-.stat span{font-size:12.5px;opacity:.92}
-.stats-note{font-size:12px;opacity:.85;margin:8px 0 0}
-
-/* urgencia fija mobile */
-@media(max-width:899px){.hero-actions .btn-urg{display:none}}
-.urg-fab{position:fixed;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));z-index:50;display:flex;width:auto;min-height:58px;font-size:17px}
-@media(min-width:900px){.urg-fab{display:none}}
-
-/* secciones */
-section{padding:28px 0}
-h2{font-size:clamp(21px,5vw,28px);margin:0 0 6px;letter-spacing:-.3px}
-.sub{color:var(--mute);margin:0 0 16px}
-.state{background:var(--card);border:1px dashed var(--line);border-radius:var(--r);padding:20px;text-align:center;color:var(--mute)}
-.state.err{border-color:#FECACA;background:var(--bad-bg);color:var(--bad)}
-.state button{margin-top:10px}
-
-/* destacadas */
-.feat{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(260px,82%);gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}
-@media(min-width:700px){.feat{grid-auto-columns:minmax(260px,1fr)}}
-.feat>*{scroll-snap-align:start}
-
-/* filtros */
-.filters{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px;box-shadow:var(--shadow)}
-@media(min-width:900px){.filters{position:sticky;top:60px;z-index:20}}
-.f-row{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
-.f-row::-webkit-scrollbar{display:none}
-.chip{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink-2);font-weight:600;font-size:14px;cursor:pointer;white-space:nowrap}
-.chip[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff}
-.chip.urg[aria-pressed="true"]{background:var(--urg);border-color:var(--urg)}
-.f-more{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
-@media(min-width:900px){.f-more{grid-template-columns:repeat(6,1fr)}}
-.f-more select{width:100%;min-height:44px;border:1px solid var(--line);border-radius:10px;padding:0 10px;background:#fff;color:var(--ink);font-size:14px}
-.f-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:14px 0 10px;flex-wrap:wrap}
-.count{font-weight:700;color:var(--ink-2)}
-.seg{display:inline-flex;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
-.seg button{border:0;background:#fff;min-height:44px;padding:0 16px;font-weight:700;color:var(--ink-2);cursor:pointer}
-.seg button[aria-pressed="true"]{background:var(--ink);color:#fff}
-@media(min-width:900px){.seg.views{display:none}}
-.linkbtn{background:none;border:0;color:var(--brand);font-weight:700;cursor:pointer;min-height:44px;padding:0 6px}
-
-/* layout lista + mapa */
-.layout{display:block}
-@media(min-width:900px){.layout{display:grid;grid-template-columns:minmax(0,1fr) 440px;gap:18px;align-items:start}}
-#mapWrap{display:none;height:70vh;min-height:380px;border-radius:var(--r);overflow:hidden;border:1px solid var(--line);background:#E5E7EB;position:relative}
-#mapWrap.on{display:block}
-@media(min-width:900px){#mapWrap{display:block;position:sticky;top:200px;height:calc(100vh - 220px)}#list.off{display:block!important}}
-#map{position:absolute;inset:0}
-.legend{position:absolute;z-index:500;left:8px;bottom:8px;background:#fff;border-radius:10px;padding:6px 10px;font-size:12px;box-shadow:var(--shadow);display:flex;flex-wrap:wrap;gap:8px;max-width:calc(100% - 16px)}
-.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:4px;vertical-align:-1px}
-
-/* tarjetas */
-.cards{display:grid;gap:12px}
-@media(min-width:640px) and (max-width:899px){.cards{grid-template-columns:1fr 1fr}}
-.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:6px}
-.card.pro{border-color:#F6E05E;box-shadow:0 0 0 1px #F6E05E,var(--shadow)}
-.card h3{margin:0;font-size:17px;line-height:1.3}
-.card h3 button{all:unset;cursor:pointer;color:var(--ink)}
-.card h3 button:hover,.card h3 button:focus-visible{color:var(--brand);text-decoration:underline}
-.meta{font-size:14px;color:var(--ink-2)}
-.meta.mute{color:var(--mute)}
-.tags{display:flex;flex-wrap:wrap;gap:6px}
-.tag{font-size:12px;font-weight:700;border-radius:999px;padding:3px 9px;background:#F1F5F9;color:var(--ink-2);border:1px solid var(--line)}
-.tag.t-veterinaria{background:#ECFEFF;color:#0E7490;border-color:#CFFAFE}
-.tag.t-peluqueria{background:#FDF2F8;color:#9D174D;border-color:#FBCFE8}
-.tag.t-petshop{background:#FFF7ED;color:#9A3412;border-color:#FED7AA}
-.tag.t-laboratorio{background:#F5F3FF;color:#5B21B6;border-color:#DDD6FE}
-.tag.ver{background:#FFFBEB;color:var(--gold);border-color:#FDE68A}
-.st{font-size:12.5px;font-weight:700;border-radius:999px;padding:3px 9px}
-.st.abierto{background:var(--ok-bg);color:var(--ok)}
-.st.cerrado{background:var(--bad-bg);color:var(--bad)}
-.st.desconocido{background:#F1F5F9;color:var(--mute)}
-.rating{font-weight:700;color:var(--ink)}
-.rating small{font-weight:500;color:var(--mute)}
-.acts{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:8px;margin-top:6px}
-.b{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 12px;border-radius:12px;font-weight:700;font-size:14px;text-decoration:none;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
-.b.call{background:var(--brand);border-color:var(--brand);color:#fff}
-.b.wa{background:var(--wa);border-color:var(--wa);color:#fff}
-.b.dark{background:var(--ink);border-color:var(--ink);color:#fff}
-.b.big{min-height:56px;font-size:16px;border-radius:14px}
-.more{display:flex;justify-content:center;margin-top:14px}
-
-/* bloques */
-.grid3{display:grid;gap:12px}
-@media(min-width:760px){.grid3{grid-template-columns:repeat(3,1fr)}}
-.box{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px;box-shadow:var(--shadow)}
-.plan{display:flex;flex-direction:column;gap:10px;position:relative}
-.plan.pop{border:2px solid var(--brand)}
-.plan .price{font-size:30px;font-weight:800}
-.plan .price small{font-size:15px;color:var(--mute);font-weight:600}
-.plan ul{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:14.5px}
-.plan li{padding-left:24px;position:relative}
-.plan li:before{content:"";position:absolute;left:2px;top:6px;width:12px;height:7px;border-left:2.5px solid var(--ok);border-bottom:2.5px solid var(--ok);transform:rotate(-45deg)}
-.plan .pill{position:absolute;top:-12px;left:18px;background:var(--brand);color:#fff;font-size:12px;font-weight:800;padding:3px 10px;border-radius:999px}
-.plan .b{margin-top:auto}
-.ad{display:flex;flex-direction:column;gap:10px;background:linear-gradient(135deg,#0F172A,#1E293B);color:#fff;border-radius:var(--r);padding:20px}
-.ad p{margin:0;opacity:.9}
-@media(min-width:760px){.ad{flex-direction:row;align-items:center;justify-content:space-between}}
-.reco{display:flex;flex-direction:column;gap:10px;background:var(--ok-bg);border:1px solid #A7F3D0;border-radius:var(--r);padding:18px}
-@media(min-width:760px){.reco{flex-direction:row;align-items:center;justify-content:space-between}}
-.reco p{margin:0;color:var(--ink-2)}
-
-/* footer */
-footer{background:#0F172A;color:#CBD5E1;padding:30px 0 20px;margin-top:20px}
-footer a{color:#E2E8F0;text-decoration:none}
-footer a:hover{text-decoration:underline}
-.f-grid{display:grid;gap:22px}
-@media(min-width:760px){.f-grid{grid-template-columns:2fr 1fr 1fr 1fr}}
-footer h4{color:#fff;margin:0 0 8px;font-size:15px}
-footer ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
-footer li a{display:inline-block;padding:6px 0}
-.social{display:flex;gap:8px;margin-top:10px}
-.social a{width:44px;height:44px;border-radius:12px;background:#1E293B;display:grid;place-items:center}
-.f-bottom{border-top:1px solid #1E293B;margin-top:22px;padding-top:14px;font-size:13px;color:#94A3B8}
-.barrios-links{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:13.5px}
-
-/* modales */
-dialog{border:0;padding:0;border-radius:18px;width:min(640px,100% - 16px);max-height:calc(100% - 16px);box-shadow:0 30px 80px rgba(2,6,23,.4)}
-dialog::backdrop{background:rgba(15,23,42,.55)}
-dialog.full{width:100%;max-width:100%;height:100%;max-height:100%;border-radius:0;margin:0}
-@media(min-width:760px){dialog.full{width:min(760px,100% - 32px);height:auto;max-height:calc(100% - 32px);border-radius:18px;margin:auto}}
-.dlg-head{position:sticky;top:0;background:#fff;display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid var(--line);z-index:2}
-.dlg-head h2{font-size:18px;margin:0;flex:1}
-.dlg-x{min-width:44px;min-height:44px;border:1px solid var(--line);border-radius:12px;background:#fff;cursor:pointer;font-size:22px;line-height:1}
-.dlg-body{padding:14px 16px 20px;display:grid;gap:12px}
-.dlg-body h3{margin:6px 0 0;font-size:15px}
-.kv{display:grid;gap:4px;font-size:15px}
-.note{font-size:13px;color:var(--mute)}
-.alert{background:var(--warn-bg);color:var(--warn);border:1px solid #FDE68A;border-radius:12px;padding:10px 12px;font-weight:600;font-size:14px}
-.urg-head{background:var(--urg);color:#fff;border-bottom:0}
-.urg-head h2{color:#fff}
-.urg-head .dlg-x{background:rgba(255,255,255,.15);border-color:rgba(255,255,255,.4);color:#fff}
-.loc-row{display:flex;gap:8px;flex-wrap:wrap}
-.loc-row select{flex:1;min-width:180px;min-height:48px;border:1px solid var(--line);border-radius:12px;padding:0 10px;background:#fff;font-size:15px}
-.urg-card .acts{grid-template-columns:repeat(auto-fit,minmax(90px,1fr))}
-.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
-.gal img{border-radius:10px;aspect-ratio:1;object-fit:cover;width:100%}
-.prices{width:100%;border-collapse:collapse;font-size:15px}
-.prices td{padding:7px 0;border-bottom:1px solid var(--line)}
-.prices td:last-child{text-align:right;font-weight:700}
-.flash{animation:flash 1.6s ease 2}
-@keyframes flash{50%{box-shadow:0 0 0 6px rgba(14,116,144,.35)}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.flash{animation:none}}
-</style>
 </head>
 <body>
-
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
   <symbol id="i-wa" viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8v.5z"/></symbol>
   <symbol id="i-nav" viewBox="0 0 24 24"><polygon points="3 11 22 2 13 21 11 13 3 11"/></symbol>
   <symbol id="i-pin" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></symbol>
-  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12" y2="17"/></symbol>
-  <symbol id="i-menu" viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><line x1="3" y1="8" x2="21" y2="8"/><line x1="3" y1="16" x2="21" y2="16"/></symbol>
   <symbol id="i-mail" viewBox="0 0 24 24"><path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/><polyline points="22,6 12,13 2,6"/></symbol>
   <symbol id="i-ig" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><line x1="17.5" y1="6.5" x2="17.5" y2="6.5"/></symbol>
   <symbol id="i-fb" viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></symbol>
-  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></symbol>
+  <symbol id="i-lupa" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></symbol>
 </svg>
 
 <header class="top">
   <div class="wrap">
     <a class="logo" href="/" aria-label="VetBA, inicio">
-      <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#0E7490"/><g fill="#fff"><ellipse cx="22" cy="24" rx="5" ry="6.5"/><ellipse cx="42" cy="24" rx="5" ry="6.5"/><ellipse cx="13" cy="35" rx="4.3" ry="5.5"/><ellipse cx="51" cy="35" rx="4.3" ry="5.5"/><path d="M32 33c-8 0-14 9-14 14 0 4 3 6 7 6 3 0 4.5-1.5 7-1.5s4 1.5 7 1.5c4 0 7-2 7-6 0-5-6-14-14-14z"/></g></svg>
+      <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="18" fill="#4FD8CB"/><g fill="#071522"><ellipse cx="22" cy="24" rx="5" ry="6.5"/><ellipse cx="42" cy="24" rx="5" ry="6.5"/><ellipse cx="13" cy="35" rx="4.3" ry="5.5"/><ellipse cx="51" cy="35" rx="4.3" ry="5.5"/><path d="M32 33c-8 0-14 9-14 14 0 4 3 6 7 6 3 0 4.5-1.5 7-1.5s4 1.5 7 1.5c4 0 7-2 7-6 0-5-6-14-14-14z"/></g></svg>
       VetBA
     </a>
     <nav class="nav" aria-label="Principal">
       <a href="#directorio">Buscar</a>
-      <a href="#directorio" data-view-map>Mapa</a>
-      <a href="/recordatorios.html">Recordatorios de vacunas</a>
-      <a href="#planes">Planes</a>
-      <a href="#contacto">Contacto</a>
+      <a href="#ciudad">Quién abre a cada hora</a>
+      <a href="/recordatorios">Vacunas</a>
+      <a href="#planes">Para profesionales</a>
+      <button class="b urg" type="button" data-urgencia>Tengo una urgencia</button>
     </nav>
     <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mnav" aria-label="Abrir menú"><svg class="ico"><use href="#i-menu"/></svg></button>
   </div>
-  <nav class="mnav" id="mnav" aria-label="Menú móvil">
-    <a href="#directorio">Buscar veterinarias</a>
-    <a href="#directorio" data-view-map>Ver mapa</a>
-    <a href="/recordatorios.html">Recordatorios de vacunas (gratis)</a>
-    <a href="#planes">Planes para profesionales</a>
+  <nav class="mnav" id="mnav" aria-label="Menú del celular">
+    <a href="#directorio">Buscar en el directorio</a>
+    <a href="#ciudad">Quién abre a cada hora</a>
+    <a href="/veterinarias">Veterinarias por barrio</a>
+    <a href="/recordatorios">Recordatorio de vacunas</a>
+    <a href="#planes">Para profesionales</a>
     <a href="#contacto">Contacto</a>
   </nav>
 </header>
 
 <main>
 <section class="hero" aria-labelledby="h1">
-  <div class="wrap">
-    <h1 id="h1">Veterinarias, urgencias 24&nbsp;h y servicios para tu mascota en CABA y GBA</h1>
-    <p class="lead">Mirá quién está abierto ahora, llamá en un toque o pedí cómo llegar. Gratis para dueños de mascotas.</p>
-    <form class="search" role="search" id="heroForm">
-      <label class="sr" for="heroQ">Buscar</label>
-      <input id="heroQ" type="search" placeholder="Nombre, barrio o dirección" autocomplete="off" enterkeyhint="search">
-      <button type="submit">Buscar</button>
+  <div class="hero-media" id="heroMedia" data-video="portada">
+    <picture><source media="(max-width:700px)" srcset="/media/portada-m.webp"><img src="/media/portada.webp" alt="" width="1920" height="1280" fetchpriority="high"></picture>
+  </div>
+  <div class="wrap hero-in">
+    <h1 id="h1">¿Quién atiende a tu mascota ahora?</h1>
+    <p class="lead">Veterinarias, urgencias 24 h, peluquerías y pet shops de CABA y GBA, con teléfono y cómo llegar.</p>
+    <form class="search" role="search" id="heroForm" autocomplete="off">
+      <svg class="ico" aria-hidden="true"><use href="#i-lupa"/></svg>
+      <label class="sr" for="heroQ">Buscar por barrio, nombre o dirección</label>
+      <input id="heroQ" type="search" placeholder="Barrio, nombre o calle" enterkeyhint="search" role="combobox" aria-expanded="false" aria-controls="sug" aria-autocomplete="list">
+      <button class="b pri" type="submit">Buscar</button>
+      <ul id="sug" class="sug" role="listbox" aria-label="Sugerencias" hidden></ul>
     </form>
-    <div class="hero-actions">
-      <button class="btn-urg" type="button" data-urgencia><svg class="ico"><use href="#i-alert"/></svg>Urgencia: veterinaria abierta ahora</button>
-      <a class="btn-ghost" href="/recordatorios.html"><svg class="ico"><use href="#i-cal"/></svg>Recordatorio de vacunas</a>
-    </div>
-    <div class="stats" id="stats" aria-live="polite">
-      <div class="stat"><b data-stat="total">—</b><span>lugares en el directorio</span></div>
-      <div class="stat"><b data-stat="h24">—</b><span>atienden 24 horas</span></div>
-      <div class="stat"><b data-stat="barrios">—</b><span>barrios y localidades</span></div>
-      <div class="stat"><b data-stat="rating">—</b><span>calificación promedio en Google</span></div>
-    </div>
+    <button class="b big urg hero-urg" type="button" data-urgencia>Tengo una urgencia</button>
+    <p class="vivo" id="vivo" aria-live="polite"></p>
   </div>
 </section>
 
-<section id="destacadas" aria-labelledby="h-dest">
-  <div class="wrap">
-    <h2 id="h-dest">Veterinarias destacadas</h2>
-    <p class="sub" id="destSub">Cargando…</p>
-    <div id="destBox"><div class="state">Cargando veterinarias destacadas…</div></div>
+<section class="guardia" aria-labelledby="h-guardia">
+  <div class="wrap guardia-in">
+    <div class="guardia-txt">
+      <h2 id="h-guardia">Si es una urgencia, empezá por acá</h2>
+      <p class="lead">Elegí dónde estás y te mostramos primero las más cercanas. Solo aparecen las que tienen un horario publicado.</p>
+      <div class="guardia-form">
+        <button class="b big urg" type="button" id="gGeo"><svg class="ico"><use href="#i-pin"/></svg>Usar mi ubicación</button>
+        <label class="sr" for="gBarrio">Elegí tu barrio</label>
+        <select id="gBarrio" class="sel"><option value="">Elegir mi barrio</option></select>
+      </div>
+      <ul class="antes">
+        <li><b>Llamá primero.</b> Confirmá que puedan recibirte y avisá qué pasó.</li>
+        <li><b>Si no respira, convulsiona o sangra mucho,</b> salí hacia la más cercana y llamá en el camino.</li>
+        <li><b>Llevá</b> la libreta sanitaria y el envase de lo que haya comido o tomado.</li>
+      </ul>
+    </div>
+    <div class="guardia-lista" id="gLista" aria-live="polite"><div class="state">Cargando guardias…</div></div>
   </div>
 </section>
 
-<section id="directorio" aria-labelledby="h-dir" style="padding-top:8px">
+<section class="ciudad" id="ciudad" aria-labelledby="h-ciudad">
   <div class="wrap">
-    <h2 id="h-dir">Buscá en el directorio</h2>
-    <p class="sub">Filtrá por tipo, zona y servicio. Los horarios se calculan con la hora de Argentina.</p>
+    <div class="ciudad-cab">
+      <h2 id="h-ciudad">Mové la hora y mirá qué queda abierto</h2>
+      <p class="lead">Cada punto es una veterinaria. Las encendidas atienden a esa hora, según el horario que publican.</p>
+    </div>
+    <div class="ciudad-mapa">
+      <canvas id="noche" role="img" aria-label="Mapa de CABA y alrededores con las veterinarias abiertas a la hora elegida"></canvas>
+      <div class="ciudad-num"><b id="cNum">0</b><span id="cTxt">veterinarias abiertas</span></div>
+      <button class="b ciudad-pick" id="cPick" type="button" hidden></button>
+    </div>
+    <div class="ciudad-ctl">
+      <div class="seg" role="group" aria-label="Día">
+        <button type="button" data-dia="hoy" aria-pressed="true">Hoy</button>
+        <button type="button" data-dia="6" aria-pressed="false">Sábado</button>
+        <button type="button" data-dia="0" aria-pressed="false">Domingo</button>
+      </div>
+      <label class="rango"><span id="cHora">00:00</span><span class="sr">Hora del día</span><input id="cRango" type="range" min="0" max="1425" step="15" value="0"></label>
+    </div>
+    <p class="note" id="cNota"></p>
+  </div>
+</section>
+
+<section class="que" aria-labelledby="h-que">
+  <div class="wrap">
+    <h2 id="h-que">¿Qué necesita?</h2>
+    <div class="que-grid" id="que"></div>
+  </div>
+</section>
+
+<section aria-labelledby="h-dest">
+  <div class="wrap">
+    <div class="fila-cab">
+      <div><h2 id="h-dest">Las mejor calificadas en Google</h2><p class="lead" id="destSub">Con teléfono y horario publicado.</p></div>
+      <div class="seg" role="group" aria-label="Rubro" id="destSeg"></div>
+    </div>
+    <div class="feat" id="destBox"><div class="state">Cargando…</div></div>
+  </div>
+</section>
+
+<section id="directorio" aria-labelledby="h-dir">
+  <div class="wrap">
+    <h2 id="h-dir">Buscá en todo el directorio</h2>
     <div class="filters" id="filters">
       <div class="f-row" role="group" aria-label="Filtros rápidos">
         <button class="chip" type="button" aria-pressed="false" data-f="abierto">Abierto ahora</button>
-        <button class="chip urg" type="button" aria-pressed="false" data-f="h24">24 horas</button>
         <button class="chip" type="button" aria-pressed="false" data-f="cerca">Cerca mío</button>
+        <button class="chip" type="button" aria-pressed="false" data-f="h24">Veterinarias 24 h</button>
         <span id="tipoChips" style="display:contents"></span>
       </div>
       <div class="f-more">
-        <select id="fZona" aria-label="Zona"><option value="">Todas las zonas</option></select>
-        <select id="fPartido" aria-label="Partido" hidden><option value="">Todos los partidos</option></select>
-        <select id="fBarrio" aria-label="Barrio o localidad"><option value="">Todos los barrios</option></select>
-        <select id="fServicio" aria-label="Servicio"><option value="">Cualquier servicio</option></select>
-        <select id="fEspecialidad" aria-label="Especialidad" hidden><option value="">Especialidad</option></select>
-        <select id="fPago" aria-label="Medio de pago" hidden><option value="">Medio de pago</option></select>
-        <select id="fExtra" aria-label="Más filtros" hidden><option value="">Más filtros</option></select>
+        <select class="sel" id="fZona" aria-label="Zona"><option value="">Zona</option></select>
+        <select class="sel" id="fPartido" aria-label="Partido" hidden><option value="">Partido</option></select>
+        <select class="sel" id="fBarrio" aria-label="Barrio o localidad"><option value="">Barrio</option></select>
+        <select class="sel" id="fServicio" aria-label="Servicio"><option value="">Servicio</option></select>
+        <select class="sel" id="fEspecialidad" aria-label="Especialidad" hidden><option value="">Especialidad</option></select>
+        <select class="sel" id="fPago" aria-label="Medio de pago" hidden><option value="">Medio de pago</option></select>
+        <select class="sel" id="fExtra" aria-label="Más filtros" hidden><option value="">Más filtros</option></select>
       </div>
     </div>
     <div class="f-bar">
       <span class="count" id="count" aria-live="polite">Cargando…</span>
-      <span>
-        <button class="linkbtn" type="button" id="clearF" hidden>Limpiar filtros</button>
-        <span class="seg views" role="group" aria-label="Vista">
-          <button type="button" aria-pressed="true" data-view="lista">Lista</button>
-          <button type="button" aria-pressed="false" data-view="mapa">Mapa</button>
-        </span>
+      <button class="linkbtn" type="button" id="clearF" hidden>Limpiar filtros</button>
+      <span class="seg views" role="group" aria-label="Vista">
+        <button type="button" aria-pressed="true" data-view="lista">Lista</button>
+        <button type="button" aria-pressed="false" data-view="mapa">Mapa</button>
       </span>
     </div>
     <div class="layout">
       <div id="list">
         <div class="cards" id="cards"><div class="state">Cargando directorio…</div></div>
-        <div class="more"><button class="b dark" type="button" id="moreBtn" hidden>Mostrar más</button></div>
+        <div class="more"><button class="b" type="button" id="moreBtn" hidden>Mostrar más</button></div>
       </div>
-      <div id="mapWrap" aria-label="Mapa de resultados">
-        <div id="map"></div>
-        <div class="legend" id="legend"></div>
-      </div>
+      <div id="mapWrap" aria-label="Mapa de resultados"><div id="map"></div><div class="legend" id="legend"></div></div>
     </div>
   </div>
 </section>
 
-<section aria-labelledby="h-reco" style="padding-top:8px">
-  <div class="wrap">
-    <div class="reco">
-      <div>
-        <h2 id="h-reco" style="font-size:20px">Recordatorio de vacunas gratis</h2>
-        <p>Cargá la última antirrábica, desparasitación y vacuna de tu mascota y agendá las próximas en Google Calendar o en tu celular. Sin registrarte.</p>
-      </div>
-      <a class="b dark big" href="/recordatorios.html">Armar mi recordatorio</a>
+<section class="vacunas" aria-labelledby="h-reco">
+  <div class="wrap vacunas-in">
+    <div class="vacunas-foto"><picture><source media="(max-width:700px)" srcset="/media/vacunas-m.webp"><img src="/media/vacunas.webp" alt="" loading="lazy" width="1400" height="1000"></picture></div>
+    <div class="vacunas-txt">
+      <h2 id="h-reco">Que no se te pase la próxima vacuna</h2>
+      <p class="lead">Poné cuándo fue la última antirrábica y te decimos cuándo toca la que sigue.</p>
+      <form class="vac-form" id="vacForm">
+        <label for="vacFecha">Última antirrábica</label>
+        <div><input class="sel" id="vacFecha" type="date" required><button class="b pri" type="submit">Calcular</button></div>
+      </form>
+      <p class="vac-res" id="vacRes" aria-live="polite" hidden></p>
+      <p><a href="/recordatorios">Armar el recordatorio completo</a>, con desparasitación y aviso en tu calendario. Es gratis y sin registrarte.</p>
     </div>
   </div>
 </section>
 
-<section id="profesionales" aria-labelledby="h-pro">
+<section class="barrios" aria-labelledby="h-barrios">
   <div class="wrap">
-    <h2 id="h-pro">¿Tenés una veterinaria, peluquería o pet shop?</h2>
-    <p class="sub">Tu ficha puede ya estar en VetBA. Reclamala gratis para corregir datos, o pasate a un plan para destacarte en tu zona.</p>
+    <div class="fila-cab">
+      <h2 id="h-barrios">Buscá por tu zona</h2>
+      <div class="seg" role="group" aria-label="Zona" id="zonaSeg"></div>
+    </div>
+    <div class="links" id="zonaBarrios"></div>
+    <p style="margin-top:20px"><a href="/veterinarias">Ver todos los barrios y partidos</a></p>
   </div>
 </section>
 
-<section id="planes" aria-labelledby="h-planes" style="padding-top:0">
+<section class="pro" id="profesionales" aria-labelledby="h-pro">
+  <div class="pro-media" id="proMedia" data-video="profesionales"><picture><source media="(max-width:700px)" srcset="/media/profesionales-m.webp"><img src="/media/profesionales.webp" alt="" loading="lazy" width="1920" height="1080"></picture></div>
+  <div class="wrap pro-in">
+    <h2 id="h-pro">¿Tenés una veterinaria, una peluquería o un pet shop?</h2>
+    <p class="lead">Es probable que tu ficha ya esté en VetBA. Buscala, corregí tus datos gratis y sumá tu WhatsApp y tus horarios.</p>
+    <form class="search" id="proForm" autocomplete="off">
+      <svg class="ico" aria-hidden="true"><use href="#i-lupa"/></svg>
+      <label class="sr" for="proQ">Nombre de tu negocio</label>
+      <input id="proQ" type="search" placeholder="Nombre de tu negocio">
+    </form>
+    <div id="proRes" class="pro-res" aria-live="polite"></div>
+  </div>
+</section>
+
+<section id="planes" aria-labelledby="h-planes">
   <div class="wrap">
     <h2 id="h-planes">Planes para profesionales</h2>
-    <p class="sub">Precios finales mensuales. Sin permanencia: cancelás cuando quieras.</p>
-    <div class="grid3">
-      <article class="box plan">
-        <h3 style="margin:0">Gratis</h3>
-        <div class="price">$0 <small>/mes</small></div>
+    <p class="lead">Precios finales por mes. Sin permanencia: cancelás cuando quieras.</p>
+    <div class="planes">
+      <article class="plan">
+        <h3>Gratis</h3>
+        <div class="price">$0 <small>por mes</small></div>
         <ul>
           <li>Ficha básica: nombre, dirección y teléfono</li>
           <li>1 categoría</li>
           <li>Horario de atención</li>
         </ul>
-        <a class="b" data-wa-plan="Gratis" href="#">Reclamar mi ficha gratis</a>
+        <a class="b" data-wa-plan="Gratis" href="#">Reclamar mi ficha</a>
       </article>
-      <article class="box plan pop">
-        <span class="pill">Recomendado</span>
-        <h3 style="margin:0">Pro</h3>
-        <div class="price">$9.900 <small>/mes</small></div>
+      <article class="plan pop">
+        <h3>Pro</h3>
+        <div class="price">$9.900 <small>por mes</small></div>
         <ul>
           <li>Badge Verificado</li>
           <li>Posición prioritaria en tu zona</li>
@@ -378,32 +253,21 @@ dialog.full{width:100%;max-width:100%;height:100%;max-height:100%;border-radius:
           <li>Precios de referencia en tu ficha</li>
           <li>Reporte mensual de contactos (llamadas, WhatsApp y "cómo llegar")</li>
         </ul>
-        <a class="b call" data-wa-plan="Pro ($9.900/mes)" href="#">Quiero el plan Pro</a>
+        <a class="b pri" data-wa-plan="Pro ($9.900/mes)" href="#">Quiero el plan Pro</a>
       </article>
-      <article class="box plan">
-        <h3 style="margin:0">Premium</h3>
-        <div class="price">$24.900 <small>/mes</small></div>
+      <article class="plan">
+        <h3>Premium</h3>
+        <div class="price">$24.900 <small>por mes</small></div>
         <ul>
           <li>Todo lo del plan Pro</li>
           <li>Multisede: hasta 5 sucursales</li>
           <li>Aparición destacada en el modo urgencia</li>
           <li>Soporte prioritario</li>
         </ul>
-        <a class="b dark" data-wa-plan="Premium ($24.900/mes)" href="#">Quiero el plan Premium</a>
+        <a class="b" data-wa-plan="Premium ($24.900/mes)" href="#">Quiero el plan Premium</a>
       </article>
     </div>
-  </div>
-</section>
-
-<section aria-labelledby="h-ad" style="padding-top:0">
-  <div class="wrap">
-    <div class="ad">
-      <div>
-        <h2 id="h-ad" style="font-size:20px;color:#fff">Publicitá tu marca en VetBA</h2>
-        <p>Alimentos, seguros, accesorios o servicios: llegá a dueños de mascotas de CABA y GBA.</p>
-      </div>
-      <a class="b wa big" id="adLink" href="#"><svg class="ico"><use href="#i-wa"/></svg>Consultar por WhatsApp</a>
-    </div>
+    <p class="publi">¿Tenés una marca de alimentos, seguros o accesorios? <a id="adLink" href="#">Publicitá en VetBA</a>.</p>
   </div>
 </section>
 </main>
@@ -412,38 +276,39 @@ dialog.full{width:100%;max-width:100%;height:100%;max-height:100%;border-radius:
   <div class="wrap">
     <div class="f-grid">
       <div>
-        <div class="logo" style="color:#fff">VetBA</div>
-        <p style="margin:8px 0 0">Directorio de veterinarias, urgencias 24&nbsp;h, peluquerías, pet shops y laboratorios de CABA y GBA. Los datos de cada lugar pueden cambiar: llamá antes de ir.</p>
+        <div class="logo">VetBA</div>
+        <p style="margin:8px 0 0;max-width:38ch">Directorio de mascotas de CABA y GBA. VetBA no presta servicios veterinarios. Los datos pueden cambiar: llamá antes de ir.</p>
         <div class="social" id="social"></div>
       </div>
       <div>
-        <h4>Contacto</h4>
+        <h3>Contacto</h3>
         <ul>
           <li><a id="fWa" href="#">WhatsApp</a></li>
           <li><a id="fMail" href="#">Email</a></li>
-          <li><a id="fSoporte" href="#">Soporte</a></li>
         </ul>
       </div>
       <div>
-        <h4>VetBA</h4>
+        <h3>VetBA</h3>
         <ul>
-          <li><a href="/recordatorios.html">Recordatorios de vacunas</a></li>
-          <li><a href="/urgencias-24-horas/">Urgencias 24 horas</a></li>
-          <li><a href="#planes">Planes</a></li>
-          <li><a href="/terminos.html">Términos y condiciones</a></li>
-          <li><a href="/privacidad.html">Privacidad</a></li>
+          <li><a href="/urgencias-24-horas">Urgencias 24 horas</a></li>
+          <li><a href="/recordatorios">Recordatorio de vacunas</a></li>
+          <li><a href="/terminos">Términos y condiciones</a></li>
+          <li><a href="/privacidad">Privacidad</a></li>
         </ul>
       </div>
       <div>
-        <h4>Barrios</h4>
+        <h3>Barrios</h3>
         <div class="barrios-links" id="fBarrios"></div>
       </div>
     </div>
-    <div class="f-bottom">© <span id="year">2026</span> VetBA. Calificaciones y reseñas: Google. Mapa © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">colaboradores de OpenStreetMap</a><span id="osmAttr" hidden>; parte de los datos de establecimientos también, bajo licencia ODbL</span>. VetBA no presta servicios veterinarios.</div>
+    <div class="f-bottom">
+      <p>© <span id="year">2026</span> VetBA. Calificaciones y reseñas: Google. Mapa © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">colaboradores de OpenStreetMap</a><span id="osmAttr" hidden>; parte de los datos de establecimientos también, bajo licencia ODbL</span>. Límites de barrios: Buenos Aires Data, Gobierno de la Ciudad.</p>
+      <details class="cred" id="creditos"><summary>Fotos y videos ilustrativos, no muestran los locales. Ver créditos</summary><ul><li><a href="https://commons.wikimedia.org/wiki/File:Dog_portrait_with_a_veterinarian_in_blue_uniform_holding_a_stethoscope_-_51647083727.jpg" target="_blank" rel="noopener">Perro con veterinaria (portada, foto y video)</a>, de Nenad Stojkovic, <a href="https://creativecommons.org/licenses/by/2.0" target="_blank" rel="noopener license">CC BY 2.0</a> (espejada, recortada y animada).</li><li><a href="https://commons.wikimedia.org/wiki/File:Close-up_of_a_veterinarian_examining_a_maltese_dog_with_a_stethoscope._(51687314898).jpg" target="_blank" rel="noopener">Perro en el control (profesionales, foto y video)</a>, de Nenad Stojkovic, <a href="https://creativecommons.org/licenses/by/2.0" target="_blank" rel="noopener license">CC BY 2.0</a> (recortada y animada).</li><li><a href="https://commons.wikimedia.org/wiki/File:Close-up_of_a_veterinarian_examining_a_maltese_dog.jpg" target="_blank" rel="noopener">Veterinaria revisando un maltés</a>, de Shixart1985, <a href="https://creativecommons.org/licenses/by/2.0" target="_blank" rel="noopener license">CC BY 2.0</a> (recortada).</li><li><a href="https://commons.wikimedia.org/wiki/File:Stethoscope_examination_of_an_orange_cat_in_Newark,_New_Jersey.jpg" target="_blank" rel="noopener">Gato en consulta</a>, de Veterinarian Pet Alliance, <a href="https://creativecommons.org/licenses/by/4.0" target="_blank" rel="noopener license">CC BY 4.0</a> (recortada).</li><li><a href="https://commons.wikimedia.org/wiki/File:Buenos_Aires_Cityline_at_Night_-_Irargerich.jpg" target="_blank" rel="noopener">Buenos Aires de noche</a>, de Luis Argerich, <a href="https://creativecommons.org/licenses/by/2.0" target="_blank" rel="noopener license">CC BY 2.0</a> (recortada).</li><li><a href="https://commons.wikimedia.org/wiki/File:Furry_gray_cat_(Unsplash).jpg" target="_blank" rel="noopener">Gato gris de pelo largo</a>, de Kamonnat Onnom, <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener license">CC0</a> (recortada).</li><li><a href="https://commons.wikimedia.org/wiki/File:Cat_(Unsplash).jpg" target="_blank" rel="noopener">Gatito parado</a>, de Marko Blažević, <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener license">CC0</a> (recortada).</li><li><a href="https://commons.wikimedia.org/wiki/File:Dog_stares_out_window_(Unsplash).jpg" target="_blank" rel="noopener">Perro en la ventana</a>, de Michael Mroczek, <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener license">CC0</a> (recortada).</li><li><a href="https://commons.wikimedia.org/wiki/File:Cat_resting_on_a_couch_(Unsplash).jpg" target="_blank" rel="noopener">Gato atigrado</a>, de Erik-Jan Leusink, <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener license">CC0</a> (recortada).</li></ul></details>
+    </div>
   </div>
 </footer>
 
-<button class="btn-urg urg-fab" type="button" data-urgencia><svg class="ico"><use href="#i-alert"/></svg>Urgencia: veterinaria abierta ahora</button>
+<button class="b urg urg-fab oculto" id="urgFab" type="button" data-urgencia>Tengo una urgencia</button>
 
 <dialog id="fichaDlg" aria-labelledby="fichaTitle">
   <div class="dlg-head"><h2 id="fichaTitle">Ficha</h2><button class="dlg-x" type="button" data-close aria-label="Cerrar">×</button></div>
@@ -451,563 +316,25 @@ dialog.full{width:100%;max-width:100%;height:100%;max-height:100%;border-radius:
 </dialog>
 
 <dialog id="urgDlg" class="full" aria-labelledby="urgTitle">
-  <div class="dlg-head urg-head"><h2 id="urgTitle">Urgencia: veterinarias abiertas ahora</h2><button class="dlg-x" type="button" data-close aria-label="Cerrar">×</button></div>
+  <div class="dlg-head urg-head"><h2 id="urgTitle">Veterinarias abiertas ahora</h2><button class="dlg-x" type="button" data-close aria-label="Cerrar">×</button></div>
   <div class="dlg-body">
-    <div class="alert">Llamá antes de ir para confirmar disponibilidad. Si tu mascota no respira, convulsiona o sangra mucho, andá a la más cercana.</div>
-    <div class="loc-row">
-      <button class="b dark" type="button" id="urgGeo"><svg class="ico"><use href="#i-pin"/></svg>Usar mi ubicación</button>
+    <p class="alert">Llamá antes de salir. Si no respira, convulsiona o sangra mucho, andá a la más cercana y llamá en el camino.</p>
+    <div class="guardia-form">
+      <button class="b pri" type="button" id="urgGeo"><svg class="ico"><use href="#i-pin"/></svg>Usar mi ubicación</button>
       <label class="sr" for="urgBarrio">Elegí tu barrio</label>
-      <select id="urgBarrio"><option value="">…o elegí tu barrio</option></select>
+      <select id="urgBarrio" class="sel"><option value="">Elegir mi barrio</option></select>
+    </div>
+    <div class="seg" role="group" aria-label="Qué mostrar">
+      <button type="button" data-urg="todas" aria-pressed="true">Todas las abiertas</button>
+      <button type="button" data-urg="h24" aria-pressed="false">Solo 24 h</button>
     </div>
     <p class="note" id="urgMsg" aria-live="polite"></p>
     <div class="cards" id="urgList"></div>
   </div>
 </dialog>
 
-<script>
-/* =========================================================================
-   CONFIG — editá estos valores. Si INSTAGRAM o FACEBOOK quedan vacíos,
-   el ícono correspondiente se oculta.
-   ========================================================================= */
-const CONFIG = {
-  WHATSAPP_CONTACTO: '5491160374306',
-  EMAIL_CONTACTO: 'contacto@vetba.com.ar',
-  INSTAGRAM: '',
-  FACEBOOK: '',
-  SITE_URL: 'https://www.vetba.com.ar',
-  DATA_URL: 'data.json',
-  PAGE_SIZE: 20,
-  DEBUG_TRACKING: /[?&]debug=1/.test(location.search)
-};
-
-/* ---------- tracking centralizado (Vercel Web Analytics custom events) ---------- */
-window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
-function trackEvent(name, data) {
-  try { window.va('event', { name: name, data: data || {} }); } catch (e) {}
-  if (CONFIG.DEBUG_TRACKING) console.log('[track]', name, data);
-}
-
-/* ---------- utilidades ---------- */
-const $ = (s, el) => (el || document).querySelector(s);
-const $$ = (s, el) => Array.from((el || document).querySelectorAll(s));
-const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const norm = (s) => String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
-const slugify = (s) => norm(s).replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
-const svg = (id, cls) => '<svg class="ico ' + (cls || '') + '" aria-hidden="true"><use href="#i-' + id + '"/></svg>';
-const nf1 = new Intl.NumberFormat('es-AR', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
-const nf0 = new Intl.NumberFormat('es-AR');
-const waLink = (num, msg) => 'https://wa.me/' + String(num).replace(/\D/g, '') + (msg ? '?text=' + encodeURIComponent(msg) : '');
-const mailLink = (subject) => 'mailto:' + CONFIG.EMAIL_CONTACTO + (subject ? '?subject=' + encodeURIComponent(subject) : '');
-
-function telHref(t) {
-  let d = String(t || '').replace(/\D/g, '');
-  if (!d) return '';
-  if (d.startsWith('54')) return 'tel:+' + d;
-  return 'tel:+54' + d.replace(/^0/, '');
-}
-// Si data.json ya pasó por scripts/validar-data.mjs se usa telefono_e164 (y un teléfono inválido no muestra Llamar).
-let VALIDADO = false;
-const telDe = (r) => r.telefono_e164 ? 'tel:' + r.telefono_e164 : (VALIDADO ? '' : telHref(r.telefono));
-// WhatsApp SOLO si el registro tiene el campo `whatsapp` (un fijo no es WhatsApp).
-function waHref(r, msg) { return r.whatsapp ? waLink(r.whatsapp, msg) : ''; }
-function mapsHref(r) {
-  return 'https://www.google.com/maps/dir/?api=1&destination=' + r.lat + ',' + r.lng + (r.placeId ? '&destination_place_id=' + encodeURIComponent(r.placeId) : '');
-}
-function km(a, b) { // haversine
-  const R = 6371, rad = Math.PI / 180;
-  const dLat = (b.lat - a.lat) * rad, dLng = (b.lng - a.lng) * rad;
-  const h = Math.sin(dLat / 2) ** 2 + Math.cos(a.lat * rad) * Math.cos(b.lat * rad) * Math.sin(dLng / 2) ** 2;
-  return 2 * R * Math.asin(Math.sqrt(h));
-}
-const fmtKm = (d) => d < 1 ? Math.round(d * 1000) + ' m' : nf1.format(d) + ' km';
-
-const TIPOS = { veterinaria: 'Veterinaria', peluqueria: 'Peluquería', petshop: 'Pet shop', laboratorio: 'Laboratorio' };
-const TIPOS_PL = { veterinaria: 'Veterinarias', peluqueria: 'Peluquerías', petshop: 'Pet shops', laboratorio: 'Laboratorios' };
-const COLORS = { veterinaria: '#0E7490', peluqueria: '#BE185D', petshop: '#C2410C', laboratorio: '#6D28D9' };
-const SERV = { consultas: 'Consultas', vacunacion: 'Vacunación', '24hs': '24 horas', urgencias: 'Urgencias', internacion: 'Internación', peluqueria: 'Peluquería', bano: 'Baño', alimentos: 'Alimentos', accesorios: 'Accesorios', petshop: 'Pet shop', laboratorio: 'Laboratorio', analisis: 'Análisis', cirugias: 'Cirugías', ecografia: 'Ecografía' };
-const servLabel = (s) => SERV[s] || (s.charAt(0).toUpperCase() + s.slice(1).replace(/_/g, ' '));
-const PAGOS = { efectivo: 'Efectivo', debito: 'Débito', credito: 'Crédito', mercadopago: 'Mercado Pago', transferencia: 'Transferencia' };
-const label = (s) => PAGOS[s] || (s.charAt(0).toUpperCase() + s.slice(1).replace(/_/g, ' '));
-const barrioDe = (r) => r.barrio !== undefined ? r.barrio : r.localidad; // compatible con data.json sin normalizar
-const esPago = (r) => r.plan === 'pro' || r.plan === 'premium';
-const es24 = (r) => !!(r.horarios && r.horarios['24h']);
-
-/* =========================================================================
-   HORARIOS — formato normalizado (docs/DATA_SCHEMA.md):
-   {"lun":["09:00-13:00","16:00-20:00"], ..., "dom":[]}  o  {"24h":true}
-   Día ausente = no informado. [] = cerrado.
-   ========================================================================= */
-const DIAS = ['dom', 'lun', 'mar', 'mie', 'jue', 'vie', 'sab'];
-const DIAS_TXT = { dom: 'domingo', lun: 'lunes', mar: 'martes', mie: 'miércoles', jue: 'jueves', vie: 'viernes', sab: 'sábado' };
-function ahoraAR(d) {
-  const parts = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Buenos_Aires', weekday: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(d || new Date());
-  const get = (t) => (parts.find((p) => p.type === t) || {}).value;
-  const dia = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(get('weekday'));
-  return { dia: dia, min: (parseInt(get('hour'), 10) % 24) * 60 + parseInt(get('minute'), 10) };
-}
-const hhmm = (m) => { m = ((m % 1440) + 1440) % 1440; return String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0'); };
-function franjas(h, dia) { // -> null (no informado) | [[ini,fin],...] en minutos, fin puede pasar 1440
-  const v = h[DIAS[dia]];
-  if (!Array.isArray(v)) return null;
-  return v.map((f) => {
-    const m = String(f).match(/^(\d{1,2}):(\d{2})\s*-\s*(\d{1,2}):(\d{2})$/);
-    if (!m) return null;
-    const a = +m[1] * 60 + +m[2]; let b = +m[3] * 60 + +m[4];
-    if (b <= a) b += 1440;
-    return [a, b];
-  }).filter(Boolean).sort((x, y) => x[0] - y[0]);
-}
-function estadoHorario(r, now) {
-  const h = r.horarios;
-  if (!h || typeof h !== 'object') return { k: 'desconocido', txt: 'Horario no informado' };
-  if (h['24h']) return { k: 'abierto', txt: 'Abierto 24 h', abierto: true };
-  now = now || ahoraAR();
-  const hoy = franjas(h, now.dia), ayer = franjas(h, (now.dia + 6) % 7);
-  if (ayer) for (const [a, b] of ayer) if (b > 1440 && now.min < b - 1440) return { k: 'abierto', txt: 'Abierto · cierra ' + hhmm(b), abierto: true };
-  if (hoy) for (const [a, b] of hoy) if (now.min >= a && now.min < b) return { k: 'abierto', txt: 'Abierto · cierra ' + hhmm(b), abierto: true };
-  if (!hoy) return { k: 'desconocido', txt: 'Horario de hoy no informado' };
-  const luego = hoy.find(([a]) => a > now.min);
-  if (luego) return { k: 'cerrado', txt: 'Abre a las ' + hhmm(luego[0]) };
-  for (let i = 1; i <= 7; i++) {
-    const d = (now.dia + i) % 7, f = franjas(h, d);
-    if (!f) return { k: 'cerrado', txt: 'Cerrado' };
-    if (f.length) return { k: 'cerrado', txt: 'Abre ' + (i === 1 ? 'mañana' : 'el ' + DIAS_TXT[DIAS[d]]) + ' a las ' + hhmm(f[0][0]) };
-  }
-  return { k: 'cerrado', txt: 'Cerrado' };
-}
-// Texto original tipo "10 AM to 2 PM, 5 to 8 PM" -> "10:00 a 14:00 y 17:00 a 20:00" (sin días: solo referencia)
-function horarioReferencia(r) {
-  const t = String(r.horario || '').trim();
-  if (!t || /horario comercial/i.test(t) || /24\s*(horas|hs)/i.test(t) || r.horarios) return '';
-  const to24 = (n, mm, ap) => { let h = +n % 12; if (/pm/i.test(ap)) h += 12; return String(h).padStart(2, '0') + ':' + (mm || '00'); };
-  const out = t.split(/\s*,\s*/).map((seg) => {
-    const m = seg.match(/^(\d{1,2})(?::(\d{2}))?\s*(AM|PM)?\s*to\s*(\d{1,2})(?::(\d{2}))?\s*(AM|PM)$/i);
-    if (!m) return null;
-    let ap1 = m[3];
-    if (!ap1) { ap1 = m[6]; if (/pm/i.test(ap1) && +m[1] % 12 > +m[4] % 12) ap1 = 'AM'; }
-    return to24(m[1], m[2], ap1) + ' a ' + to24(m[4], m[5], m[6]);
-  });
-  return out.every(Boolean) ? out.join(' y ') : t;
-}
-const badgeEstado = (r) => { const e = estadoHorario(r); return '<span class="st ' + e.k + '">' + esc(e.txt) + '</span>'; };
-
-/* ---------- estado ---------- */
-let DATA = [];
-const F = { q: '', tipo: '', zona: '', partido: '', barrio: '', servicio: '', abierto: false, h24: false, cerca: false, especialidad: '', pago: '', extra: '' };
-let USER = null; // {lat,lng,label}
-let shown = CONFIG.PAGE_SIZE;
-let lastList = [];
-
-const score = (r) => { // rating bayesiano: evita que 5★ con 2 reseñas le gane a 4,7★ con 800
-  const v = +r['reseñas'] || 0, R = +r.rating || 0, m = 20, C = 4.4;
-  return R ? (v * R + m * C) / (v + m) : 0;
-};
-const planRank = (r) => r.plan === 'premium' ? 2 : r.plan === 'pro' ? 1 : 0;
-
-/* ---------- carga ---------- */
-function load() {
-  $('#cards').innerHTML = '<div class="state">Cargando directorio…</div>';
-  fetch(CONFIG.DATA_URL, { cache: 'no-cache' })
-    .then((r) => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
-    .then((d) => {
-      if (!Array.isArray(d)) throw new Error('formato');
-      DATA = d.filter((r) => r && r.nombre);
-      VALIDADO = DATA.some((r) => r.telefono_e164);
-      init();
-    })
-    .catch((e) => {
-      console.error('VetBA: no se pudo cargar data.json', e);
-      const html = '<div class="state err">No pudimos cargar el directorio. Revisá tu conexión.<br><button class="b" type="button" data-retry>Reintentar</button></div>';
-      $('#cards').innerHTML = html; $('#destBox').innerHTML = html; $('#destSub').textContent = '';
-      $('#count').textContent = '';
-    });
-}
-document.addEventListener('click', (e) => { if (e.target.closest('[data-retry]')) load(); });
-
-function init() {
-  renderStats();
-  buildFilters();
-  renderDestacadas();
-  applyURL();
-  render();
-  renderFooterBarrios();
-  $('#osmAttr').hidden = !DATA.some((r) => (r.fuente || []).includes('osm'));
-  buildUrgBarrios();
-}
-
-/* ---------- stats en vivo ---------- */
-function renderStats() {
-  const total = DATA.length;
-  const h24 = DATA.filter(es24).length;
-  const barrios = new Set(DATA.map(barrioDe).filter(Boolean)).size;
-  const rs = DATA.map((r) => +r.rating).filter((x) => x > 0);
-  const avg = rs.length ? rs.reduce((a, b) => a + b, 0) / rs.length : 0;
-  const set = (k, v) => { const el = $('[data-stat="' + k + '"]'); if (el) el.textContent = v; };
-  set('total', nf0.format(total));
-  set('h24', nf0.format(h24));
-  set('barrios', nf0.format(barrios));
-  if (avg) set('rating', nf1.format(avg) + ' ★'); else $('[data-stat="rating"]').parentElement.hidden = true;
-}
-
-/* ---------- destacadas ---------- */
-function renderDestacadas() {
-  const vets = DATA.filter((r) => r.tipo === 'veterinaria');
-  let list = vets.filter(esPago).sort((a, b) => planRank(b) - planRank(a) || score(b) - score(a));
-  if (list.length) {
-    $('#destSub').textContent = 'Veterinarias con plan Pro o Premium.';
-  } else {
-    list = vets.filter((r) => r.telefono && r.rating).sort((a, b) => score(b) - score(a)).slice(0, 8);
-    $('#destSub').textContent = 'Las mejor calificadas en Google con teléfono (ponderado por cantidad de reseñas).';
-  }
-  if (!list.length) { $('#destBox').innerHTML = '<div class="state">Todavía no hay veterinarias para destacar.</div>'; return; }
-  $('#destBox').innerHTML = '<div class="feat">' + list.map((r) => cardHTML(r, 'destacadas')).join('') + '</div>';
-}
-
-/* ---------- filtros ---------- */
-function opts(sel, values, fmt) {
-  const el = $(sel);
-  el.insertAdjacentHTML('beforeend', values.map((v) => '<option value="' + esc(v) + '">' + esc(fmt ? fmt(v) : v) + '</option>').join(''));
-}
-const uniq = (arr) => Array.from(new Set(arr.filter(Boolean)));
-const count = (arr) => arr.reduce((m, v) => (m[v] = (m[v] || 0) + 1, m), {});
-
-function buildFilters() {
-  const tipos = count(DATA.map((r) => r.tipo));
-  $('#tipoChips').innerHTML = Object.keys(TIPOS).filter((t) => tipos[t]).map((t) =>
-    '<button class="chip" type="button" aria-pressed="false" data-tipo="' + t + '">' + TIPOS_PL[t] + ' (' + tipos[t] + ')</button>').join('');
-  opts('#fZona', uniq(DATA.map((r) => r.zona)).sort());
-  const partidos = uniq(DATA.map((r) => r.partido)).sort((a, b) => a.localeCompare(b, 'es'));
-  if (partidos.length) { opts('#fPartido', partidos); $('#fPartido').hidden = false; }
-  fillBarrios();
-  const servs = count(DATA.flatMap((r) => r.servicios || []));
-  opts('#fServicio', Object.keys(servs).sort((a, b) => servs[b] - servs[a]), (s) => servLabel(s) + ' (' + servs[s] + ')');
-
-  // filtros opcionales: solo aparecen si hay datos
-  const esp = uniq(DATA.flatMap((r) => r.especialidades || [])).sort();
-  if (esp.length) { opts('#fEspecialidad', esp, label); $('#fEspecialidad').hidden = false; }
-  const pagos = uniq(DATA.flatMap((r) => r.medios_pago || [])).sort();
-  if (pagos.length) { opts('#fPago', pagos, label); $('#fPago').hidden = false; }
-  const extras = [];
-  if (DATA.some((r) => r.a_domicilio === true)) extras.push(['a_domicilio', 'Atención a domicilio']);
-  if (DATA.some((r) => r.exoticos === true)) extras.push(['exoticos', 'Animales exóticos']);
-  if (extras.length) { $('#fExtra').insertAdjacentHTML('beforeend', extras.map(([v, l]) => '<option value="' + v + '">' + l + '</option>').join('')); $('#fExtra').hidden = false; }
-  // "Abierto ahora" solo tiene sentido si hay algún horario normalizado
-  if (!DATA.some((r) => r.horarios)) $('[data-f="abierto"]').hidden = true;
-
-  $('#filters').addEventListener('click', (e) => {
-    const c = e.target.closest('.chip'); if (!c) return;
-    if (c.dataset.tipo) { F.tipo = F.tipo === c.dataset.tipo ? '' : c.dataset.tipo; }
-    else if (c.dataset.f === 'cerca') { if (F.cerca) { F.cerca = false; } else { pedirUbicacion(() => { F.cerca = true; update(); }); return; } }
-    else F[c.dataset.f] = !F[c.dataset.f];
-    update();
-  });
-  const bind = (sel, key) => $(sel).addEventListener('change', (e) => { F[key] = e.target.value; if (key === 'zona' || key === 'partido') { F.barrio = ''; fillBarrios(); } update(); });
-  bind('#fZona', 'zona'); bind('#fPartido', 'partido'); bind('#fBarrio', 'barrio'); bind('#fServicio', 'servicio');
-  bind('#fEspecialidad', 'especialidad'); bind('#fPago', 'pago'); bind('#fExtra', 'extra');
-  $('#clearF').addEventListener('click', () => { Object.assign(F, { q: '', tipo: '', zona: '', partido: '', barrio: '', servicio: '', abierto: false, h24: false, cerca: false, especialidad: '', pago: '', extra: '' }); $('#heroQ').value = ''; $$('.f-more select').forEach((s) => s.value = ''); fillBarrios(); update(); });
-  $('#moreBtn').addEventListener('click', () => { shown += CONFIG.PAGE_SIZE; render(false); });
-}
-function fillBarrios() {
-  const el = $('#fBarrio');
-  const src = DATA.filter((r) => (!F.zona || r.zona === F.zona) && (!F.partido || r.partido === F.partido));
-  const c = count(src.map(barrioDe).filter(Boolean));
-  el.innerHTML = '<option value="">Todos los barrios</option>' + Object.keys(c).sort((a, b) => a.localeCompare(b, 'es')).map((b) => '<option value="' + esc(b) + '">' + esc(b) + ' (' + c[b] + ')</option>').join('');
-  el.value = F.barrio;
-}
-function filtered() {
-  const q = norm(F.q).trim();
-  const words = q ? q.split(/\s+/) : [];
-  let list = DATA.filter((r) => {
-    if (F.tipo && r.tipo !== F.tipo) return false;
-    if (F.zona && r.zona !== F.zona) return false;
-    if (F.partido && r.partido !== F.partido) return false;
-    if (F.barrio && barrioDe(r) !== F.barrio) return false;
-    if (F.servicio && !(r.servicios || []).includes(F.servicio)) return false;
-    if (F.especialidad && !(r.especialidades || []).includes(F.especialidad)) return false;
-    if (F.pago && !(r.medios_pago || []).includes(F.pago)) return false;
-    if (F.extra && r[F.extra] !== true) return false;
-    if (F.h24 && !es24(r)) return false;
-    if (F.abierto && !estadoHorario(r).abierto) return false;
-    if (words.length) {
-      const hay = norm([r.nombre, r.direccion, barrioDe(r), r.partido, r.zona, TIPOS[r.tipo], (r.servicios || []).map(servLabel).join(' ')].join(' '));
-      if (!words.every((w) => hay.includes(w))) return false;
-    }
-    return true;
-  });
-  if (F.cerca && USER) list.forEach((r) => r._d = km(USER, r));
-  list.sort((a, b) => (F.cerca && USER) ? a._d - b._d : (planRank(b) - planRank(a) || score(b) - score(a)));
-  return list;
-}
-function syncFilterUI() {
-  $$('#filters .chip').forEach((c) => {
-    const on = c.dataset.tipo ? F.tipo === c.dataset.tipo : !!F[c.dataset.f];
-    c.setAttribute('aria-pressed', on ? 'true' : 'false');
-  });
-  $('#fZona').value = F.zona; $('#fPartido').value = F.partido; $('#fBarrio').value = F.barrio; $('#fServicio').value = F.servicio;
-  const active = F.q || F.tipo || F.zona || F.partido || F.barrio || F.servicio || F.abierto || F.h24 || F.cerca || F.especialidad || F.pago || F.extra;
-  $('#clearF').hidden = !active;
-}
-function update() { shown = CONFIG.PAGE_SIZE; render(); writeURL(); }
-
-/* ---------- URL (?q=&tipo=&barrio=&abierto=1&ficha=slug) ---------- */
-function applyURL() {
-  const p = new URLSearchParams(location.search);
-  ['q', 'tipo', 'zona', 'partido', 'barrio', 'servicio'].forEach((k) => { if (p.get(k)) F[k] = p.get(k); });
-  if (p.get('abierto') === '1') F.abierto = true;
-  if (p.get('h24') === '1') F.h24 = true;
-  if (F.q) $('#heroQ').value = F.q;
-  if (F.zona) fillBarrios();
-  const slug = p.get('ficha') || p.get('reclamar');
-  if (slug) { const r = DATA.find((x) => x.slug === slug) || DATA.find((x) => (x.slugs_anteriores || []).includes(slug)); if (r) openFicha(r, { reclamar: !!p.get('reclamar') }); }
-  if (p.get('urgencia') === '1') openUrg();
-}
-function writeURL() {
-  const p = new URLSearchParams();
-  ['q', 'tipo', 'zona', 'partido', 'barrio', 'servicio'].forEach((k) => { if (F[k]) p.set(k, F[k]); });
-  if (F.abierto) p.set('abierto', '1');
-  if (F.h24) p.set('h24', '1');
-  const s = p.toString();
-  history.replaceState(null, '', location.pathname + (s ? '?' + s : '') + location.hash);
-}
-
-/* ---------- tarjetas ---------- */
-function actionsHTML(r, origen, big) {
-  const cls = big ? ' big' : '';
-  const t = telDe(r), w = waHref(r, 'Hola, los encontré en VetBA, ' + (origen === 'urgencia' ? 'tengo una urgencia con mi mascota' : 'quería hacer una consulta'));
-  const da = ' data-id="' + r.id + '" data-slug="' + esc(r.slug) + '" data-origen="' + origen + '"';
-  return '<div class="acts">' +
-    (t ? '<a class="b call' + cls + '" href="' + t + '" data-track="Llamar"' + da + '>' + svg('phone') + 'Llamar</a>' : '') +
-    (w ? '<a class="b wa' + cls + '" href="' + w + '" target="_blank" rel="noopener" data-track="WhatsApp"' + da + '>' + svg('wa') + 'WhatsApp</a>' : '') +
-    '<a class="b' + cls + '" href="' + mapsHref(r) + '" target="_blank" rel="noopener" data-track="Como llegar"' + da + '>' + svg('nav') + 'Cómo llegar</a>' +
-    '</div>';
-}
-function ratingHTML(r) {
-  if (!(+r.rating > 0)) return '';
-  return '<span class="rating">' + nf1.format(r.rating) + ' ★ <small>(' + nf0.format(r['reseñas'] || 0) + ' reseñas en Google)</small></span>';
-}
-function cardHTML(r, origen) {
-  const b = barrioDe(r);
-  return '<article class="card' + (esPago(r) ? ' pro' : '') + '">' +
-    '<div class="tags"><span class="tag t-' + esc(r.tipo) + '">' + esc(TIPOS[r.tipo] || r.tipo) + '</span>' + (esPago(r) ? '<span class="tag ver">✓ Verificado</span>' : '') + badgeEstado(r) + '</div>' +
-    '<h3><button type="button" data-ficha="' + r.id + '">' + esc(r.nombre) + '</button></h3>' +
-    '<div class="meta">' + esc(r.direccion || '') + (b ? ' · ' + esc(b) : '') + (r.partido && r.partido !== b ? ', ' + esc(r.partido) : '') + (r._d != null && (F.cerca || origen === 'urgencia') ? ' · <b>a ' + fmtKm(r._d) + '</b>' : '') + '</div>' +
-    (ratingHTML(r) ? '<div class="meta">' + ratingHTML(r) + '</div>' : '') +
-    actionsHTML(r, origen) +
-    '</article>';
-}
-function render(resetMap) {
-  syncFilterUI();
-  const list = filtered();
-  lastList = list;
-  const n = list.length;
-  $('#count').textContent = n === 1 ? '1 resultado' : nf0.format(n) + ' resultados';
-  if (!n) {
-    $('#cards').innerHTML = '<div class="state">No encontramos lugares con esos filtros.' + (F.abierto ? '<br>Ojo: "Abierto ahora" solo incluye lugares con horario informado.' : '') + '<br><button class="b" type="button" onclick="document.getElementById(\'clearF\').click()">Limpiar filtros</button></div>';
-  } else {
-    $('#cards').innerHTML = list.slice(0, shown).map((r) => cardHTML(r, 'listado')).join('');
-  }
-  $('#moreBtn').hidden = n <= shown;
-  if (n > shown) $('#moreBtn').textContent = 'Mostrar más (' + nf0.format(n - shown) + ' restantes)';
-  if (resetMap !== false) updateMap();
-}
-
-/* ---------- ficha (modal) ---------- */
-function openFicha(r, opt) {
-  opt = opt || {};
-  const b = barrioDe(r);
-  const ref = horarioReferencia(r);
-  const p = r.precios;
-  const PREC = { consulta: 'Consulta', antirrabica: 'Vacuna antirrábica', castracion_gato: 'Castración gato', castracion_perro: 'Castración perro' };
-  let precios = '';
-  if (p && typeof p === 'object') {
-    const rows = Object.keys(PREC).filter((k) => typeof p[k] === 'number').map((k) => '<tr><td>' + PREC[k] + '</td><td>$' + nf0.format(p[k]) + '</td></tr>').join('');
-    const f = /^(\d{4})-(\d{2})-(\d{2})$/.exec(p.fecha_actualizacion || '');
-    if (rows && f) precios = '<h3>Precios de referencia</h3><table class="prices">' + rows + '</table><p class="note">Precio informado por el establecimiento el ' + f[3] + '/' + f[2] + '/' + f[1] + '. Consultá antes de ir.</p>';
-  }
-  const chips = (arr, fmt) => (arr || []).map((s) => '<span class="tag">' + esc(fmt(s)) + '</span>').join('');
-  const extras = [r.a_domicilio === true ? 'Atención a domicilio' : '', r.exoticos === true ? 'Atiende animales exóticos' : ''].filter(Boolean);
-  const gal = esPago(r) && Array.isArray(r.galeria) && r.galeria.length ? '<div class="gal">' + r.galeria.slice(0, 9).map((u) => '<img loading="lazy" src="' + esc(u) + '" alt="Foto de ' + esc(r.nombre) + '">').join('') + '</div>' : '';
-  const claimMsg = 'Hola VetBA, soy el dueño/encargado de "' + r.nombre + '" (ficha #' + r.id + ', ' + r.slug + ') y quiero reclamar la ficha.';
-
-  $('#fichaTitle').textContent = r.nombre;
-  $('#fichaBody').innerHTML =
-    (opt.reclamar ? '<div class="alert">Te compartieron este link para que reclames la ficha de tu negocio. Es gratis.</div>' : '') +
-    '<div class="tags"><span class="tag t-' + esc(r.tipo) + '">' + esc(TIPOS[r.tipo] || r.tipo) + '</span>' + (esPago(r) ? '<span class="tag ver">✓ Verificado</span>' : '') + badgeEstado(r) + '</div>' +
-    gal +
-    '<div class="kv">' +
-      '<div>' + svg('pin') + ' ' + esc(r.direccion) + (b ? ', ' + esc(b) : '') + (r.zona ? ' (' + esc(r.zona) + ')' : '') + '</div>' +
-      (r.telefono ? '<div>' + svg('phone') + ' ' + esc(r.telefono) + '</div>' : '') +
-      (ratingHTML(r) ? '<div>' + ratingHTML(r) + '</div>' : '') +
-    '</div>' +
-    (ref ? '<p class="note"><b>Horario de referencia (Google, sin días especificados):</b> ' + esc(ref) + '. Confirmalo antes de ir.</p>' : '') +
-    actionsHTML(r, 'ficha', true) +
-    ((r.servicios || []).length ? '<h3>Servicios</h3><div class="tags">' + chips(r.servicios, servLabel) + '</div>' : '') +
-    ((r.especialidades || []).length ? '<h3>Especialidades</h3><div class="tags">' + chips(r.especialidades, label) + '</div>' : '') +
-    (extras.length ? '<div class="tags">' + extras.map((x) => '<span class="tag">' + x + '</span>').join('') + '</div>' : '') +
-    ((r.medios_pago || []).length ? '<h3>Medios de pago</h3><div class="tags">' + chips(r.medios_pago, label) + '</div>' : '') +
-    precios +
-    '<a class="b" href="/ficha/' + encodeURIComponent(r.slug) + '">Ver página de la ficha</a>' +
-    '<a class="b dark' + (opt.reclamar ? ' flash' : '') + '" href="' + waLink(CONFIG.WHATSAPP_CONTACTO, claimMsg) + '" target="_blank" rel="noopener" data-track="Reclamar ficha" data-id="' + r.id + '" data-slug="' + esc(r.slug) + '" data-origen="ficha">¿Sos el dueño? Reclamá esta ficha</a>' +
-    '<p class="note">¿Algún dato está mal? <a href="' + waLink(CONFIG.WHATSAPP_CONTACTO, 'Hola VetBA, quiero reportar un dato incorrecto en "' + r.nombre + '" (ficha #' + r.id + ').') + '" target="_blank" rel="noopener">Avisanos</a>.</p>';
-  const dlg = $('#fichaDlg');
-  if (!dlg.open) dlg.showModal();
-  dlg.scrollTop = 0;
-  const p2 = new URLSearchParams(location.search); p2.set('ficha', r.slug); p2.delete('reclamar');
-  history.replaceState(null, '', location.pathname + '?' + p2.toString());
-}
-$('#fichaDlg').addEventListener('close', () => { const p = new URLSearchParams(location.search); p.delete('ficha'); p.delete('reclamar'); const s = p.toString(); history.replaceState(null, '', location.pathname + (s ? '?' + s : '')); });
-
-/* ---------- delegación de eventos ---------- */
-document.addEventListener('click', (e) => {
-  const f = e.target.closest('[data-ficha]');
-  if (f) { const r = DATA.find((x) => String(x.id) === f.dataset.ficha); if (r) openFicha(r); return; }
-  const t = e.target.closest('[data-track]');
-  if (t) trackEvent(t.dataset.track, { ficha: (t.dataset.id || '') + ':' + (t.dataset.slug || ''), origen: t.dataset.origen || '' });
-  const c = e.target.closest('[data-close]');
-  if (c) c.closest('dialog').close();
-  if (e.target.closest('[data-urgencia]')) openUrg();
-  if (e.target.closest('[data-view-map]')) setView('mapa');
-});
-$$('dialog').forEach((d) => d.addEventListener('click', (e) => { if (e.target === d) d.close(); }));
-
-/* ---------- vista lista / mapa (mobile) ---------- */
-function setView(v) {
-  $$('[data-view]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.view === v ? 'true' : 'false'));
-  $('#mapWrap').classList.toggle('on', v === 'mapa');
-  $('#list').hidden = v === 'mapa' && matchMedia('(max-width:899px)').matches;
-  if (v === 'mapa') ensureMap();
-}
-$$('[data-view]').forEach((b) => b.addEventListener('click', () => setView(b.dataset.view)));
-
-/* ---------- mapa (Leaflet + OpenStreetMap, carga diferida) ---------- */
-let MAP = null, LAYER = null, leafletLoading = null;
-function loadLeaflet() {
-  if (window.L) return Promise.resolve();
-  if (leafletLoading) return leafletLoading;
-  // Primero la copia local (/vendor/leaflet); si no está (p. ej. se subió solo index.html), unpkg.
-  const add = (base) => new Promise((res, rej) => {
-    const css = document.createElement('link'); css.rel = 'stylesheet'; css.href = base + 'leaflet.css'; document.head.appendChild(css);
-    const s = document.createElement('script'); s.src = base + 'leaflet.js'; s.onload = res; s.onerror = () => { css.remove(); s.remove(); rej(); }; document.head.appendChild(s);
-  });
-  leafletLoading = add('/vendor/leaflet/').catch(() => add('https://unpkg.com/leaflet@1.9.4/dist/'));
-  return leafletLoading;
-}
-function ensureMap() {
-  if (MAP) { setTimeout(() => MAP.invalidateSize(), 50); return; }
-  loadLeaflet().then(() => {
-    if (MAP) return;
-    MAP = L.map('map', { scrollWheelZoom: false, tap: true }).setView([-34.61, -58.44], 11);
-    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>' }).addTo(MAP);
-    LAYER = L.layerGroup().addTo(MAP);
-    $('#legend').innerHTML = Object.keys(TIPOS).filter((t) => DATA.some((r) => r.tipo === t)).map((t) => '<span><i style="background:' + COLORS[t] + '"></i>' + TIPOS_PL[t] + '</span>').join('');
-    updateMap();
-  }).catch(() => { $('#map').innerHTML = '<div class="state err" style="margin:16px">No se pudo cargar el mapa.</div>'; });
-}
-function updateMap() {
-  if (!MAP || !LAYER) return;
-  LAYER.clearLayers();
-  const pts = [];
-  lastList.forEach((r) => {
-    if (typeof r.lat !== 'number' || typeof r.lng !== 'number') return;
-    const m = L.circleMarker([r.lat, r.lng], { radius: esPago(r) ? 9 : 7, color: '#fff', weight: 2, fillColor: COLORS[r.tipo] || '#334155', fillOpacity: .95 });
-    m.bindPopup('<b>' + esc(r.nombre) + '</b><br>' + esc(r.direccion) + '<br>' + badgeEstado(r) + '<br><button class="b" style="margin-top:8px;width:100%" type="button" data-ficha="' + r.id + '">Ver ficha</button>');
-    m.addTo(LAYER); pts.push([r.lat, r.lng]);
-  });
-  if (USER && F.cerca) { L.circleMarker([USER.lat, USER.lng], { radius: 8, color: '#fff', weight: 3, fillColor: '#2563EB', fillOpacity: 1 }).bindPopup('Tu ubicación').addTo(LAYER); pts.push([USER.lat, USER.lng]); }
-  if (pts.length) MAP.fitBounds(pts, { padding: [30, 30], maxZoom: 15 });
-}
-// En desktop el mapa está siempre visible: se carga cuando entra en pantalla.
-if ('IntersectionObserver' in window) {
-  const io = new IntersectionObserver((en) => { if (en.some((x) => x.isIntersecting) && getComputedStyle($('#mapWrap')).display !== 'none' && DATA.length) { ensureMap(); io.disconnect(); } }, { rootMargin: '200px' });
-  io.observe($('#mapWrap'));
-}
-
-/* ---------- geolocalización ---------- */
-function pedirUbicacion(ok, fail) {
-  if (!('geolocation' in navigator)) { (fail || alert)('Tu navegador no permite compartir la ubicación. Elegí tu barrio.'); return; }
-  navigator.geolocation.getCurrentPosition(
-    (p) => { USER = { lat: p.coords.latitude, lng: p.coords.longitude, label: 'tu ubicación' }; ok && ok(); },
-    () => { (fail || alert)('No pudimos obtener tu ubicación. Elegí tu barrio.'); },
-    { enableHighAccuracy: false, timeout: 10000, maximumAge: 300000 }
-  );
-}
-
-/* ---------- MODO URGENCIA ---------- */
-function centroides() {
-  const acc = {};
-  DATA.forEach((r) => { const b = barrioDe(r); if (!b || typeof r.lat !== 'number') return; (acc[b] = acc[b] || { lat: 0, lng: 0, n: 0 }); acc[b].lat += r.lat; acc[b].lng += r.lng; acc[b].n++; });
-  return Object.keys(acc).map((b) => ({ barrio: b, lat: acc[b].lat / acc[b].n, lng: acc[b].lng / acc[b].n })).sort((a, b) => a.barrio.localeCompare(b.barrio, 'es'));
-}
-let CENT = [];
-function buildUrgBarrios() {
-  CENT = centroides();
-  $('#urgBarrio').insertAdjacentHTML('beforeend', CENT.map((c, i) => '<option value="' + i + '">' + esc(c.barrio) + '</option>').join(''));
-}
-$('#urgBarrio').addEventListener('change', (e) => { const c = CENT[e.target.value]; if (c) { USER = { lat: c.lat, lng: c.lng, label: c.barrio }; renderUrg(); } });
-$('#urgGeo').addEventListener('click', () => { $('#urgMsg').textContent = 'Buscando tu ubicación…'; pedirUbicacion(renderUrg, (m) => { $('#urgMsg').textContent = m; }); });
-
-function openUrg() {
-  trackEvent('Urgencia abierta', { origen: 'boton' });
-  const d = $('#urgDlg'); if (!d.open) d.showModal();
-  if (!DATA.length) { $('#urgList').innerHTML = '<div class="state">Cargando…</div>'; return; }
-  renderUrg();
-  if (!USER) { $('#urgMsg').textContent = 'Buscando tu ubicación…'; pedirUbicacion(renderUrg, (m) => { $('#urgMsg').textContent = m; }); }
-}
-function renderUrg() {
-  if (!DATA.length) return;
-  const now = ahoraAR();
-  let list = DATA.filter((r) => r.tipo === 'veterinaria' && estadoHorario(r, now).abierto);
-  if (USER) list.forEach((r) => r._d = km(USER, r)); else list.forEach((r) => delete r._d);
-  list.sort((a, b) => USER ? a._d - b._d : score(b) - score(a));
-  // Premium: destacadas arriba si están a menos de 10 km
-  const prem = list.filter((r) => r.plan === 'premium' && (!USER || r._d < 10));
-  list = prem.concat(list.filter((r) => !prem.includes(r)));
-  $('#urgMsg').innerHTML = USER
-    ? 'Ordenadas por distancia en línea recta desde <b>' + esc(USER.label) + '</b>. ' + list.length + ' veterinarias abiertas ahora.'
-    : 'Activá la ubicación o elegí tu barrio para ordenarlas por distancia. ' + list.length + ' veterinarias abiertas ahora.';
-  $('#urgList').innerHTML = list.length ? list.slice(0, 30).map((r) =>
-    '<article class="card urg-card' + (r.plan === 'premium' ? ' pro' : '') + '">' +
-      '<div class="tags">' + badgeEstado(r) + (r.plan === 'premium' ? '<span class="tag ver">Destacada</span>' : '') + (r._d != null ? '<span class="tag">a ' + fmtKm(r._d) + '</span>' : '') + '</div>' +
-      '<h3><button type="button" data-ficha="' + r.id + '">' + esc(r.nombre) + '</button></h3>' +
-      '<div class="meta">' + esc(r.direccion) + (barrioDe(r) ? ' · ' + esc(barrioDe(r)) : '') + '</div>' +
-      actionsHTML(r, 'urgencia', true) +
-    '</article>').join('')
-    : '<div class="state">No encontramos veterinarias con horario informado abiertas en este momento. Probá con las <a href="?h24=1#directorio">24 horas</a>.</div>';
-}
-
-/* ---------- CONFIG -> contacto, redes, planes, publicidad ---------- */
-(function wireConfig() {
-  $('#fWa').href = waLink(CONFIG.WHATSAPP_CONTACTO, 'Hola VetBA, tengo una consulta.');
-  $('#fWa').target = '_blank';
-  $('#fMail').href = mailLink('Contacto VetBA');
-  $('#fSoporte').href = mailLink('Soporte VetBA');
-  $('#adLink').href = waLink(CONFIG.WHATSAPP_CONTACTO, 'Hola VetBA, me interesa publicitar mi marca en el sitio.');
-  $('#adLink').target = '_blank';
-  $$('[data-wa-plan]').forEach((a) => { a.href = waLink(CONFIG.WHATSAPP_CONTACTO, 'Hola VetBA, me interesa el plan ' + a.dataset.waPlan + ' para mi negocio.'); a.target = '_blank'; a.rel = 'noopener'; });
-  const soc = [];
-  if (CONFIG.INSTAGRAM) soc.push('<a href="' + esc(CONFIG.INSTAGRAM) + '" target="_blank" rel="noopener" aria-label="Instagram">' + svg('ig') + '</a>');
-  if (CONFIG.FACEBOOK) soc.push('<a href="' + esc(CONFIG.FACEBOOK) + '" target="_blank" rel="noopener" aria-label="Facebook">' + svg('fb') + '</a>');
-  soc.push('<a href="' + waLink(CONFIG.WHATSAPP_CONTACTO) + '" target="_blank" rel="noopener" aria-label="WhatsApp">' + svg('wa') + '</a>');
-  soc.push('<a href="' + mailLink() + '" aria-label="Email">' + svg('mail') + '</a>');
-  $('#social').innerHTML = soc.join('');
-  $('#year').textContent = new Date().getFullYear();
-})();
-function renderFooterBarrios() {
-  const c = count(DATA.filter((r) => r.tipo === 'veterinaria').map(barrioDe).filter(Boolean));
-  $('#fBarrios').innerHTML = Object.keys(c).sort((a, b) => c[b] - c[a]).slice(0, 14).map((b) => '<a href="/veterinarias/' + slugify(b) + '">' + esc(b) + '</a>').join('');
-}
-
-/* ---------- búsqueda hero y menú ---------- */
-$('#heroForm').addEventListener('submit', (e) => { e.preventDefault(); F.q = $('#heroQ').value; update(); $('#directorio').scrollIntoView(); });
-let tq; $('#heroQ').addEventListener('input', (e) => { clearTimeout(tq); tq = setTimeout(() => { F.q = e.target.value; update(); }, 250); });
-$('#menuBtn').addEventListener('click', () => { const m = $('#mnav'); const o = m.classList.toggle('open'); $('#menuBtn').setAttribute('aria-expanded', o); });
-$$('#mnav a').forEach((a) => a.addEventListener('click', () => { $('#mnav').classList.remove('open'); $('#menuBtn').setAttribute('aria-expanded', 'false'); }));
-
-// Refresca "Abierto ahora" cada minuto sin recargar
-setInterval(() => { if (DATA.length) { render(false); if ($('#urgDlg').open) renderUrg(); } }, 60000);
-
-load();
-</script>
+<script src="/assets/horario.js"></script>
+<script src="/assets/app.js"></script>
 <script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>

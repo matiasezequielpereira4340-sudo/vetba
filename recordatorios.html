@@ -6,7 +6,7 @@
 <title>Recordatorio de vacunas para perros y gatos gratis — VetBA</title>
 <meta name="description" content="Cargá la última antirrábica, desparasitación y vacuna séptuple o triple felina de tu mascota y agendá las próximas en Google Calendar o en tu celular. Gratis y sin registrarte.">
 <link rel="canonical" href="https://www.vetba.com.ar/recordatorios">
-<meta name="theme-color" content="#0E7490">
+<meta name="theme-color" content="#071522">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="VetBA">
 <meta property="og:locale" content="es_AR">
@@ -21,62 +21,46 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/vetba.css">
 <style>
-:root{--brand:#0E7490;--ink:#0F172A;--ink-2:#334155;--mute:#64748B;--bg:#F8FAFC;--line:#E2E8F0;--ok:#047857;--ok-bg:#ECFDF5;--bad:#B91C1C;--bad-bg:#FEF2F2;--warn:#92400E;--warn-bg:#FFFBEB;--wa:#128C7E;--r:14px}
-*{box-sizing:border-box}
-body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.5}
-a{color:var(--brand)}
-button,input,select{font:inherit}
-.top{background:#fff;border-bottom:1px solid var(--line)}
-.top .wrap{display:flex;align-items:center;justify-content:space-between;min-height:56px}
-.logo{font-weight:800;font-size:20px;color:var(--ink);text-decoration:none}
-.wrap{max-width:820px;margin:0 auto;padding:0 16px}
-h1{font-size:clamp(25px,6vw,34px);line-height:1.15;margin:20px 0 8px;letter-spacing:-.4px}
-h2{font-size:20px;margin:0 0 8px}
-.lead{color:var(--ink-2);margin:0 0 16px}
-.box{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:16px;margin:0 0 14px;box-shadow:0 1px 2px rgba(15,23,42,.05)}
-.disc{background:var(--warn-bg);border:1px solid #FDE68A;color:var(--warn);border-radius:12px;padding:12px 14px;font-weight:600;margin:0 0 14px}
-.grid{display:grid;gap:12px}
+.reco{padding:0 0 10px}
+.reco>.wrap,.cab .wrap{max-width:900px}
+.cab h1{max-width:14ch}
+.box h2{font-size:25px;margin:0 0 16px}
+.disc{background:var(--aviso-bg);color:var(--aviso);border-radius:14px;padding:14px 16px;font-weight:500;font-size:16px;margin:26px 0 0}
+.grid{display:grid;gap:18px}
+.grid>*{min-width:0}
 @media(min-width:640px){.grid{grid-template-columns:1fr 1fr}}
-label{display:block;font-weight:700;font-size:14px;margin:0 0 4px}
-input,select{width:100%;min-height:48px;border:1px solid #CBD5E1;border-radius:12px;padding:0 12px;background:#fff;color:var(--ink);font-size:16px}
-.hint{font-size:12.5px;color:var(--mute);margin-top:3px}
-.seg{display:flex;gap:8px}
-.seg label{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;border:1px solid #CBD5E1;border-radius:12px;cursor:pointer;font-size:16px}
-.seg input{width:auto;min-height:0}
-.seg label:has(input:checked){border-color:var(--brand);background:#ECFEFF;color:var(--brand)}
-.b{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:48px;padding:0 16px;border-radius:12px;font-weight:700;text-decoration:none;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;font-size:15px}
-.b.pri{background:var(--brand);border-color:var(--brand);color:#fff}
-.b.dark{background:var(--ink);border-color:var(--ink);color:#fff}
-.b.wa{background:var(--wa);border-color:var(--wa);color:#fff}
-.b.sm{min-height:44px;font-size:14px;padding:0 12px}
-.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-.pet-h{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
-.ev{display:grid;gap:6px;border-top:1px solid var(--line);padding:12px 0}
-.ev:first-of-type{border-top:0}
-.ev .when{font-size:18px;font-weight:800}
-.tag{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:2px 9px}
-.tag.ok{background:var(--ok-bg);color:var(--ok)}
-.tag.late{background:var(--bad-bg);color:var(--bad)}
-.tag.nd{background:#F1F5F9;color:var(--mute)}
-.cards{display:grid;gap:10px}
-.card{border:1px solid var(--line);border-radius:12px;padding:12px;background:#fff}
-.card h3{margin:0 0 2px;font-size:16px}
-.meta{font-size:14px;color:var(--ink-2)}
-.acts{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:8px;margin-top:8px}
-.state{border:1px dashed var(--line);border-radius:12px;padding:16px;text-align:center;color:var(--mute)}
-.note{font-size:13px;color:var(--mute)}
-.err{color:var(--bad);font-weight:600}
-footer{text-align:center;color:var(--mute);font-size:14px;padding:24px 16px 40px}
+.grid label,.grid .lbl{display:block;font-weight:600;font-size:16px;margin:0 0 7px}
+input,select{width:100%;min-width:0;min-height:52px;border:1px solid var(--linea-2);border-radius:14px;padding:0 14px;background:var(--noche-2);color:var(--texto);font-size:16px}
+.hint{font-size:14.5px;color:var(--tenue);margin-top:6px}
+.seg{display:flex;gap:9px}
+.grid .seg label{flex:1;display:flex;align-items:center;justify-content:center;gap:9px;min-height:52px;margin:0;border:1px solid var(--linea-2);border-radius:14px;cursor:pointer}
+.seg input{width:20px;height:20px;min-height:0;accent-color:var(--agua)}
+.seg label:has(input:checked){border-color:var(--agua);background:var(--agua-osc)}
+.row{margin-top:22px}
+.pet-h{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.ev{display:grid;gap:8px;border-top:1px solid var(--linea);padding:18px 0;justify-items:start}
+.ev:last-child{padding-bottom:0}.pet-h+.ev{margin-top:16px}
+.ev .when{font:700 23px/1.2 var(--titulo);color:var(--miel)}
+.ev .when:first-letter{text-transform:uppercase}
+.tag.late{color:var(--mal);border-color:var(--mal)}
+.box .card{background:var(--noche-2)}
+@media(min-width:700px){.box .cards{grid-template-columns:repeat(3,minmax(0,1fr))}.box .cards .acts{grid-template-columns:1fr}}
+.err{color:var(--mal);font-weight:600;margin-top:14px}
+body{padding-bottom:0}
 </style>
 </head>
 <body>
-<header class="top"><div class="wrap"><a class="logo" href="/">VetBA</a><a href="/" class="b sm">Buscar veterinarias</a></div></header>
+<header class="top"><div class="wrap"><a class="logo" href="/" aria-label="VetBA, inicio"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="18" fill="#4FD8CB"/><g fill="#071522"><ellipse cx="22" cy="24" rx="5" ry="6.5"/><ellipse cx="42" cy="24" rx="5" ry="6.5"/><ellipse cx="13" cy="35" rx="4.3" ry="5.5"/><ellipse cx="51" cy="35" rx="4.3" ry="5.5"/><path d="M32 33c-8 0-14 9-14 14 0 4 3 6 7 6 3 0 4.5-1.5 7-1.5s4 1.5 7 1.5c4 0 7-2 7-6 0-5-6-14-14-14z"/></g></svg>VetBA</a><nav class="nav" aria-label="Principal"><a href="/#directorio">Buscar</a><a href="/veterinarias">Barrios</a><a href="/recordatorios">Vacunas</a><a href="/#planes">Para profesionales</a><a class="b urg" href="/?urgencia=1">Tengo una urgencia</a></nav><a class="b so-movil" href="/#directorio" style="margin-left:auto">Buscar</a></div></header>
 
-<main class="wrap">
+<main class="reco">
+<section class="cab"><div class="fondo"><picture><source media="(max-width:700px)" srcset="/media/vacunas-m.webp"><img src="/media/vacunas.webp" alt="" width="1600" height="1000" fetchpriority="high"></picture></div><div class="wrap">
   <h1>Recordatorio de vacunas para tu mascota</h1>
   <p class="lead">Cargá las últimas fechas y te armamos las próximas para agendar en Google Calendar o en el calendario de tu celular. Gratis y sin registrarte.</p>
-
+</div></section>
+<div class="wrap">
   <p class="disc" role="note">Las fechas son orientativas (refuerzos anuales y desparasitación cada 3 meses en adultos). El calendario de vacunación de tu mascota lo define tu veterinario, sobre todo en cachorros, gatitos, animales mayores o con enfermedades.</p>
 
   <form class="box" id="form" novalidate>
@@ -87,7 +71,7 @@ footer{text-align:center;color:var(--mute);font-size:14px;padding:24px 16px 40px
         <input id="nombre" name="nombre" required maxlength="40" placeholder="Ej: Luna" autocomplete="off">
       </div>
       <div>
-        <span id="espLbl" style="display:block;font-weight:700;font-size:14px;margin:0 0 4px">Especie</span>
+        <span id="espLbl" class="lbl">Especie</span>
         <div class="seg" role="radiogroup" aria-labelledby="espLbl">
           <label><input type="radio" name="especie" value="perro" checked> Perro</label>
           <label><input type="radio" name="especie" value="gato"> Gato</label>
@@ -126,12 +110,13 @@ footer{text-align:center;color:var(--mute);font-size:14px;padding:24px 16px 40px
     <div class="cards" id="vets"><div class="state">Elegí tu barrio para ver 3 veterinarias que vacunan.</div></div>
     <p class="note">Calificaciones de Google. Llamá antes de ir para confirmar turno y precio.</p>
   </section>
+</div>
 </main>
 
-<footer><a href="/">VetBA</a> · <a href="/terminos.html">Términos</a> · <a href="/privacidad.html">Privacidad</a></footer>
+<footer><div class="wrap"><p><a href="/">VetBA</a> · <a href="/veterinarias">Veterinarias por barrio</a> · <a href="/urgencias-24-horas">Urgencias 24 horas</a> · <a href="/recordatorios">Recordatorio de vacunas</a> · <a href="/terminos">Términos</a> · <a href="/privacidad">Privacidad</a> · <a href="mailto:contacto@vetba.com.ar">contacto@vetba.com.ar</a></p></div></footer>
 
 <script>
-const CONFIG = { WHATSAPP_CONTACTO: '5491160374306', DATA_URL: 'data.json', STORAGE_KEY: 'vetba_recordatorios_v1' };
+const CONFIG = { WHATSAPP_CONTACTO: '5491160374306', DATA_URL: '/data.json', STORAGE_KEY: 'vetba_recordatorios_v1' };
 
 window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
 function trackEvent(name, data) { try { window.va('event', { name: name, data: data || {} }); } catch (e) {} }
@@ -223,18 +208,18 @@ function renderPets() {
   box.innerHTML = PETS.map((p) => {
     const evs = eventos(p);
     return '<article class="box" id="pet-' + esc(p.id) + '">' +
-      '<div class="pet-h"><h2 style="margin:0">' + esc(p.nombre) + ' <small style="color:var(--mute);font-weight:600">(' + (p.especie === 'gato' ? 'gato' : 'perro') + ')</small></h2>' +
-      '<span><button class="b sm" type="button" data-edit="' + esc(p.id) + '">Editar</button> <button class="b sm" type="button" data-del="' + esc(p.id) + '">Borrar</button></span></div>' +
+      '<div class="pet-h"><h2 style="margin:0">' + esc(p.nombre) + ' <small style="color:var(--tenue);font-weight:600">(' + (p.especie === 'gato' ? 'gato' : 'perro') + ')</small></h2>' +
+      '<span><button class="b" type="button" data-edit="' + esc(p.id) + '">Editar</button> <button class="b" type="button" data-del="' + esc(p.id) + '">Borrar</button></span></div>' +
       evs.map((e) => e.sinDato
         ? '<div class="ev"><b>' + esc(e.nombre) + '</b><span class="tag nd">Sin fecha cargada</span></div>'
         : '<div class="ev"><b>' + esc(e.nombre) + '</b>' +
             (e.atrasada ? '<span><span class="tag late">Atrasada desde el ' + fmt(e.prox) + '</span></span><span class="note">Consultá a tu veterinario lo antes posible. El recordatorio queda para mañana.</span>'
                         : '<span class="when">' + fmtLargo(e.prox) + '</span><span class="note">Última: ' + fmt(e.ult) + ' · ' + e.regla + '</span>') +
-            '<a class="b sm" href="' + esc(gcalLink(p, e)) + '" target="_blank" rel="noopener" data-gcal>Agregar a Google Calendar</a></div>'
+            '<a class="b" href="' + esc(gcalLink(p, e)) + '" target="_blank" rel="noopener" data-gcal>Agregar a Google Calendar</a></div>'
       ).join('') +
       '</article>';
   }).join('') +
-  (conEventos.length ? '<div class="box"><button class="b dark" type="button" id="icsAll" style="width:100%">Descargar .ics con todos los recordatorios</button><p class="note" style="margin:8px 0 0">Sirve para iPhone, Android y Outlook. Cada evento trae una alarma 3 días antes.</p></div>' : '');
+  (conEventos.length ? '<div class="box"><button class="b pri" type="button" id="icsAll" style="width:100%">Descargar .ics con todos los recordatorios</button><p class="note" style="margin:8px 0 0">Sirve para iPhone, Android y Outlook. Cada evento trae una alarma 3 días antes.</p></div>' : '');
 }
 document.addEventListener('click', (e) => {
   const d = e.target.closest('[data-del]');
@@ -303,9 +288,9 @@ function renderVets(origin, barrio) {
     return '<div class="card"><h3><a href="/?ficha=' + encodeURIComponent(r.slug) + '">' + esc(r.nombre) + '</a></h3>' +
       '<div class="meta">' + esc(r.direccion) + (barrioDe(r) ? ' · ' + esc(barrioDe(r)) : '') + (r._d != null ? ' · a ' + (r._d < 1 ? Math.round(r._d * 1000) + ' m' : nf1.format(r._d) + ' km') : '') + '</div>' +
       (+r.rating > 0 ? '<div class="meta">' + nf1.format(r.rating) + ' ★ (' + (r['reseñas'] || 0) + ' reseñas en Google)</div>' : '') +
-      '<div class="acts">' + (t ? '<a class="b pri sm" href="' + t + '" data-track="Llamar"' + da + '>Llamar</a>' : '') +
-      (w ? '<a class="b wa sm" href="' + w + '" target="_blank" rel="noopener" data-track="WhatsApp"' + da + '>WhatsApp</a>' : '') +
-      '<a class="b sm" target="_blank" rel="noopener" data-track="Como llegar"' + da + ' href="https://www.google.com/maps/dir/?api=1&destination=' + r.lat + ',' + r.lng + (r.placeId ? '&destination_place_id=' + encodeURIComponent(r.placeId) : '') + '">Cómo llegar</a></div></div>';
+      '<div class="acts">' + (t ? '<a class="b call" href="' + t + '" data-track="Llamar"' + da + '>Llamar</a>' : '') +
+      (w ? '<a class="b wa" href="' + w + '" target="_blank" rel="noopener" data-track="WhatsApp"' + da + '>WhatsApp</a>' : '') +
+      '<a class="b" target="_blank" rel="noopener" data-track="Como llegar"' + da + ' href="https://www.google.com/maps/dir/?api=1&destination=' + r.lat + ',' + r.lng + (r.placeId ? '&destination_place_id=' + encodeURIComponent(r.placeId) : '') + '">Cómo llegar</a></div></div>';
   }).join('') : '<div class="state">No tenemos veterinarias que vacunen cargadas en ese barrio. Probá con "Usar mi ubicación".</div>';
 }
 fetch(CONFIG.DATA_URL).then((r) => { if (!r.ok) throw 0; return r.json(); }).then((d) => {

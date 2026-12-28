@@ -2,27 +2,27 @@
 <html lang="es-AR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#071522">
 <title>Política de privacidad — VetBA</title>
 <meta name="description" content="Cómo trata VetBA los datos personales (Ley 25.326).">
 <link rel="canonical" href="https://www.vetba.com.ar/privacidad">
 <meta name="robots" content="noindex,follow">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="preload" href="/assets/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/vetba.css">
 <style>
-body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#0F172A;background:#F8FAFC;line-height:1.6}
-header{background:#fff;border-bottom:1px solid #E2E8F0}
-header a{display:inline-flex;align-items:center;min-height:56px;padding:0 16px;font-weight:800;font-size:20px;color:#0F172A;text-decoration:none}
-main{max-width:760px;margin:0 auto;padding:20px 16px 48px}
-h1{font-size:28px;line-height:1.2;margin:8px 0}
-h2{font-size:19px;margin:26px 0 6px}
-.draft{background:#FFFBEB;border:1px solid #FDE68A;color:#92400E;border-radius:12px;padding:12px 14px;font-weight:600}
-a{color:#0E7490}
-footer{text-align:center;color:#64748B;font-size:14px;padding:20px 16px 40px}
+main{width:min(760px,100% - 40px);margin-inline:auto;padding:38px 0 10px}
+main h1{font-size:clamp(32px,7vw,48px);margin:26px 0 10px}
+main h2{font-size:23px;margin:34px 0 8px}
+main p,main li{color:var(--suave)}main b{color:var(--texto)}main p+p{margin-top:12px}main li{margin-bottom:10px}
+.draft{background:var(--aviso-bg);border-radius:14px;padding:14px 16px;font-weight:600}main .draft{color:var(--aviso)}
+body{padding-bottom:0}
 </style>
 </head>
 <body>
-<header><a href="/">VetBA</a></header>
+<header class="top"><div class="wrap"><a class="logo" href="/" aria-label="VetBA, inicio"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="18" fill="#4FD8CB"/><g fill="#071522"><ellipse cx="22" cy="24" rx="5" ry="6.5"/><ellipse cx="42" cy="24" rx="5" ry="6.5"/><ellipse cx="13" cy="35" rx="4.3" ry="5.5"/><ellipse cx="51" cy="35" rx="4.3" ry="5.5"/><path d="M32 33c-8 0-14 9-14 14 0 4 3 6 7 6 3 0 4.5-1.5 7-1.5s4 1.5 7 1.5c4 0 7-2 7-6 0-5-6-14-14-14z"/></g></svg>VetBA</a><nav class="nav" aria-label="Principal"><a href="/#directorio">Buscar</a><a href="/veterinarias">Barrios</a><a href="/recordatorios">Vacunas</a><a href="/#planes">Para profesionales</a><a class="b urg" href="/?urgencia=1">Tengo una urgencia</a></nav><a class="b so-movil" href="/#directorio" style="margin-left:auto">Buscar</a></div></header>
 <main>
 <p class="draft">Borrador a revisar por un abogado antes de publicarse como definitivo. Texto genérico, no constituye asesoramiento legal.</p>
 <h1>Política de privacidad</h1>
@@ -53,6 +53,6 @@ footer{text-align:center;color:#64748B;font-size:14px;padding:20px 16px 40px}
 <h2>6. Seguridad y cambios</h2>
 <p>Aplicamos medidas razonables para proteger la información. Podemos actualizar esta política; la versión vigente es la publicada en esta página.</p>
 </main>
-<footer><a href="/">Volver a VetBA</a> · <a href="/terminos.html">Términos</a> · <a href="/privacidad.html">Privacidad</a> · <a href="mailto:contacto@vetba.com.ar">contacto@vetba.com.ar</a></footer>
+<footer><div class="wrap"><p><a href="/">VetBA</a> · <a href="/veterinarias">Veterinarias por barrio</a> · <a href="/urgencias-24-horas">Urgencias 24 horas</a> · <a href="/recordatorios">Recordatorio de vacunas</a> · <a href="/terminos">Términos</a> · <a href="/privacidad">Privacidad</a> · <a href="mailto:contacto@vetba.com.ar">contacto@vetba.com.ar</a></p></div></footer>
 </body>
 </html>

@@ -57,7 +57,10 @@ npm run build:seo
 - Franja que cruza la medianoche: `"20:00-02:00"` (cierra a las 2 del día siguiente).
 - Abierto todo el día: `"00:00-24:00"`.
 - Abierto siempre: `{"24h": true}` (no hace falta cargar los días).
-- Si un registro no tiene `horarios`, el sitio muestra **"Horario no informado"** y no aparece en el filtro "Abierto ahora".
+- Si un registro no tiene `horarios`, el sitio muestra **"Horario sin confirmar"** y nunca figura como abierto.
+- `horarios_dudosos`: horario sacado de circulación porque no cierra (por ejemplo, una peluquería que Google da como 24 h). No se muestra ni cuenta como abierto. Cuando se confirma, se pasa a `horarios`.
+- `h24_fuente: "web"` y `h24_detalle`: el "24 horas" está confirmado en la web del propio lugar. Sin este campo, el sitio aclara que figura así en Google.
+- `a_domicilio: true`: atiende en la casa del cliente, no se ofrece "Cómo llegar".
 
 ## Campos opcionales nuevos (completar a medida que los establecimientos los informen)
 
