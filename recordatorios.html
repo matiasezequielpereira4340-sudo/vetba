@@ -228,8 +228,6 @@ document.addEventListener('click', (e) => {
   if (ed) { const p = PETS.find((x) => x.id === ed.dataset.edit); if (p) fillForm(p); return; }
   if (e.target.closest('#icsAll')) downloadICS(PETS.filter((p) => eventos(p).some((x) => !x.sinDato)), 'vacunas-mascotas-vetba.ics');
   if (e.target.closest('[data-gcal]')) trackEvent('Google Calendar', {});
-  const t = e.target.closest('[data-track]');
-  if (t) trackEvent(t.dataset.track, { ficha: t.dataset.id + ':' + t.dataset.slug, origen: 'recordatorios' });
 });
 
 /* ---------- formulario ---------- */
@@ -312,6 +310,7 @@ $('#geo').addEventListener('click', () => {
 syncEspecie();
 renderPets();
 </script>
+<script defer src="/assets/contador.js"></script>
 <script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>

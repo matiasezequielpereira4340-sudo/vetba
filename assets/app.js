@@ -403,7 +403,7 @@ $('#fichaDlg').addEventListener('close', () => { const p = new URLSearchParams(l
 document.addEventListener('click', (e) => {
   const c = (s) => e.target.closest(s); let x;
   if ((x = c('[data-ficha]'))) { abrirId(x.dataset.ficha); return; }
-  if ((x = c('[data-track]'))) trackEvent(x.dataset.track, { ficha: (x.dataset.id || '') + ':' + (x.dataset.slug || ''), origen: x.dataset.origen || '' });
+  if ((x = c('[data-track]')) && !/^(Llamar|WhatsApp|Como llegar)$/.test(x.dataset.track)) trackEvent(x.dataset.track, { ficha: (x.dataset.id || '') + ':' + (x.dataset.slug || ''), origen: x.dataset.origen || '' });
   if (c('[data-retry]')) load();
   if (c('[data-limpiar]')) limpiar();
   if ((x = c('[data-close]'))) x.closest('dialog').close();

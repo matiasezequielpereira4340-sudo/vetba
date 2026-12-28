@@ -82,7 +82,7 @@
     document.querySelectorAll('[data-semana]').forEach(function (el) { try { el.innerHTML = semanaHTML(JSON.parse(el.getAttribute('data-semana'))); } catch (x) {} });
     document.addEventListener('click', function (e) {
       var t = e.target.closest('[data-track]');
-      if (t) { try { w.va('event', { name: t.dataset.track, data: { ficha: t.dataset.id + ':' + t.dataset.slug, origen: t.dataset.origen || 'seo' } }); } catch (x) {} }
+      if (t && !/^(Llamar|WhatsApp|Como llegar)$/.test(t.dataset.track)) { try { w.va('event', { name: t.dataset.track, data: { ficha: t.dataset.id + ':' + t.dataset.slug, origen: t.dataset.origen || 'seo' } }); } catch (x) {} }
     });
   }
 })(typeof window === 'undefined' ? globalThis : window);

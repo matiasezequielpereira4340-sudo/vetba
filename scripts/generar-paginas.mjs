@@ -147,6 +147,7 @@ ${body}
 <div class="f-bottom"><p>Calificaciones y reseñas: Google. Los datos pueden cambiar, llamá antes de ir.${USA_OSM ? ' Parte de los datos de establecimientos: © <a href="https://www.openstreetmap.org/copyright">colaboradores de OpenStreetMap</a> (licencia ODbL).' : ''}</p><p>Las fotos de cabecera son ilustrativas y no muestran los locales. <a href="/#creditos">Créditos</a></p></div>
 </div></footer>
 <script src="/assets/horario.js"></script>
+<script defer src="/assets/contador.js"></script>
 <script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>

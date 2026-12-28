@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#071522">
+<title>Panel de toques | VetBA</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="origin">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="stylesheet" href="/assets/vetba.css">
+<link rel="stylesheet" href="/assets/panel.css">
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="logo" href="/" aria-label="VetBA, inicio"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="18" fill="#4FD8CB"/><g fill="#071522"><ellipse cx="22" cy="24" rx="5" ry="6.5"/><ellipse cx="42" cy="24" rx="5" ry="6.5"/><ellipse cx="13" cy="35" rx="4.3" ry="5.5"/><ellipse cx="51" cy="35" rx="4.3" ry="5.5"/><path d="M32 33c-8 0-14 9-14 14 0 4 3 6 7 6 3 0 4.5-1.5 7-1.5s4 1.5 7 1.5c4 0 7-2 7-6 0-5-6-14-14-14z"/></g></svg>VetBA</a><span class="top-t">Panel de toques</span><button class="b" id="salir" type="button" hidden>Salir</button></div></header>
+<main class="wrap">
+<p class="aviso" id="aviso" hidden></p>
+
+<section class="puerta" id="puerta" hidden>
+  <h1 id="puertaT">Entrá a tu panel</h1>
+  <p class="lead" id="puertaP">Acá ves cuántas veces tocaron los botones de cada ficha.</p>
+  <form id="fClave" novalidate>
+    <label for="clave" id="claveL">Clave</label>
+    <input id="clave" type="password" maxlength="72" autocomplete="current-password" required>
+    <div id="otra" hidden><label for="clave2">Repetila</label><input id="clave2" type="password" maxlength="72" autocomplete="new-password"></div>
+    <p class="error" id="claveE" role="alert"></p>
+    <button class="b call" type="submit" id="claveB">Entrar</button>
+  </form>
+</section>
+
+<section id="panel" hidden>
+  <div class="filtros">
+    <div class="chips" role="group" aria-label="Período" id="periodos">
+      <button class="chip" type="button" data-p="7">7 días</button><button class="chip" type="button" data-p="30">30 días</button><button class="chip" type="button" data-p="mes">Este mes</button><button class="chip" type="button" data-p="pasado">Mes pasado</button><button class="chip" type="button" data-p="fechas">Elegir fechas</button>
+    </div>
+    <div class="fechas" id="fechas" hidden><label>Desde <input type="date" id="desde"></label><label>Hasta <input type="date" id="hasta"></label><button class="b" type="button" id="verFechas">Ver</button></div>
+  </div>
+  <p class="error" id="panelE" role="alert"></p>
+
+  <div class="resumen">
+    <div class="total"><p id="rango"></p><h1><b id="nTotal">0</b> <span id="tTotal">toques</span></h1><p id="cambio"></p></div>
+    <div class="tres" id="tres"></div>
+  </div>
+
+  <div class="graf"><div class="graf-c"><h2>Día por día</h2><p class="leyenda" id="leyenda"></p></div><div id="dias" class="plot"></div></div>
+
+  <div class="graf"><h2>De dónde venían</h2><div id="fuentes" class="barras"></div></div>
+
+  <div class="lista-c"><h2>Por veterinaria</h2><button class="b" type="button" id="csv">Descargar planilla</button></div>
+  <div class="busca"><input type="search" id="q" placeholder="Nombre o barrio" aria-label="Buscar por nombre o barrio"><select id="tipo" aria-label="Rubro"><option value="">Todos los rubros</option><option value="veterinaria">Veterinarias</option><option value="peluqueria">Peluquerías</option><option value="petshop">Pet shops</option><option value="laboratorio">Laboratorios</option></select><select id="zona" aria-label="Zona"><option value="">Todas las zonas</option><option>CABA</option><option>GBA Norte</option><option>GBA Oeste</option><option>GBA Sur</option></select></div>
+  <p class="note" id="cuantas"></p>
+  <ol class="fichas" id="fichas"></ol>
+  <button class="b" type="button" id="mas" hidden>Mostrar más</button>
+  <p class="note pie" id="pie"></p>
+</section>
+</main>
+
+<dialog id="det" aria-labelledby="detT"><div class="det"><div class="det-c"><h2 id="detT"></h2><button class="b" type="button" id="detX">Cerrar</button></div><div id="detB"></div></div></dialog>
+<div class="tip" id="tip" role="status" hidden></div>
+<script src="/assets/panel.js"></script>
+</body>
+</html>
