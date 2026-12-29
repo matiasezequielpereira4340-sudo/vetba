@@ -152,7 +152,7 @@ ${body}
 <div class="f-bottom"><p>Calificaciones y reseñas: Google. Los datos pueden cambiar, llamá antes de ir.${USA_OSM ? ' Parte de los datos de establecimientos: © <a href="https://www.openstreetmap.org/copyright">colaboradores de OpenStreetMap</a> (licencia ODbL).' : ''}</p><p>Las fotos son ilustrativas y no muestran los locales. <a href="/#creditos">Créditos</a></p></div>
 </div></footer>
 <script src="/assets/horario.js"></script>
-${body.includes("ciudad-fondo") ? '<script defer src="/assets/ciudad.js"></script>\n<script defer src="/assets/fondo.js"></script>\n' : ''}<script defer src="/assets/contador.js"></script>
+${body.includes("ciudad-fondo") ? '<script defer src="/assets/ciudad.js"></script>\n<script defer src="/assets/fondo.js"></script>\n' : ''}${body.includes('id="mapaFicha"') ? '<script defer src="/assets/mapa.js"></script>\n' : ''}<script defer src="/assets/contador.js"></script>
 <script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>
@@ -335,7 +335,7 @@ for (const r of data) {
   const cerca = (b ? porBarrio.get(b) : data.filter((x) => x.zona === r.zona)).filter((x) => x.id !== r.id).map((x) => [x, km(r, x)]).sort((a, c) => a[1] - c[1]).slice(0, 4).map(([x]) => x);
   const chips = (arr, fn) => arr.map((x) => '<span class="tag">' + esc(fn(x)) + '</span>').join('');
   const lab = (s) => s.charAt(0).toUpperCase() + s.slice(1).replace(/_/g, ' ');
-  const osm = typeof r.lat === 'number' ? 'https://www.openstreetmap.org/export/embed.html?bbox=' + (r.lng - 0.006) + '%2C' + (r.lat - 0.004) + '%2C' + (r.lng + 0.006) + '%2C' + (r.lat + 0.004) + '&layer=mapnik&marker=' + r.lat + '%2C' + r.lng : '';
+  const conMapa = typeof r.lat === 'number';
   const claim = 'Hola VetBA, soy el dueño/encargado de "' + r.nombre + '" (ficha #' + r.id + ', ' + r.slug + ') y quiero reclamar la ficha.';
   const cab = bc.html +
     h1(r.nombre) +
@@ -348,7 +348,7 @@ for (const r of data) {
   const resto =
     '<div class="duo"><section class="box"><h2>Horario</h2>' + semanaTabla(r) +
       (!r.horarios && r.horario && !/horario comercial|24\s*horas/i.test(r.horario) ? '<p class="note">Referencia sin confirmar: ' + esc(r.horario) + '.</p>' : '') + '</section>' +
-    (osm ? '<iframe class="map" loading="lazy" title="Mapa de ' + esc(r.nombre) + '" src="' + osm + '"></iframe>' : '') + '</div>' +
+    (conMapa ? '<div class="map" id="mapaFicha" role="region" aria-label="Mapa de ' + esc(r.nombre) + '" data-lat="' + r.lat + '" data-lng="' + r.lng + '"></div>' : '') + '</div>' +
     galeria +
     (serviciosDe(r).length ? '<h2>Servicios</h2><div class="tags">' + chips(serviciosDe(r), servLabel) + '</div>' : '') +
     (ARR(r.especialidades).length ? '<h2>Especialidades</h2><div class="tags">' + chips(ARR(r.especialidades), lab) + '</div>' : '') +
