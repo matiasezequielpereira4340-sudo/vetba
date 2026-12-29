@@ -83,7 +83,7 @@
       var hor = C.hor;
       if (hor > -40) {
         var g = x.createLinearGradient(0, 0, 0, Math.max(1, hor)); g.addColorStop(0, css(c[0])); g.addColorStop(1, css(c[1])); x.fillStyle = g; x.fillRect(0, 0, W, hor + 1);
-        g = x.createLinearGradient(0, hor, 0, hor + H * .26); g.addColorStop(0, css(c[1], .72)); g.addColorStop(.35, css(c[1], .2)); g.addColorStop(1, css(c[1], 0)); x.fillStyle = g; x.fillRect(0, hor, W, H * .26);
+        g = x.createLinearGradient(0, hor, 0, hor + H * .26); g.addColorStop(0, css(c[1], 1)); g.addColorStop(.3, css(c[1], .34)); g.addColorStop(1, css(c[1], 0)); x.fillStyle = g; x.fillRect(0, hor, W, H * .26);
         if (dia < .35) { var r = azar(77); x.fillStyle = '#DCE6FF'; for (i = 0; i < 70; i++) { var ex = r() * W, ey = r() * hor * .8, a = r(); x.globalAlpha = (.35 - dia) * a * 1.5; x.fillRect(ex, ey, a > .85 ? 1.6 : 1, a > .85 ? 1.6 : 1); } x.globalAlpha = 1; }
       }
       if (S.polis) { x.lineWidth = 1; x.strokeStyle = 'rgba(150,180,255,' + (.07 + e * .13) + ')'; x.fillStyle = 'rgba(120,155,255,' + (.035 + e * .035) + ')'; S.polis.forEach(function (q) { linea(x, q, true); x.fill(); x.stroke(); }); }

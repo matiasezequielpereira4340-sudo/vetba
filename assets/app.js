@@ -288,7 +288,7 @@ function renderQue() {
   const c = count(DATA.map((r) => r.tipo));
   $('#que').innerHTML = QUE.map(([t, n, f, v], i) => {
     const l = DATA.filter((r) => r.tipo === t && r.horarios && r.telefono_e164 && r.rating && r.a_domicilio !== true).sort((a, b) => score(b) - score(a)).slice(0, 3);
-    return '<div class="panel' + (i ? '' : ' on') + '"' + (v ? ' data-video="' + f + '"' : '') + '><img src="/media/' + f + '.webp" alt="" loading="lazy" width="900" height="900"><button class="panel-b" type="button" aria-expanded="' + !i + '"><b>' + n + '</b><span>' + plural(c[t], TIPOS[t].toLowerCase(), TIPOS_PL[t].toLowerCase()) + '</span></button>' +
+    return '<div class="panel' + (i ? '' : ' on') + '" data-p="' + t + '"' + (v ? ' data-video="' + f + '"' : '') + '><img src="/media/' + f + '.webp" alt="" loading="lazy" width="900" height="900"><button class="panel-b" type="button" aria-expanded="' + !i + '"><b>' + n + '</b><span>' + plural(c[t], TIPOS[t].toLowerCase(), TIPOS_PL[t].toLowerCase()) + '</span></button>' +
       '<div class="panel-l"><ol aria-label="Las mejor calificadas en Google">' + l.map((r) => '<li><button type="button" data-ficha="' + r.id + '">' + esc(r.nombre) + '</button><span>' + nf1.format(r.rating) + ' ★ <small>(' + nf0.format(r['reseñas'] || 0) + ')</small></span></li>').join('') + '</ol><button class="b pri" type="button" data-ir="' + t + '">Ver todas</button></div></div>';
   }).join('');
   $('#que').addEventListener('click', (e) => { const b = e.target.closest('.panel-b'); if (b) abrirPanel(b.parentNode); });
@@ -477,6 +477,8 @@ function updateMap() {
     pts.push([r.lat, r.lng]);
   });
   if (USER && F.cerca) { L.circleMarker([USER.lat, USER.lng], { radius: 9, color: '#060A20', weight: 3, fillColor: '#fff', fillOpacity: 1 }).bindPopup('Tu ubicación').addTo(LAYER); MAP.setView([USER.lat, USER.lng], 14); return; }
+  // Con muchos resultados repartidos se encuadra donde está la mayoría, no el punto más lejano.
+  if (pts.length > 150) { MAP.setView([-34.565, -58.5], 11); return; }
   if (pts.length) MAP.fitBounds(pts, { padding: [30, 30], maxZoom: 15 });
 }
 new IntersectionObserver((en, io) => { if (en.some((x) => x.isIntersecting) && getComputedStyle($('#mapWrap')).display !== 'none') { ensureMap(); io.disconnect(); } }, { rootMargin: '200px' }).observe($('#mapWrap'));
