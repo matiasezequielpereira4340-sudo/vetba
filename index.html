@@ -6,7 +6,7 @@
 <title>VetBA — Veterinarias, urgencias 24 h y pet shops en CABA y GBA</title>
 <meta name="description" content="Directorio gratuito de veterinarias, urgencias 24 horas, peluquerías caninas, pet shops y laboratorios en CABA y GBA. Mirá quién está abierto ahora, llamá o pedí cómo llegar.">
 <link rel="canonical" href="https://www.vetba.com.ar/">
-<meta name="theme-color" content="#071522">
+<meta name="theme-color" content="#060A20">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="VetBA">
 <meta property="og:locale" content="es_AR">
@@ -23,13 +23,15 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preload" href="/assets/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/caslon.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/data.json" as="fetch" crossorigin>
+<link rel="preload" href="/media/perro-m.webp" as="image" type="image/webp" media="(max-width:899px)">
+<link rel="preload" href="/media/perro.webp" as="image" type="image/webp" media="(min-width:900px)">
 <link rel="stylesheet" href="/assets/vetba.css">
 <link rel="stylesheet" href="/assets/portada.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"VetBA","url":"https://www.vetba.com.ar/","inLanguage":"es-AR","description":"Directorio de veterinarias, urgencias 24 horas, peluquerías, pet shops y laboratorios de CABA y GBA."}</script>
 </head>
-<body>
+<body class="inicio">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
   <symbol id="i-wa" viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8v.5z"/></symbol>
@@ -40,19 +42,17 @@
   <symbol id="i-ig" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><line x1="17.5" y1="6.5" x2="17.5" y2="6.5"/></symbol>
   <symbol id="i-fb" viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></symbol>
   <symbol id="i-lupa" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></symbol>
+  <symbol id="i-flecha" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
 </svg>
 
-<header class="top">
+<header class="top" id="top">
   <div class="wrap">
-    <a class="logo" href="/" aria-label="VetBA, inicio">
-      <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="18" fill="#4FD8CB"/><g fill="#071522"><ellipse cx="22" cy="24" rx="5" ry="6.5"/><ellipse cx="42" cy="24" rx="5" ry="6.5"/><ellipse cx="13" cy="35" rx="4.3" ry="5.5"/><ellipse cx="51" cy="35" rx="4.3" ry="5.5"/><path d="M32 33c-8 0-14 9-14 14 0 4 3 6 7 6 3 0 4.5-1.5 7-1.5s4 1.5 7 1.5c4 0 7-2 7-6 0-5-6-14-14-14z"/></g></svg>
-      VetBA
-    </a>
+    <a class="logo" href="/" aria-label="VetBA, inicio"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="32" fill="#FFC46B"/><g fill="#060A20"><ellipse cx="22.5" cy="22" rx="4.8" ry="6.3"/><ellipse cx="41.5" cy="22" rx="4.8" ry="6.3"/><ellipse cx="13.6" cy="33" rx="4.2" ry="5.4"/><ellipse cx="50.4" cy="33" rx="4.2" ry="5.4"/><path d="M32 31c-7.6 0-13.4 8.6-13.4 13.4 0 3.800 2.900 5.700 6.700 5.700 2.900 0 4.300-1.400 6.700-1.400s3.800 1.400 6.700 1.400c3.800 0 6.700-1.900 6.700-5.700C45.400 39.600 39.600 31 32 31z"/></g></svg>VetBA</a>
     <nav class="nav" aria-label="Principal">
       <a href="#directorio">Buscar</a>
       <a href="#ciudad">Quién abre a cada hora</a>
       <a href="/recordatorios">Vacunas</a>
-      <a href="#planes">Para profesionales</a>
+      <a href="#profesionales">Sumá tu veterinaria</a>
       <button class="b urg" type="button" data-urgencia>Tengo una urgencia</button>
     </nav>
     <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mnav" aria-label="Abrir menú"><svg class="ico"><use href="#i-menu"/></svg></button>
@@ -62,94 +62,96 @@
     <a href="#ciudad">Quién abre a cada hora</a>
     <a href="/veterinarias">Veterinarias por barrio</a>
     <a href="/recordatorios">Recordatorio de vacunas</a>
-    <a href="#planes">Para profesionales</a>
+    <a href="#profesionales">Sumá tu veterinaria</a>
     <a href="#contacto">Contacto</a>
   </nav>
 </header>
 
 <main>
-<section class="hero" aria-labelledby="h1">
-  <div class="hero-media" id="heroMedia" data-video="portada">
-    <picture><source media="(max-width:700px)" srcset="/media/portada-m.webp"><img src="/media/portada.webp" alt="" width="1920" height="1280" fetchpriority="high"></picture>
-  </div>
-  <div class="wrap hero-in">
-    <h1 id="h1">¿Quién atiende a tu mascota ahora?</h1>
-    <p class="lead">Veterinarias, urgencias 24 h, peluquerías y pet shops de CABA y GBA, con teléfono y cómo llegar.</p>
-    <form class="search" role="search" id="heroForm" autocomplete="off">
-      <svg class="ico" aria-hidden="true"><use href="#i-lupa"/></svg>
-      <label class="sr" for="heroQ">Buscar por barrio, nombre o dirección</label>
-      <input id="heroQ" type="search" placeholder="Barrio, nombre o calle" enterkeyhint="search" role="combobox" aria-expanded="false" aria-controls="sug" aria-autocomplete="list">
-      <button class="b pri" type="submit">Buscar</button>
-      <ul id="sug" class="sug" role="listbox" aria-label="Sugerencias" hidden></ul>
-    </form>
-    <button class="b big urg hero-urg" type="button" data-urgencia>Tengo una urgencia</button>
-    <p class="vivo" id="vivo" aria-live="polite"></p>
+<section class="escena" id="escena" aria-labelledby="h1">
+  <span class="ancla" id="ciudad"></span>
+  <div class="escenario">
+    <canvas id="noche" role="img" aria-label="Buenos Aires de noche, con una luz por cada veterinaria abierta"></canvas>
+    <div class="animal" id="animal" data-animal="perro" aria-hidden="true">
+      <img class="perro" src="/media/perro.webp" srcset="/media/perro-m.webp 571w, /media/perro.webp 951w" sizes="(min-width:900px) 52vw, 92vw" alt="" width="951" height="1080" fetchpriority="high">
+      <img class="gato" data-src="/media/gato.webp" data-srcset="/media/gato-m.webp 500w, /media/gato.webp 834w" sizes="(min-width:900px) 46vw, 88vw" alt="" width="834" height="1000">
+    </div>
+    <div class="velo" aria-hidden="true"></div>
+
+    <div class="portada wrap" id="portada">
+      <div class="portada-top">
+        <p class="reloj" id="vivo" aria-live="polite"></p>
+        <div class="quien" role="group" aria-label="¿Para quién buscás?">
+          <button type="button" data-an="perro" aria-pressed="true">Perro</button>
+          <button type="button" data-an="gato" aria-pressed="false">Gato</button>
+        </div>
+      </div>
+      <h1 id="h1"><span id="hNum" class="num"></span> <span id="hTxt">Veterinarias abiertas ahora en Buenos Aires</span></h1>
+      <div class="portada-acc">
+        <button class="b big urg" type="button" data-urgencia>Tengo una urgencia</button>
+        <form class="search" role="search" id="heroForm" autocomplete="off">
+          <svg class="ico" aria-hidden="true"><use href="#i-lupa"/></svg>
+          <label class="sr" for="heroQ">Buscar por barrio, nombre o dirección</label>
+          <input id="heroQ" type="search" placeholder="Barrio, nombre o calle" enterkeyhint="search" role="combobox" aria-expanded="false" aria-controls="sug" aria-autocomplete="list">
+          <button class="ir" type="submit" aria-label="Buscar"><svg class="ico" aria-hidden="true"><use href="#i-flecha"/></svg></button>
+          <ul id="sug" class="sug" role="listbox" aria-label="Sugerencias" hidden></ul>
+        </form>
+      </div>
+      <p class="pista">Cada luz de la ciudad es una veterinaria que figura abierta en este momento.</p>
+    </div>
+
+    <div class="hora" id="hora" inert>
+      <div class="hora-cab wrap">
+        <h2>Mové la hora</h2>
+        <p class="hora-num"><b id="cNum">0</b> <span id="cTxt">abiertas</span></p>
+      </div>
+      <div class="hora-pie wrap">
+        <button class="b hora-pick" id="cPick" type="button" hidden></button>
+        <div class="seg" role="group" aria-label="Día">
+          <button type="button" data-dia="hoy" aria-pressed="true">Hoy</button>
+          <button type="button" data-dia="6" aria-pressed="false">Sábado</button>
+          <button type="button" data-dia="0" aria-pressed="false">Domingo</button>
+        </div>
+        <div class="curva" id="curva">
+          <svg id="curvaSvg" viewBox="0 0 960 100" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="cg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFC46B" stop-opacity=".62"/><stop offset="1" stop-color="#FFC46B" stop-opacity=".04"/></linearGradient><clipPath id="cc"><rect id="ccR" x="0" y="0" width="0" height="100"/></clipPath></defs><path id="cvA" fill="rgba(168,188,255,.16)"/><path id="cvB" fill="url(#cg)" clip-path="url(#cc)"/><path id="cvL" fill="none" stroke="rgba(200,212,255,.5)" stroke-width="1.2" vector-effect="non-scaling-stroke"/></svg>
+          <span class="aguja" id="aguja"><b id="cHora">00:00</b></span>
+          <input id="cRango" type="range" min="0" max="1425" step="15" value="0" aria-label="Hora del día">
+        </div>
+        <div class="horas" aria-hidden="true"><span>0 h</span><span>6</span><span>12</span><span>18</span><span>24</span></div>
+        <p class="note" id="cNota"></p>
+      </div>
+    </div>
   </div>
 </section>
 
-<section class="guardia" aria-labelledby="h-guardia">
+<section class="guardia" id="urgencias" aria-labelledby="h-guardia">
+  <div class="guardia-foto"><picture><source media="(max-width:899px)" srcset="/media/urgencia-m.webp"><img src="/media/urgencia.webp" alt="" loading="lazy" width="1500" height="1000"></picture></div>
   <div class="wrap guardia-in">
     <div class="guardia-txt">
-      <h2 id="h-guardia">Si es una urgencia, empezá por acá</h2>
-      <p class="lead">Elegí dónde estás y te mostramos primero las más cercanas. Solo aparecen las que tienen un horario publicado.</p>
+      <h2 id="h-guardia">Si es urgente, la más cercana primero</h2>
       <div class="guardia-form">
         <button class="b big urg" type="button" id="gGeo"><svg class="ico"><use href="#i-pin"/></svg>Usar mi ubicación</button>
         <label class="sr" for="gBarrio">Elegí tu barrio</label>
         <select id="gBarrio" class="sel"><option value="">Elegir mi barrio</option></select>
       </div>
-      <ul class="antes">
-        <li><b>Llamá primero.</b> Confirmá que puedan recibirte y avisá qué pasó.</li>
-        <li><b>Si no respira, convulsiona o sangra mucho,</b> salí hacia la más cercana y llamá en el camino.</li>
-        <li><b>Llevá</b> la libreta sanitaria y el envase de lo que haya comido o tomado.</li>
-      </ul>
     </div>
     <div class="guardia-lista" id="gLista" aria-live="polite"><div class="state">Cargando guardias…</div></div>
-  </div>
-</section>
-
-<section class="ciudad" id="ciudad" aria-labelledby="h-ciudad">
-  <div class="wrap">
-    <div class="ciudad-cab">
-      <h2 id="h-ciudad">Mové la hora y mirá qué queda abierto</h2>
-      <p class="lead">Cada punto es una veterinaria. Las encendidas atienden a esa hora, según el horario que publican.</p>
-    </div>
-    <div class="ciudad-mapa">
-      <canvas id="noche" role="img" aria-label="Mapa de CABA y alrededores con las veterinarias abiertas a la hora elegida"></canvas>
-      <div class="ciudad-num"><b id="cNum">0</b><span id="cTxt">veterinarias abiertas</span></div>
-      <button class="b ciudad-pick" id="cPick" type="button" hidden></button>
-    </div>
-    <div class="ciudad-ctl">
-      <div class="seg" role="group" aria-label="Día">
-        <button type="button" data-dia="hoy" aria-pressed="true">Hoy</button>
-        <button type="button" data-dia="6" aria-pressed="false">Sábado</button>
-        <button type="button" data-dia="0" aria-pressed="false">Domingo</button>
-      </div>
-      <label class="rango"><span id="cHora">00:00</span><span class="sr">Hora del día</span><input id="cRango" type="range" min="0" max="1425" step="15" value="0"></label>
-    </div>
-    <p class="note" id="cNota"></p>
+    <ul class="antes">
+      <li><b>Llamá primero</b>Confirmá que puedan recibirte y avisá qué pasó.</li>
+      <li><b>No respira, convulsiona o sangra mucho</b>Salí hacia la más cercana y llamá en el camino.</li>
+      <li><b>Llevá la libreta</b>Y el envase de lo que haya comido o tomado.</li>
+    </ul>
   </div>
 </section>
 
 <section class="que" aria-labelledby="h-que">
-  <div class="wrap">
-    <h2 id="h-que">¿Qué necesita?</h2>
-    <div class="que-grid" id="que"></div>
-  </div>
-</section>
-
-<section aria-labelledby="h-dest">
-  <div class="wrap">
-    <div class="fila-cab">
-      <div><h2 id="h-dest">Las mejor calificadas en Google</h2><p class="lead" id="destSub">Con teléfono y horario publicado.</p></div>
-      <div class="seg" role="group" aria-label="Rubro" id="destSeg"></div>
-    </div>
-    <div class="feat" id="destBox"><div class="state">Cargando…</div></div>
-  </div>
+  <div class="wrap"><h2 id="h-que">¿Qué necesita hoy?</h2></div>
+  <div class="paneles" id="que"></div>
 </section>
 
 <section id="directorio" aria-labelledby="h-dir">
   <div class="wrap">
-    <h2 id="h-dir">Buscá en todo el directorio</h2>
+    <h2 id="h-dir">Todo el directorio</h2>
     <div class="filters" id="filters">
       <div class="f-row" role="group" aria-label="Filtros rápidos">
         <button class="chip" type="button" aria-pressed="false" data-f="abierto">Abierto ahora</button>
@@ -164,7 +166,8 @@
         <select class="sel" id="fServicio" aria-label="Servicio"><option value="">Servicio</option></select>
         <select class="sel" id="fEspecialidad" aria-label="Especialidad" hidden><option value="">Especialidad</option></select>
         <select class="sel" id="fPago" aria-label="Medio de pago" hidden><option value="">Medio de pago</option></select>
-        <select class="sel" id="fExtra" aria-label="Más filtros" hidden><option value="">Más filtros</option></select>
+        <select class="sel" id="fExtra" aria-label="Más opciones" hidden><option value="">Más opciones</option></select>
+        <button class="linkbtn masf" type="button" id="masF" aria-expanded="false">Más filtros</button>
       </div>
     </div>
     <div class="f-bar">
@@ -185,65 +188,35 @@
   </div>
 </section>
 
-<section class="vacunas" aria-labelledby="h-reco">
-  <div class="wrap vacunas-in">
-    <div class="vacunas-foto"><picture><source media="(max-width:700px)" srcset="/media/vacunas-m.webp"><img src="/media/vacunas.webp" alt="" loading="lazy" width="1400" height="1000"></picture></div>
-    <div class="vacunas-txt">
-      <h2 id="h-reco">Que no se te pase la próxima vacuna</h2>
-      <p class="lead">Poné cuándo fue la última antirrábica y te decimos cuándo toca la que sigue.</p>
-      <form class="vac-form" id="vacForm">
-        <label for="vacFecha">Última antirrábica</label>
-        <div><input class="sel" id="vacFecha" type="date" required><button class="b pri" type="submit">Calcular</button></div>
-      </form>
-      <p class="vac-res" id="vacRes" aria-live="polite" hidden></p>
-      <p><a href="/recordatorios">Armar el recordatorio completo</a>, con desparasitación y aviso en tu calendario. Es gratis y sin registrarte.</p>
-    </div>
-  </div>
-</section>
-
-<section class="barrios" aria-labelledby="h-barrios">
-  <div class="wrap">
-    <div class="fila-cab">
-      <h2 id="h-barrios">Buscá por tu zona</h2>
-      <div class="seg" role="group" aria-label="Zona" id="zonaSeg"></div>
-    </div>
-    <div class="links" id="zonaBarrios"></div>
-    <p style="margin-top:20px"><a href="/veterinarias">Ver todos los barrios y partidos</a></p>
-  </div>
-</section>
-
 <section class="pro" id="profesionales" aria-labelledby="h-pro">
-  <div class="pro-media" id="proMedia" data-video="profesionales"><picture><source media="(max-width:700px)" srcset="/media/profesionales-m.webp"><img src="/media/profesionales.webp" alt="" loading="lazy" width="1920" height="1080"></picture></div>
+  <div class="pro-foto" aria-hidden="true"><picture><source media="(max-width:899px)" srcset="/media/ojos-m.webp"><img src="/media/ojos.webp" alt="" loading="lazy" width="1920" height="900"></picture></div>
   <div class="wrap pro-in">
-    <h2 id="h-pro">¿Tenés una veterinaria, una peluquería o un pet shop?</h2>
-    <p class="lead">Es probable que tu ficha ya esté en VetBA. Buscala, corregí tus datos gratis y sumá tu WhatsApp y tus horarios.</p>
+    <h2 id="h-pro">¿Tu veterinaria tiene la luz prendida?</h2>
+    <p class="lead" id="proApagadas">Las que no publican su horario quedan apagadas en el mapa. Si una es la tuya, prendela gratis.</p>
     <form class="search" id="proForm" autocomplete="off">
       <svg class="ico" aria-hidden="true"><use href="#i-lupa"/></svg>
       <label class="sr" for="proQ">Nombre de tu negocio</label>
-      <input id="proQ" type="search" placeholder="Nombre de tu negocio">
+      <input id="proQ" type="search" placeholder="Escribí el nombre de tu negocio">
     </form>
     <div id="proRes" class="pro-res" aria-live="polite"></div>
   </div>
-</section>
-
-<section id="planes" aria-labelledby="h-planes">
-  <div class="wrap">
-    <h2 id="h-planes">Planes para profesionales</h2>
-    <p class="lead">Precios finales por mes. Sin permanencia: cancelás cuando quieras.</p>
-    <div class="planes">
-      <article class="plan">
-        <h3>Gratis</h3>
-        <div class="price">$0 <small>por mes</small></div>
+  <div class="wrap planes" id="planes">
+    <div class="planes-txt">
+      <h3 class="planes-t" id="h-planes">Elegí un plan y mirá cómo cambia tu ficha</h3>
+      <div class="plan-tabs" role="tablist" aria-labelledby="h-planes">
+        <button role="tab" type="button" id="tab-gratis" data-plan="gratis" aria-selected="false" aria-controls="plan-gratis"><span>Gratis</span><b>$0</b></button>
+        <button role="tab" type="button" id="tab-pro" data-plan="pro" aria-selected="true" aria-controls="plan-pro"><span>Pro</span><b>$9.900</b></button>
+        <button role="tab" type="button" id="tab-premium" data-plan="premium" aria-selected="false" aria-controls="plan-premium"><span>Premium</span><b>$24.900</b></button>
+      </div>
+      <article class="plan" role="tabpanel" id="plan-gratis" aria-labelledby="tab-gratis" hidden>
         <ul>
           <li>Ficha básica: nombre, dirección y teléfono</li>
           <li>1 categoría</li>
           <li>Horario de atención</li>
         </ul>
-        <a class="b" data-wa-plan="Gratis" href="#">Reclamar mi ficha</a>
+        <a class="b big pri" data-wa-plan="Gratis" href="#">Reclamar mi ficha</a>
       </article>
-      <article class="plan pop">
-        <h3>Pro</h3>
-        <div class="price">$9.900 <small>por mes</small></div>
+      <article class="plan" role="tabpanel" id="plan-pro" aria-labelledby="tab-pro">
         <ul>
           <li>Badge Verificado</li>
           <li>Posición prioritaria en tu zona</li>
@@ -252,20 +225,55 @@
           <li>Hasta 6 servicios</li>
           <li>Precios de referencia en tu ficha</li>
         </ul>
-        <a class="b pri" data-wa-plan="Pro ($9.900/mes)" href="#">Quiero el plan Pro</a>
+        <a class="b big pri" data-wa-plan="Pro ($9.900/mes)" href="#">Quiero el plan Pro</a>
       </article>
-      <article class="plan">
-        <h3>Premium</h3>
-        <div class="price">$24.900 <small>por mes</small></div>
+      <article class="plan" role="tabpanel" id="plan-premium" aria-labelledby="tab-premium" hidden>
         <ul>
           <li>Todo lo del plan Pro</li>
           <li>Aparición destacada en el modo urgencia</li>
           <li>Soporte prioritario</li>
         </ul>
-        <a class="b" data-wa-plan="Premium ($24.900/mes)" href="#">Quiero el plan Premium</a>
+        <a class="b big pri" data-wa-plan="Premium ($24.900/mes)" href="#">Quiero el plan Premium</a>
       </article>
+      <p class="note">Precios finales por mes. Sin permanencia: cancelás cuando quieras.</p>
+      <p class="publi">¿Tenés una marca de alimentos, seguros o accesorios? <a id="adLink" href="#">Publicitá en VetBA</a>.</p>
     </div>
-    <p class="publi">¿Tenés una marca de alimentos, seguros o accesorios? <a id="adLink" href="#">Publicitá en VetBA</a>.</p>
+    <figure class="muestra" id="muestra">
+      <div class="telefono"><div class="pantalla" id="mock"></div></div>
+      <figcaption class="note" id="mockCap">Muestra de cómo se ve una ficha. Buscá tu negocio arriba para verla con tus datos.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="vacunas" aria-labelledby="h-reco">
+  <div class="vacunas-foto"><picture><source media="(max-width:899px)" srcset="/media/vacunas-m.webp"><img src="/media/vacunas.webp" alt="" loading="lazy" width="1500" height="1000"></picture></div>
+  <div class="wrap vacunas-in">
+    <h2 id="h-reco">¿Cuándo le toca la próxima vacuna?</h2>
+    <div class="libreta" id="libreta">
+      <form class="vac-form" id="vacForm">
+        <p class="lib-t">Libreta sanitaria</p>
+        <label for="vacFecha">Última antirrábica</label>
+        <input id="vacFecha" type="date" required>
+        <button class="b" type="submit">Calcular la próxima</button>
+      </form>
+      <div class="lib-hoja">
+        <p class="lib-t">Próxima dosis</p>
+        <p class="vac-res" id="vacRes" aria-live="polite">Poné la fecha y acá aparece el turno que sigue.</p>
+        <span class="sello" id="sello" aria-hidden="true"></span>
+      </div>
+    </div>
+    <p class="vac-mas"><a href="/recordatorios">Armar el recordatorio completo</a>, con desparasitación y aviso en tu calendario. Es gratis y sin registrarte.</p>
+  </div>
+</section>
+
+<section class="barrios" aria-labelledby="h-barrios">
+  <div class="wrap">
+    <div class="fila-cab">
+      <h2 id="h-barrios">Tu zona</h2>
+      <div class="seg" role="group" aria-label="Zona" id="zonaSeg"></div>
+    </div>
+    <div class="muro" id="zonaBarrios"></div>
+    <p class="muro-mas"><a href="/veterinarias">Ver todos los barrios y partidos</a></p>
   </div>
 </section>
 </main>
@@ -274,8 +282,8 @@
   <div class="wrap">
     <div class="f-grid">
       <div>
-        <div class="logo">VetBA</div>
-        <p style="margin:8px 0 0;max-width:38ch">Directorio de mascotas de CABA y GBA. VetBA no presta servicios veterinarios. Los datos pueden cambiar: llamá antes de ir.</p>
+        <div class="logo"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="32" fill="#FFC46B"/><g fill="#060A20"><ellipse cx="22.5" cy="22" rx="4.8" ry="6.3"/><ellipse cx="41.5" cy="22" rx="4.8" ry="6.3"/><ellipse cx="13.6" cy="33" rx="4.2" ry="5.4"/><ellipse cx="50.4" cy="33" rx="4.2" ry="5.4"/><path d="M32 31c-7.6 0-13.4 8.6-13.4 13.4 0 3.800 2.900 5.700 6.700 5.700 2.900 0 4.300-1.400 6.700-1.400s3.800 1.400 6.700 1.400c3.800 0 6.700-1.900 6.700-5.700C45.400 39.600 39.600 31 32 31z"/></g></svg>VetBA</div>
+        <p style="margin:14px 0 0;max-width:38ch">Directorio de mascotas de CABA y GBA. VetBA no presta servicios veterinarios. Los datos pueden cambiar: llamá antes de ir.</p>
         <div class="social" id="social"></div>
       </div>
       <div>
@@ -301,7 +309,7 @@
     </div>
     <div class="f-bottom">
       <p>© <span id="year">2026</span> VetBA. Calificaciones y reseñas: Google. Mapa © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">colaboradores de OpenStreetMap</a><span id="osmAttr" hidden>; parte de los datos de establecimientos también, bajo licencia ODbL</span>. Límites de barrios: Buenos Aires Data, Gobierno de la Ciudad.</p>
-      <details class="cred" id="creditos"><summary>Fotos y videos ilustrativos, no muestran los locales. Ver créditos</summary><ul><li><a href="https://commons.wikimedia.org/wiki/File:Dog_portrait_with_a_veterinarian_in_blue_uniform_holding_a_stethoscope_-_51647083727.jpg" target="_blank" rel="noopener">Perro con veterinaria (portada, foto y video)</a>, de Nenad Stojkovic, <a href="https://creativecommons.org/licenses/by/2.0" target="_blank" rel="noopener license">CC BY 2.0</a> (espejada, recortada y animada).</li><li><a href="https://commons.wikimedia.org/wiki/File:Close-up_of_a_veterinarian_examining_a_maltese_dog_with_a_stethoscope._(51687314898).jpg" target="_blank" rel="noopener">Perro en el control (profesionales, foto y video)</a>, de Nenad Stojkovic, <a href="https://creativecommons.org/licenses/by/2.0" target="_blank" rel="noopener license">CC BY 2.0</a> (recortada y animada).</li><li><a href="https://commons.wikimedia.org/wiki/File:Close-up_of_a_veterinarian_examining_a_maltese_dog.jpg" target="_blank" rel="noopener">Veterinaria revisando un maltés</a>, de Shixart1985, <a href="https://creativecommons.org/licenses/by/2.0" target="_blank" rel="noopener license">CC BY 2.0</a> (recortada).</li><li><a href="https://commons.wikimedia.org/wiki/File:Stethoscope_examination_of_an_orange_cat_in_Newark,_New_Jersey.jpg" target="_blank" rel="noopener">Gato en consulta</a>, de Veterinarian Pet Alliance, <a href="https://creativecommons.org/licenses/by/4.0" target="_blank" rel="noopener license">CC BY 4.0</a> (recortada).</li><li><a href="https://commons.wikimedia.org/wiki/File:Buenos_Aires_Cityline_at_Night_-_Irargerich.jpg" target="_blank" rel="noopener">Buenos Aires de noche</a>, de Luis Argerich, <a href="https://creativecommons.org/licenses/by/2.0" target="_blank" rel="noopener license">CC BY 2.0</a> (recortada).</li><li><a href="https://commons.wikimedia.org/wiki/File:Furry_gray_cat_(Unsplash).jpg" target="_blank" rel="noopener">Gato gris de pelo largo</a>, de Kamonnat Onnom, <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener license">CC0</a> (recortada).</li><li><a href="https://commons.wikimedia.org/wiki/File:Cat_(Unsplash).jpg" target="_blank" rel="noopener">Gatito parado</a>, de Marko Blažević, <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener license">CC0</a> (recortada).</li><li><a href="https://commons.wikimedia.org/wiki/File:Dog_stares_out_window_(Unsplash).jpg" target="_blank" rel="noopener">Perro en la ventana</a>, de Michael Mroczek, <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener license">CC0</a> (recortada).</li><li><a href="https://commons.wikimedia.org/wiki/File:Cat_resting_on_a_couch_(Unsplash).jpg" target="_blank" rel="noopener">Gato atigrado</a>, de Erik-Jan Leusink, <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener license">CC0</a> (recortada).</li></ul></details>
+      <details class="cred" id="creditos"><summary>Fotos y videos ilustrativos, no muestran los locales. Ver créditos</summary><ul><li><a href="https://commons.wikimedia.org/wiki/File:Happy_dog_at_Anjuna_Beach_(Unsplash).jpg" target="_blank" rel="noopener">Perro de la portada</a>, de Samantha Scholl, <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener license">CC0</a> (recortada y con luz de noche).</li><li><a href="https://commons.wikimedia.org/wiki/File:Cat_in_a_sunny_patch_(Unsplash).jpg" target="_blank" rel="noopener">Gato de la portada</a>, de Evan Qu, <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener license">CC0</a> (recortada).</li><li><a href="https://commons.wikimedia.org/wiki/File:Bel_Air,_Maryland_dog_(Unsplash).jpg" target="_blank" rel="noopener">Perro acostado</a>, de Mike Burke, <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener license">CC0</a> (recortada).</li><li><a href="https://commons.wikimedia.org/wiki/File:Walkhaven_Dog_Park,_Johannesburg,_South_Africa_(Unsplash).jpg" target="_blank" rel="noopener">Perro de pelo largo</a>, de Mpho Mojapelo, <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener license">CC0</a> (recortada).</li><li><a href="https://commons.wikimedia.org/wiki/File:Snuggly_kittens_(Unsplash).jpg" target="_blank" rel="noopener">Gatitos</a>, de Q’AILA, <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener license">CC0</a> (recortada).</li><li><a href="https://commons.wikimedia.org/wiki/File:Cat_eyes_up_close_(Unsplash).jpg" target="_blank" rel="noopener">Ojos de gato</a>, de Lucia Velez, <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener license">CC0</a> (recortada).</li><li><a href="https://commons.wikimedia.org/wiki/File:Andra_and_Billy.webm" target="_blank" rel="noopener">Video de la caricia</a>, de Joaquim Baeta, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener license">CC BY 4.0</a> (recortado y en bucle).</li><li><a href="https://commons.wikimedia.org/wiki/File:Rury_Feeds_the_Faculty_of_Biology_Cats.webm" target="_blank" rel="noopener">Video de los gatos comiendo</a>, de Joaquim Baeta, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener license">CC BY 4.0</a> (recortado y en bucle).</li></ul></details>
     </div>
   </div>
 </footer>
@@ -332,6 +340,7 @@
 </dialog>
 
 <script src="/assets/horario.js"></script>
+<script src="/assets/ciudad.js"></script>
 <script src="/assets/app.js"></script>
 <script defer src="/assets/contador.js"></script>
 <script defer src="/_vercel/insights/script.js"></script>

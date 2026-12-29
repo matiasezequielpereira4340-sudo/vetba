@@ -7,7 +7,7 @@ const CONFIG = {
   INSTAGRAM: '',
   FACEBOOK: '',
   DATA_URL: '/data.json',
-  PAGE_SIZE: innerWidth < 700 ? 8 : 20,
+  PAGE_SIZE: innerWidth < 700 ? 6 : 12,
   DEBUG_TRACKING: /[?&]debug=1/.test(location.search)
 };
 
@@ -43,7 +43,7 @@ const fmtKm = (d) => d < 1 ? Math.max(50, Math.round(d * 20) * 50) + ' m' : nf1.
 
 const TIPOS = { veterinaria: 'Veterinaria', peluqueria: 'Peluquería', petshop: 'Pet shop', laboratorio: 'Laboratorio' };
 const TIPOS_PL = { veterinaria: 'Veterinarias', peluqueria: 'Peluquerías', petshop: 'Pet shops', laboratorio: 'Laboratorios' };
-const COLORS = { veterinaria: '#4FD8CB', peluqueria: '#FFA3C8', petshop: '#FFBE8F', laboratorio: '#C0AEFF' };
+const COLORS = { veterinaria: '#FFC46B', peluqueria: '#FF9DB8', petshop: '#86A8FF', laboratorio: '#C9BEFF' };
 const SERV = { consultas: 'Consultas', vacunacion: 'Vacunación', '24hs': '24 horas', urgencias: 'Urgencias', internacion: 'Internación', peluqueria: 'Peluquería', bano: 'Baño', alimentos: 'Alimentos', accesorios: 'Accesorios', petshop: 'Pet shop', laboratorio: 'Laboratorio', analisis: 'Análisis', cirugias: 'Cirugías', ecografia: 'Ecografía' };
 const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1).replace(/_/g, ' ');
 const servLabel = (s) => SERV[s] || cap(s);
@@ -83,7 +83,7 @@ function load() {
     .catch((e) => {
       console.error('VetBA: no se pudo cargar data.json', e);
       const html = '<div class="state">No pudimos cargar el directorio. Revisá tu conexión.<br><button class="b" type="button" data-retry>Reintentar</button></div>';
-      ['#cards', '#destBox', '#gLista'].forEach((s) => { $(s).innerHTML = html; });
+      ['#cards', '#gLista'].forEach((s) => { $(s).innerHTML = html; });
       $('#count').textContent = '';
     });
 }
@@ -91,7 +91,7 @@ let iniciado = false;
 function init() {
   if (iniciado) return; iniciado = true;
   CENT = centroides();
-  buildFilters(); buildBarrios(); renderVivo(); renderGuardia(); renderQue(); renderDestacadas('veterinaria'); renderZonas(); renderFooterBarrios();
+  buildFilters(); buildBarrios(); renderVivo(); renderGuardia(); renderQue(); renderZonas(); renderFooterBarrios(); initPro();
   $('#osmAttr').hidden = !DATA.some((r) => (r.fuente || []).includes('osm'));
   applyURL(); render(); initCiudad();
 }
@@ -99,11 +99,15 @@ function init() {
 /* ---------- portada: qué hay abierto en este momento ---------- */
 const DIA_LARGO = (n) => VB.DIAS_TXT[VB.DIAS[n.dia]];
 const abiertas = (now) => DATA.filter((r) => r.tipo === 'veterinaria' && estado(r, now).abierto);
+let contado = false;
 function renderVivo() {
-  const now = VB.ahora(), a = abiertas(now), n24 = a.filter(es24).length;
-  $('#vivo').innerHTML = VB.esFeriado(now.fecha)
-    ? '<span>Hoy es feriado: hay <b>' + plural(n24, 'veterinaria', 'veterinarias') + '</b> que figuran 24 h.</span>'
-    : '<span>' + cap(DIA_LARGO(now)) + ', ' + VB.hhmm(now.min) + ': <b>' + plural(a.length, 'veterinaria abierta', 'veterinarias abiertas') + '</b>, ' + n24 + ' de ellas 24 h.</span>';
+  const now = VB.ahora(), fer = VB.esFeriado(now.fecha), n = abiertas(now).length, h = $('#hNum');
+  $('#vivo').textContent = cap(DIA_LARGO(now)) + ', ' + VB.hhmm(now.min) + (fer ? ', feriado' : '');
+  $('#hTxt').textContent = (n === 1 ? 'veterinaria' : 'veterinarias') + (fer ? ' que figuran 24 h en Buenos Aires' : (n === 1 ? ' abierta' : ' abiertas') + ' ahora en Buenos Aires');
+  if (contado || QUIETO || document.hidden) { h.textContent = n; contado = true; return; }
+  contado = true; const t0 = performance.now();
+  const paso = (t) => { const p = Math.min(1, Math.max(0, (t - t0) / 1100)); h.textContent = Math.round(n * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(paso); };
+  h.textContent = 0; requestAnimationFrame(paso);
 }
 
 /* ---------- buscador con sugerencias ---------- */
@@ -187,7 +191,7 @@ function openUrg() {
   if (DATA.length) renderUrg(); else $('#urgList').innerHTML = '<div class="state">Cargando…</div>';
 }
 function setUser(u) {
-  USER = u; renderGuardia(); if ($('#urgDlg').open) renderUrg();
+  USER = u; renderGuardia(); luzUsuario(); if ($('#urgDlg').open) renderUrg();
   const i = CENT.findIndex((c) => c.barrio === u.label);
   ['#urgBarrio', '#gBarrio'].forEach((s) => { $(s).value = i >= 0 ? i : ''; });
 }
@@ -201,86 +205,112 @@ $('#urgGeo').addEventListener('click', () => { $('#urgMsg').textContent = 'Busca
 $('#gGeo').addEventListener('click', (e) => { const b = e.currentTarget, t = b.innerHTML; b.textContent = 'Buscando…'; pedirUbicacion(() => { b.innerHTML = t; }, (m) => { b.innerHTML = t; $('#gBarrio').options[0].textContent = m; $('#gBarrio').focus(); }); });
 $$('[data-urg]').forEach((b) => b.addEventListener('click', () => { SOLO24 = b.dataset.urg === 'h24'; renderUrg(); }));
 
-/* ---------- la ciudad por hora ---------- */
-const C = { dia: 'hoy', min: 0, pts: [], geo: null, pick: null };
+/* ---------- la ciudad: portada en perspectiva que, al bajar, se vuelve mapa por hora ---------- */
+const C = { dia: 'hoy', min: 0, pts: [], curvas: {}, mapa: null, s: -1 };
+const CHICO = innerWidth < 900;
+function diaElegido() {
+  const now = VB.ahora();
+  // Sábado y domingo son "un día típico": sin fecha, así no aplica la regla de feriados.
+  return C.dia === 'hoy' ? { dia: now.dia, fecha: now.fecha } : { dia: +C.dia, fecha: '' };
+}
 function initCiudad() {
   C.min = Math.floor(VB.ahora().min / 15) * 15; $('#cRango').value = C.min;
-  C.pts = DATA.filter((r) => r.tipo === 'veterinaria' && typeof r.lat === 'number').map((r) => ({ r: r, luz: 0 }));
+  C.pts = DATA.filter((r) => r.tipo === 'veterinaria' && typeof r.lat === 'number').map((r) => ({ r: r, k: Ciudad.km(r.lng, r.lat), on: false, luz: 0 }));
   const con = C.pts.filter((p) => p.r.horarios).length;
-  $('#cNota').textContent = 'De ' + C.pts.length + ' veterinarias, ' + con + ' publican su horario; las otras ' + (C.pts.length - con) + ' quedan apagadas porque no sabemos a qué hora abren. El mapa muestra CABA y alrededores. Tocá un punto para ver cuál es.';
+  $('#cNota').innerHTML = 'Tocá un punto para ver cuál es. <span class="largo">Con luz, las que publican su horario y están abiertas: ' + con + ' de ' + C.pts.length + ' lo publican.</span>';
+  C.mapa = Ciudad($('#noche'), {
+    camaras: [
+      (W, H) => W < 900 ? { x: -1.2, y: -.6, d: 22, t: 71, g: 40, cy: H * .47, f: H * .95 } : { x: -1.5, y: -.5, d: 20, t: 71, g: 40, cy: H * .62, f: H * 1.25, cx: .5 },
+      (W, H) => W < 900 ? { x: -2.5, y: -.4, d: 40, t: 0, g: 0, cy: H * .45, f: 40 * W / 27 } : { x: -2, y: -1, d: 40, t: 0, g: 0, cy: H * .44, f: 40 * Math.min(H / 27, W / 40), cx: .52 }
+    ],
+    tam: (W, H, e) => W < 900 ? 1.25 - e * .62 : 1.5 - e * .62,
+    lugares: [['San Isidro', -58.53, -34.462], ['San Martín', -58.565, -34.565], ['Morón', -58.625, -34.676], ['Avellaneda', -58.335, -34.682], ['Quilmes', -58.262, -34.743], ['Río de la Plata', -58.32, -34.52], ['Palermo', -58.425, -34.583], ['Caballito', -58.44, -34.626], ['Tigre', -58.585, -34.42], ['La Matanza', -58.6, -34.74]]
+  });
+  C.mapa.set({ pts: C.pts }); Ciudad.cargarBarrios(C.mapa);
   $('#cRango').addEventListener('input', (e) => { C.min = +e.target.value; pintarCiudad(); });
   $$('[data-dia]').forEach((b) => b.addEventListener('click', () => { C.dia = b.dataset.dia; $$('[data-dia]').forEach(pasa((x) => x === b)); pintarCiudad(); }));
-  $('#noche').addEventListener('click', (e) => {
-    const q = $('#noche').getBoundingClientRect(), x = e.clientX - q.left, y = e.clientY - q.top; let m = 28 * 28, sel = null;
-    C.pts.forEach((p) => { if (p.x == null) return; const d = (p.x - x) ** 2 + (p.y - y) ** 2 - (p.on ? 120 : 0); if (d < m) { m = d; sel = p; } });
-    C.pick = sel; const b = $('#cPick'); b.hidden = !sel;
-    if (sel) { b.dataset.ficha = sel.r.id; b.textContent = sel.r.nombre + (barrioDe(sel.r) ? ', ' + barrioDe(sel.r) : '') + '. Ver ficha'; }
-    dibujar();
-  });
-  fetch('/assets/caba.json').then((r) => r.json()).then((g) => { C.geo = g; dibujar(); }).catch(() => {});
-  if ('ResizeObserver' in window) new ResizeObserver(dibujar).observe($('#noche'));
-  pintarCiudad();
+  $('#hora').addEventListener('click', tocarMapa); $('#noche').addEventListener('click', tocarMapa);
+  addEventListener('scroll', alBajar, { passive: true }); addEventListener('resize', alBajar);
+  alBajar(); pintarCiudad(); luzUsuario();
 }
-let raf = 0;
-function pintarCiudad() {
-  const now = VB.ahora(), dia = C.dia === 'hoy' ? now.dia : +C.dia;
-  // Sábado y domingo son "un día típico": sin fecha, así no aplica la regla de feriados.
-  const n = { dia: dia, min: C.min, fecha: C.dia === 'hoy' ? now.fecha : '' };
-  let c = 0; C.pts.forEach((p) => { p.on = !!estado(p.r, n).abierto; if (p.on) c++; });
-  $('#cNum').textContent = c; $('#cHora').textContent = VB.hhmm(C.min);
-  $('#cTxt').textContent = (c === 1 ? 'veterinaria abierta' : 'veterinarias abiertas') + (C.dia === 'hoy' ? ' hoy' : dia === 6 ? ' un sábado' : ' un domingo') + ' a las ' + VB.hhmm(C.min);
-  $('#cRango').setAttribute('aria-valuetext', VB.hhmm(C.min) + ', ' + c + ' abiertas');
-  cancelAnimationFrame(raf);
-  const paso = () => { let mueve = false; C.pts.forEach((p) => { const t = p.on ? 1 : 0; if (Math.abs(p.luz - t) > .02) { p.luz += QUIETO ? t - p.luz : (t - p.luz) * .22; mueve = true; } else p.luz = t; }); dibujar(); if (mueve) raf = requestAnimationFrame(paso); };
-  paso();
+function tocarMapa(e) {
+  if (C.s < .8 || e.target.closest('button,input,.curva')) return;
+  const p = C.mapa.tocar(e.clientX, e.clientY), b = $('#cPick'); C.mapa.set({ pick: p }); b.hidden = !p;
+  if (p) { b.dataset.ficha = p.r.id; b.textContent = p.r.nombre + (barrioDe(p.r) ? ', ' + barrioDe(p.r) : '') + '. Ver ficha'; }
 }
-function dibujar() {
-  const cv = $('#noche'), W = cv.clientWidth, H = cv.clientHeight; if (!W || !H) return;
-  const dpr = Math.min(2, window.devicePixelRatio || 1);
-  if (cv.width !== Math.round(W * dpr) || cv.height !== Math.round(H * dpr)) { cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); }
-  const x = cv.getContext('2d'); x.setTransform(dpr, 0, 0, dpr, 0, 0); x.clearRect(0, 0, W, H);
-  // Encuadre: San Isidro a Quilmes, Morón al río
-  const cx = -58.46, cy = -34.585, kx = Math.cos(cy * Math.PI / 180), esc_ = W < 700 ? H / .37 : Math.min(H / .33, W / (.62 * kx));
-  const px = (g) => (g - cx) * kx * esc_ + W * (W < 700 ? .5 : .55), py = (t) => (cy - t) * esc_ + H * .5;
-  const luz = Math.max(0, Math.sin((C.min - 360) / 840 * Math.PI)); // claridad según la hora
-  x.fillStyle = 'rgba(38,84,122,' + (.05 + luz * .3).toFixed(3) + ')'; x.fillRect(0, 0, W, H);
-  if (C.geo) {
-    x.lineWidth = 1; x.strokeStyle = 'rgba(158,200,232,.24)'; x.fillStyle = 'rgba(158,200,232,' + (.05 + luz * .06).toFixed(3) + ')';
-    C.geo.forEach((p) => { x.beginPath(); p.forEach((q, i) => { i ? x.lineTo(px(q[0]), py(q[1])) : x.moveTo(px(q[0]), py(q[1])); }); x.closePath(); x.fill(); x.stroke(); });
+const entre = (v) => Math.max(0, Math.min(1, v));
+function alBajar() {
+  const es = $('#escena'), r = es.getBoundingClientRect(), p = entre(-r.top / Math.max(1, r.height - innerHeight));
+  $('#top').classList.toggle('fija', r.bottom < innerHeight * .9);
+  if (p === C.s_) return; C.s_ = p;
+  const s = entre(p / .58), hora = s > .8; es.style.setProperty('--p', entre(p / .42).toFixed(4));
+  if (s !== C.s) {
+    C.s = s; if (C.mapa) C.mapa.set({ s: s });
+    $('#hora').classList.toggle('on', hora); $('#hora').inert = !hora; $('#portada').inert = p > .3; $('#animal').style.visibility = p > .24 ? 'hidden' : '';
+    // En la portada la ciudad está a la hora real; en el mapa, a la que elija la persona.
+    if (hora !== C.enHora) { C.enHora = hora; pintarCiudad(); }
   }
-  C.pts.forEach((p) => { p.x = px(p.r.lng); p.y = py(p.r.lat); if (p.x < 6 || p.x > W - 6 || p.y < 6 || p.y > H - 6) p.x = null; });
-  const R = W < 700 ? 3.4 : 4.4;
-  C.pts.forEach((p) => { if (p.x == null || p.luz > .5) return; x.beginPath(); x.arc(p.x, p.y, R * .62, 0, 7); x.fillStyle = 'rgba(158,200,232,.42)'; x.fill(); });
-  C.pts.forEach((p) => {
-    if (p.x == null || p.luz <= .02) return; const l = p.luz, rr = R * (4.2 - luz * 1.6), g = x.createRadialGradient(p.x, p.y, 0, p.x, p.y, rr);
-    g.addColorStop(0, 'rgba(255,206,140,' + (.55 * l) + ')'); g.addColorStop(1, 'rgba(255,206,140,0)');
-    x.fillStyle = g; x.beginPath(); x.arc(p.x, p.y, rr, 0, 7); x.fill();
-    x.fillStyle = 'rgba(255,233,200,' + l + ')'; x.beginPath(); x.arc(p.x, p.y, R * (.6 + .4 * l), 0, 7); x.fill();
-  });
-  x.font = '600 14px Figtree, sans-serif'; x.fillStyle = 'rgba(180,199,214,.75)'; x.textAlign = 'center'; x.lineWidth = 4; x.lineJoin = 'round'; x.strokeStyle = 'rgba(5,15,26,.8)';
-  [['San Isidro', -58.53, -34.462], ['San Martín', -58.565, -34.565], ['Morón', -58.625, -34.676], ['Avellaneda', -58.335, -34.682], ['Quilmes', -58.262, -34.743], ['Río de la Plata', -58.345, -34.535]].forEach((t) => { const a = px(t[1]), b = py(t[2]); if (a > 40 && a < W - 40 && b > (W < 700 ? 30 : 120) && b < H - 14) { x.strokeText(t[0], a, b); x.fillText(t[0], a, b); } });
-  if (C.pick && C.pick.x != null) { x.strokeStyle = '#4FD8CB'; x.lineWidth = 2.5; x.beginPath(); x.arc(C.pick.x, C.pick.y, 12, 0, 7); x.stroke(); }
 }
+function curvaDelDia() {
+  const n = diaElegido(), k = C.dia + n.fecha + n.dia; if (C.curvas[k]) return C.curvas[k];
+  const con = C.pts.filter((p) => p.r.horarios).map((p) => p.r.horarios), out = [];
+  for (let m = 0; m <= 1440; m += 15) { const t = { dia: n.dia, min: Math.min(m, 1439), fecha: n.fecha }; let c = 0; con.forEach((h) => { if (VB.estado(h, t).abierto) c++; }); out.push(c); }
+  return C.curvas[k] = out;
+}
+function pintarCiudad() {
+  const d = diaElegido(), real = VB.ahora(), n = C.enHora ? { dia: d.dia, min: C.min, fecha: d.fecha } : real;
+  let c = 0; C.pts.forEach((p) => { p.on = !!estado(p.r, n).abierto; if (p.on) c++; });
+  C.mapa.set({ min: n.min, cerca: cercanas() });
+  if (!C.enHora) return;
+  $('#cNum').textContent = c; $('#cTxt').textContent = c === 1 ? 'abierta' : 'abiertas'; $('#cHora').textContent = VB.hhmm(C.min);
+  $('#cRango').setAttribute('aria-valuetext', VB.hhmm(C.min) + ', ' + c + ' abiertas');
+  const cv = curvaDelDia(), max = Math.max(20, Math.max.apply(null, cv)), pt = cv.map((v, i) => [i * 10, 96 - v / max * 88]);
+  const l = pt.map((q, i) => (i ? 'L' : 'M') + q[0] + ' ' + q[1].toFixed(1)).join('');
+  $('#cvL').setAttribute('d', l); $('#cvA').setAttribute('d', l + 'L960 100L0 100Z'); $('#cvB').setAttribute('d', l + 'L960 100L0 100Z');
+  const x = C.min / 1440, a = $('#aguja'), W = $('#curva').clientWidth; $('#ccR').setAttribute('width', x * 960); a.style.left = x * 100 + '%';
+  a.style.setProperty('--cor', (Math.max(0, 36 - x * W) - Math.max(0, 36 - (1 - x) * W)) + 'px');
+}
+const cercanas = () => USER ? C.pts.filter((p) => p.on).sort((a, b) => km(USER, a.r) - km(USER, b.r)).slice(0, 3) : [];
+function luzUsuario() { if (C.mapa && USER) C.mapa.set({ user: { k: Ciudad.km(USER.lng, USER.lat) }, cerca: cercanas() }); }
 
-/* ---------- rubros ---------- */
-const QUE = [['veterinaria', 'Una veterinaria', 'cat-veterinaria'], ['peluqueria', 'Un baño y corte', 'cat-peluqueria'], ['petshop', 'Alimento y accesorios', 'cat-petshop']];
+/* perro o gato: cambia la portada y el mensaje de urgencia por WhatsApp */
+let ANIMAL = 'mascota';
+$$('[data-an]').forEach((b) => b.addEventListener('click', () => {
+  const a = ANIMAL = b.dataset.an, img = $('#animal .gato'); $$('[data-an]').forEach(pasa((x) => x === b));
+  const ya = () => { if (ANIMAL === a) $('#animal').dataset.animal = a; };
+  if (a === 'gato' && img.dataset.src) { img.onload = ya; img.srcset = img.dataset.srcset; img.src = img.dataset.src; delete img.dataset.src; } else ya();
+  if (DATA.length) renderGuardia();
+}));
+
+/* ---------- rubros: paneles que se abren, con las tres mejor calificadas ---------- */
+const QUE = [['veterinaria', 'Una veterinaria', 'veterinaria', 1], ['peluqueria', 'Baño y corte', 'peluqueria', 0], ['petshop', 'Alimento y accesorios', 'petshop', 1]];
 function renderQue() {
   const c = count(DATA.map((r) => r.tipo));
-  $('#que').innerHTML = QUE.map(([t, n, f]) => '<button class="qt" type="button" data-ir="' + t + '"><img src="/media/' + f + '-m.webp" srcset="/media/' + f + '-m.webp 800w, /media/' + f + '.webp 1600w" sizes="(min-width:900px) 46vw, 92vw" alt="" loading="lazy"><b>' + n + '</b><span>' + plural(c[t], TIPOS[t].toLowerCase(), TIPOS_PL[t].toLowerCase()) + '</span></button>').join('');
+  $('#que').innerHTML = QUE.map(([t, n, f, v], i) => {
+    const l = DATA.filter((r) => r.tipo === t && r.horarios && r.telefono_e164 && r.rating && r.a_domicilio !== true).sort((a, b) => score(b) - score(a)).slice(0, 3);
+    return '<div class="panel' + (i ? '' : ' on') + '"' + (v ? ' data-video="' + f + '"' : '') + '><img src="/media/' + f + '.webp" alt="" loading="lazy" width="900" height="900"><button class="panel-b" type="button" aria-expanded="' + !i + '"><b>' + n + '</b><span>' + plural(c[t], TIPOS[t].toLowerCase(), TIPOS_PL[t].toLowerCase()) + '</span></button>' +
+      '<div class="panel-l"><ol aria-label="Las mejor calificadas en Google">' + l.map((r) => '<li><button type="button" data-ficha="' + r.id + '">' + esc(r.nombre) + '</button><span>' + nf1.format(r.rating) + ' ★ <small>(' + nf0.format(r['reseñas'] || 0) + ')</small></span></li>').join('') + '</ol><button class="b pri" type="button" data-ir="' + t + '">Ver todas</button></div></div>';
+  }).join('');
+  $('#que').addEventListener('click', (e) => { const b = e.target.closest('.panel-b'); if (b) abrirPanel(b.parentNode); });
+  if (matchMedia('(hover:hover) and (min-width:900px)').matches) $$('.panel').forEach((p) => { let t; p.addEventListener('pointerenter', () => { t = setTimeout(() => abrirPanel(p), 140); }); p.addEventListener('pointerleave', () => clearTimeout(t)); });
+  videos();
 }
-
-/* ---------- mejor calificadas ---------- */
-function renderDestacadas(tipo) {
-  $('#destSeg').innerHTML = ['veterinaria', 'peluqueria', 'petshop'].map((t) => '<button type="button" data-dest="' + t + '" aria-pressed="' + (t === tipo) + '">' + TIPOS_PL[t] + '</button>').join('');
-  const l = DATA.filter((r) => r.tipo === tipo && r.horarios && r.telefono_e164 && r.rating && r.a_domicilio !== true).sort((a, b) => score(b) - score(a)).slice(0, 9);
-  $('#destBox').innerHTML = l.length ? l.map((r) => cardHTML(r, 'destacadas')).join('') : '<div class="state">Todavía no hay lugares para mostrar.</div>'; $('#destBox').scrollLeft = 0;
+function abrirPanel(p) { $$('.panel').forEach((x) => { const si = x === p; x.classList.toggle('on', si); $('.panel-b', x).setAttribute('aria-expanded', si); const v = $('video', x); if (v) { if (si && x.dataset.vista) { const q = v.play(); if (q) q.catch(() => {}); } else v.pause(); } }); }
+// Los videos arrancan cuando se ven, sin sonido. Con "reducir movimiento" o ahorro de datos queda la foto.
+function videos() {
+  if (QUIETO || (navigator.connection && navigator.connection.saveData)) return;
+  $$('[data-video]').forEach((box) => {
+    const v = document.createElement('video'); v.muted = true; v.loop = true; v.playsInline = true; v.preload = 'none'; v.setAttribute('muted', ''); v.setAttribute('aria-hidden', 'true'); v.tabIndex = -1;
+    v.src = '/media/' + box.dataset.video + '.mp4'; v.addEventListener('playing', () => v.classList.add('on')); $('img', box).after(v);
+    new IntersectionObserver((en) => { en.forEach((x) => { if (x.isIntersecting) { box.dataset.vista = 1; if (box.classList.contains('on')) { const p = v.play(); if (p) p.catch(() => {}); } } else { delete box.dataset.vista; v.pause(); } }); }, { threshold: .15 }).observe(box);
+  });
 }
 
 /* ---------- filtros ---------- */
 const opts = (sel, values, fmt) => $(sel).insertAdjacentHTML('beforeend', values.map((v) => '<option value="' + esc(v) + '">' + esc(fmt ? fmt(v) : v) + '</option>').join(''));
 function buildFilters() {
   const tipos = count(DATA.map((r) => r.tipo));
-  $('#tipoChips').innerHTML = Object.keys(TIPOS).filter((t) => tipos[t]).map((t) => '<button class="chip" type="button" aria-pressed="false" data-tipo="' + t + '">' + TIPOS_PL[t] + ' (' + tipos[t] + ')</button>').join('');
+  $('#tipoChips').innerHTML = Object.keys(TIPOS).filter((t) => tipos[t]).map((t) => '<button class="chip" type="button" aria-pressed="false" data-tipo="' + t + '">' + TIPOS_PL[t] + ' <small>' + tipos[t] + '</small></button>').join('');
   opts('#fZona', uniq(DATA.map((r) => r.zona)).sort());
   opts('#fPartido', uniq(DATA.map((r) => r.partido)).sort((a, b) => a.localeCompare(b, 'es'))); $('#fPartido').hidden = false;
   fillBarrios();
@@ -300,6 +330,7 @@ function buildFilters() {
   const bind = (sel, key) => $(sel).addEventListener('change', (e) => { F[key] = e.target.value; if (key === 'zona' || key === 'partido') { F.barrio = ''; fillBarrios(); } update(); });
   bind('#fZona', 'zona'); bind('#fPartido', 'partido'); bind('#fBarrio', 'barrio'); bind('#fServicio', 'servicio'); bind('#fEspecialidad', 'especialidad'); bind('#fPago', 'pago'); bind('#fExtra', 'extra');
   $('#clearF').addEventListener('click', limpiar);
+  $('#masF').addEventListener('click', (e) => { const o = $('.f-more').classList.toggle('todo'); e.target.setAttribute('aria-expanded', o); e.target.textContent = o ? 'Menos filtros' : 'Más filtros'; });
   $('#moreBtn').addEventListener('click', () => { shown += CONFIG.PAGE_SIZE; render(false); });
 }
 function limpiar() { Object.assign(F, VACIO); $('#heroQ').value = ''; fillBarrios(); update(); }
@@ -351,12 +382,12 @@ function writeURL() {
 /* ---------- tarjetas ---------- */
 function actionsHTML(r, origen, big) {
   const cls = big ? ' big' : '', t = telDe(r), urg = origen === 'urgencia' || origen === 'guardia';
-  const w = waHref(r, 'Hola, los encontré en VetBA, ' + (urg ? 'tengo una urgencia con mi mascota' : 'quería hacer una consulta'));
+  const w = waHref(r, 'Hola, los encontré en VetBA, ' + (urg ? 'tengo una urgencia con mi ' + ANIMAL : 'quería hacer una consulta'));
   const da = ' data-id="' + r.id + '" data-slug="' + esc(r.slug) + '" data-origen="' + origen + '"';
   return '<div class="acts">' +
-    (t ? '<a class="b call' + cls + '" href="' + t + '" data-track="Llamar"' + da + '>' + svg('phone') + 'Llamar</a>' : '') +
-    (w ? '<a class="b wa' + cls + '" href="' + w + '" target="_blank" rel="noopener" data-track="WhatsApp"' + da + '>' + svg('wa') + 'WhatsApp</a>' : '') +
-    (r.a_domicilio === true ? '' : '<a class="b' + cls + '" href="' + mapsHref(r) + '" target="_blank" rel="noopener" data-track="Como llegar"' + da + '>' + svg('nav') + 'Cómo llegar</a>') + '</div>';
+    (t ? '<a class="b call' + cls + '" href="' + t + '" data-track="Llamar"' + da + '>' + svg('phone') + '<span>Llamar</span></a>' : '') +
+    (w ? '<a class="b wa' + cls + '" href="' + w + '" target="_blank" rel="noopener" data-track="WhatsApp"' + da + '>' + svg('wa') + '<span>WhatsApp</span></a>' : '') +
+    (r.a_domicilio === true ? '' : '<a class="b' + cls + '" href="' + mapsHref(r) + '" target="_blank" rel="noopener" data-track="Como llegar"' + da + '>' + svg('nav') + '<span>Cómo llegar</span></a>') + '</div>';
 }
 const ratingHTML = (r) => +r.rating > 0 ? '<div class="rating">' + nf1.format(r.rating) + ' ★ <small>' + plural(r['reseñas'] || 0, 'reseña', 'reseñas') + ' en Google</small></div>' : '';
 function cardHTML(r, origen) {
@@ -409,7 +440,7 @@ document.addEventListener('click', (e) => {
   if ((x = c('[data-close]'))) x.closest('dialog').close();
   if (c('[data-urgencia]')) openUrg();
   if ((x = c('[data-ir]'))) { Object.assign(F, VACIO, { tipo: x.dataset.ir }); fillBarrios(); update(); irDirectorio(); }
-  if ((x = c('[data-dest]'))) renderDestacadas(x.dataset.dest);
+  if ((x = c('[data-muestra]'))) { const r = DATA.find((y) => String(y.id) === x.dataset.muestra); if (r) { pintarMuestra(r); $('#muestra').scrollIntoView({ block: 'center' }); } }
   if ((x = c('[data-zona]'))) renderZonas(x.dataset.zona);
 });
 $$('dialog').forEach((d) => d.addEventListener('click', (e) => { if (e.target === d) d.close(); }));
@@ -442,10 +473,10 @@ function updateMap() {
   if (!MAP) return; LAYER.clearLayers(); const pts = [];
   lastList.forEach((r) => {
     if (typeof r.lat !== 'number') return;
-    L.circleMarker([r.lat, r.lng], { radius: esPago(r) ? 9 : 7, color: '#071522', weight: 2, fillColor: COLORS[r.tipo], fillOpacity: 1 }).bindPopup(() => '<b>' + esc(r.nombre) + '</b><span>' + donde(r) + '</span><span>' + badge(r) + '</span><button class="b" type="button" data-ficha="' + r.id + '">Ver ficha</button>').addTo(LAYER);
+    L.circleMarker([r.lat, r.lng], { radius: esPago(r) ? 9 : 7, color: '#060A20', weight: 2, fillColor: COLORS[r.tipo], fillOpacity: 1 }).bindPopup(() => '<b>' + esc(r.nombre) + '</b><span>' + donde(r) + '</span><span>' + badge(r) + '</span><button class="b" type="button" data-ficha="' + r.id + '">Ver ficha</button>').addTo(LAYER);
     pts.push([r.lat, r.lng]);
   });
-  if (USER && F.cerca) { L.circleMarker([USER.lat, USER.lng], { radius: 9, color: '#071522', weight: 3, fillColor: '#fff', fillOpacity: 1 }).bindPopup('Tu ubicación').addTo(LAYER); MAP.setView([USER.lat, USER.lng], 14); return; }
+  if (USER && F.cerca) { L.circleMarker([USER.lat, USER.lng], { radius: 9, color: '#060A20', weight: 3, fillColor: '#fff', fillOpacity: 1 }).bindPopup('Tu ubicación').addTo(LAYER); MAP.setView([USER.lat, USER.lng], 14); return; }
   if (pts.length) MAP.fitBounds(pts, { padding: [30, 30], maxZoom: 15 });
 }
 new IntersectionObserver((en, io) => { if (en.some((x) => x.isIntersecting) && getComputedStyle($('#mapWrap')).display !== 'none') { ensureMap(); io.disconnect(); } }, { rootMargin: '200px' }).observe($('#mapWrap'));
@@ -457,7 +488,9 @@ function renderZonas(z) {
   const zonas = uniq(DATA.map((r) => r.zona)).sort(); z = z || zonas[0];
   $('#zonaSeg').innerHTML = zonas.map((x) => '<button type="button" data-zona="' + esc(x) + '" aria-pressed="' + (x === z) + '">' + esc(x) + '</button>').join('');
   const c = count(DATA.filter((r) => r.zona === z).map(barrioDe).filter(Boolean));
-  $('#zonaBarrios').innerHTML = Object.keys(c).filter(paginaBarrio).sort((a, b) => c[b] - c[a]).slice(0, 24).map((b) => '<a href="' + paginaBarrio(b) + '">' + esc(b) + ' (' + c[b] + ')</a>').join('');
+  const max = Math.max.apply(null, Object.values(c)), top = Object.keys(c).filter(paginaBarrio).sort((a, b) => c[b] - c[a]).slice(0, CHICO ? 18 : 30);
+  // El tamaño de cada nombre sale de cuántos lugares hay; el orden es alfabético para encontrarlo rápido.
+  $('#zonaBarrios').innerHTML = top.sort((a, b) => a.localeCompare(b, 'es')).map((b) => '<a style="--n:' + Math.pow(c[b] / max, .8).toFixed(3) + '" href="' + paginaBarrio(b) + '">' + esc(b) + '<small>' + c[b] + '</small></a>').join('');
 }
 function renderFooterBarrios() {
   const c = count(DATA.filter((r) => r.tipo === 'veterinaria').map(barrioDe).filter(Boolean));
@@ -467,10 +500,11 @@ function renderFooterBarrios() {
 /* ---------- vacunas ---------- */
 $('#vacForm').addEventListener('submit', (e) => {
   e.preventDefault(); const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec($('#vacFecha').value), o = $('#vacRes'); if (!m) return;
-  const ult = new Date(+m[1], +m[2] - 1, +m[3]), hoy = new Date(); hoy.setHours(0, 0, 0, 0); o.hidden = false;
+  const ult = new Date(+m[1], +m[2] - 1, +m[3]), hoy = new Date(); hoy.setHours(0, 0, 0, 0); $('#sello').classList.remove('on');
   if (ult > hoy) { o.textContent = 'Esa fecha todavía no pasó. Revisala.'; return; }
   const fin = new Date(+m[1] + 1, +m[2], 0).getDate(), prox = new Date(+m[1] + 1, +m[2] - 1, Math.min(+m[3], fin)), t = prox.toLocaleDateString('es-AR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
   o.innerHTML = prox < hoy ? '<b>Está atrasada</b>Tocaba el ' + t + '. Sacá turno con tu veterinario.' : '<b>' + cap(t) + '</b>Es orientativo, con refuerzo anual. El calendario lo define tu veterinario.';
+  const se = $('#sello'); se.innerHTML = prox < hoy ? 'Sacá<br>turno' : 'Al día'; setTimeout(() => se.classList.add('on'), 60);
 });
 
 /* ---------- profesionales: buscar mi ficha ---------- */
@@ -478,11 +512,41 @@ $('#proForm').addEventListener('submit', (e) => e.preventDefault());
 $('#proQ').addEventListener('input', (e) => {
   const k = norm(e.target.value).trim(), o = $('#proRes'); if (k.length < 3) { o.innerHTML = ''; return; }
   const l = DATA.filter((r) => k.split(/\s+/).every((w) => norm(r.nombre + ' ' + (r.direccion || '') + ' ' + (barrioDe(r) || '')).includes(w))).slice(0, 4);
-  o.innerHTML = l.map((r) => '<a class="pr" href="' + waLink(CONFIG.WHATSAPP_CONTACTO, 'Hola VetBA, soy el dueño/encargado de "' + r.nombre + '" (ficha #' + r.id + ', ' + r.slug + ') y quiero reclamar la ficha.') + '" target="_blank" rel="noopener" data-track="Reclamar ficha" data-id="' + r.id + '" data-slug="' + esc(r.slug) + '" data-origen="profesionales"><span>' + esc(r.nombre) + '<small>' + donde(r) + '</small></span><em>Es mía</em></a>').join('') ||
-    '<a class="pr" href="' + waLink(CONFIG.WHATSAPP_CONTACTO, 'Hola VetBA, quiero sumar mi negocio: ' + e.target.value.trim()) + '" target="_blank" rel="noopener"><span>No la encontramos<small>Sumala gratis por WhatsApp</small></span><em>Sumarla</em></a>';
+  o.innerHTML = l.map((r) => '<div class="pr"><button type="button" data-muestra="' + r.id + '">' + esc(r.nombre) + '<small>' + donde(r) + '</small></button><a class="b pri" href="' + waLink(CONFIG.WHATSAPP_CONTACTO, 'Hola VetBA, soy el dueño/encargado de "' + r.nombre + '" (ficha #' + r.id + ', ' + r.slug + ') y quiero reclamar la ficha.') + '" target="_blank" rel="noopener" data-track="Reclamar ficha" data-id="' + r.id + '" data-slug="' + esc(r.slug) + '" data-origen="profesionales">Es mía</a></div>').join('') ||
+    '<div class="pr"><button type="button" disabled>No la encontramos<small>Sumala gratis por WhatsApp</small></button><a class="b pri" href="' + waLink(CONFIG.WHATSAPP_CONTACTO, 'Hola VetBA, quiero sumar mi negocio: ' + e.target.value.trim()) + '" target="_blank" rel="noopener">Sumarla</a></div>';
+  if (l.length) pintarMuestra(l[0]);
 });
 
-/* ---------- contacto, menú y videos ---------- */
+/* la muestra de ficha cambia con el plan y con el negocio que se busca */
+const M = { plan: 'pro', r: null, mapa: null, pt: null };
+function initPro() {
+  const v = DATA.filter((r) => r.tipo === 'veterinaria'), ap = v.filter((r) => !r.horarios).length;
+  $('#proApagadas').innerHTML = 'De las ' + v.length + ' veterinarias del mapa, <b>' + ap + ' están apagadas</b> porque no publican su horario. Si una es la tuya, prendela gratis.';
+  $$('[data-plan]').forEach((b, i, l) => {
+    b.addEventListener('click', () => elegirPlan(b.dataset.plan));
+    b.addEventListener('keydown', (e) => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d) { const o = l[(i + d + l.length) % l.length]; o.focus(); elegirPlan(o.dataset.plan); } });
+  });
+  $('#mock').innerHTML = '<div class="mk-foto"><canvas aria-hidden="true"></canvas></div><div class="mk-c"></div>';
+  elegirPlan('pro');
+  new IntersectionObserver((en, io) => { if (!en.some((x) => x.isIntersecting)) return; io.disconnect(); M.mapa = Ciudad($('#mock canvas'), { libre: false, tam: () => 1.5, camaras: [(W, H) => ({ x: M.pt ? M.pt.k[0] : -2, y: M.pt ? M.pt.k[1] : 0, d: 5, t: 68, g: 30, cy: H * .68, f: 300 })] }); luzMuestra(); }, { rootMargin: '300px' }).observe($('#muestra'));
+}
+function elegirPlan(p) {
+  M.plan = p; $$('[data-plan]').forEach((b) => { const si = b.dataset.plan === p; b.setAttribute('aria-selected', si); b.tabIndex = si ? 0 : -1; $('#plan-' + b.dataset.plan).hidden = !si; }); pintarMuestra(M.r);
+}
+function luzMuestra() {
+  if (!M.mapa) return; const r = M.r;
+  M.pt = { k: r ? Ciudad.km(r.lng, r.lat) : Ciudad.km(-58.47, -34.59), on: true, luz: 0 };
+  M.mapa.set({ min: 1290, pts: C.pts.filter((p) => p.r !== r).map((p) => ({ k: p.k, on: !!p.r.horarios, luz: p.r.horarios ? .45 : 0 })).filter((p) => !p.on || Math.hypot(p.k[0] - M.pt.k[0], p.k[1] - M.pt.k[1]) > .5).concat(M.pt) });
+}
+function pintarMuestra(r) {
+  const nuevo = r !== M.r; M.r = r; const pro = M.plan !== 'gratis', sv = r ? serviciosDe(r).slice(0, 6).map(servLabel) : ['Consultas', 'Vacunación', 'Cirugías', 'Ecografía', 'Internación', 'Análisis'];
+  $('#mock .mk-c').innerHTML = '<div class="tags"><span class="st abierto">Abierto</span>' + (pro ? '<span class="tag ver">Verificado</span>' : '') + '</div><h4>' + (r ? esc(r.nombre) : 'El nombre de tu veterinaria') + '</h4><div class="meta">' + (r ? donde(r) : 'Tu dirección, tu barrio') + '</div>' +
+    '<div class="b call">' + svg('phone') + 'Llamar</div>' + (pro ? '<div class="mk-x"><div class="b wa">' + svg('wa') + 'WhatsApp</div>' + (M.plan === 'premium' ? '<div class="mk-p"><span>En el modo urgencia</span><b>Destacada</b></div>' : '') + '<div class="mk-gal"><i>Tu foto</i><i>Tu foto</i><i>Tu foto</i></div><div class="meta">' + esc(sv.join(', ')) + '</div><div class="mk-p"><span>Consulta</span><b>Tu precio</b></div></div>' : '<div class="mk-p"><span>Lunes a viernes</span><b>Tu horario</b></div><div class="mk-p"><span>Sábado</span><b>Tu horario</b></div>');
+  $('#mockCap').textContent = r ? 'Muestra: así se vería tu ficha con el plan ' + cap(M.plan) + '.' : 'Muestra de una ficha con el plan ' + cap(M.plan) + '. Buscá tu negocio arriba para verla con tus datos.';
+  if (nuevo) luzMuestra();
+}
+
+/* ---------- contacto y menú ---------- */
 (function () {
   const w = $('#fWa'); w.href = waLink(CONFIG.WHATSAPP_CONTACTO, 'Hola VetBA, tengo una consulta.'); w.target = '_blank'; w.rel = 'noopener';
   $('#fMail').href = mailLink('Contacto VetBA');
@@ -498,18 +562,10 @@ $('#proQ').addEventListener('input', (e) => {
   $('#menuBtn').addEventListener('click', () => menu(!$('#mnav').classList.contains('open')));
   $$('#mnav a').forEach((a) => a.addEventListener('click', () => menu(false)));
   if (location.hash === '#creditos') $('#creditos').open = true;
-  // Los videos arrancan cuando se ven, sin sonido. Con "reducir movimiento" o ahorro de datos queda la foto.
-  if (QUIETO || (navigator.connection && navigator.connection.saveData)) return;
-  const chico = matchMedia('(max-width:700px)').matches;
-  $$('[data-video]').forEach((box) => {
-    const v = document.createElement('video'); v.muted = true; v.loop = true; v.playsInline = true; v.preload = 'none'; v.setAttribute('muted', ''); v.setAttribute('aria-hidden', 'true');
-    v.src = '/media/' + box.dataset.video + (chico ? '-m' : '') + '.mp4'; v.addEventListener('playing', () => v.classList.add('on')); box.appendChild(v);
-    new IntersectionObserver((en) => { en.forEach((x) => { if (x.isIntersecting) { const p = v.play(); if (p) p.catch(() => {}); } else v.pause(); }); }, { threshold: .05 }).observe(box);
-  });
 })();
 
 // Los horarios se refrescan solos cada minuto.
-setInterval(() => { if (!DATA.length) return; renderVivo(); renderGuardia(); render(false); if ($('#urgDlg').open) renderUrg(); }, 60000);
+setInterval(() => { if (!DATA.length || document.hidden) return; renderVivo(); renderGuardia(); render(false); if (!C.enHora) pintarCiudad(); if ($('#urgDlg').open) renderUrg(); }, 60000);
 load();
 
 /* el botón fijo de urgencia aparece cuando ya pasaste la portada y las guardias, que tienen el suyo */
@@ -519,5 +575,5 @@ load();
     en.forEach((e) => (e.isIntersecting ? vistas.add(e.target) : vistas.delete(e.target)));
     $('#urgFab').classList.toggle('oculto', vistas.size > 0);
   }, { rootMargin: '-20% 0px 0px 0px' });
-  ['.hero', '.guardia', 'body>footer'].forEach((q) => { const e = $(q); if (e) io.observe(e); });
+  ['.escena', '.guardia', 'body>footer'].forEach((q) => { const e = $(q); if (e) io.observe(e); });
 }

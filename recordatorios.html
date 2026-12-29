@@ -6,7 +6,7 @@
 <title>Recordatorio de vacunas para perros y gatos gratis — VetBA</title>
 <meta name="description" content="Cargá la última antirrábica, desparasitación y vacuna séptuple o triple felina de tu mascota y agendá las próximas en Google Calendar o en tu celular. Gratis y sin registrarte.">
 <link rel="canonical" href="https://www.vetba.com.ar/recordatorios">
-<meta name="theme-color" content="#071522">
+<meta name="theme-color" content="#060A20">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="VetBA">
 <meta property="og:locale" content="es_AR">
@@ -21,42 +21,42 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preload" href="/assets/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/caslon.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/vetba.css">
 <style>
 .reco{padding:0 0 10px}
 .reco>.wrap,.cab .wrap{max-width:900px}
-.cab h1{max-width:14ch}
-.box h2{font-size:25px;margin:0 0 16px}
-.disc{background:var(--aviso-bg);color:var(--aviso);border-radius:14px;padding:14px 16px;font-weight:500;font-size:16px;margin:26px 0 0}
+.cab .wrap,.reco>.wrap{width:min(900px,100% - 40px)}
+.cab h1{max-width:12ch}
+.box h2{font-size:clamp(32px,7.6vw,44px);margin:0 0 22px}
+.disc{color:var(--suave);border-top:1px solid var(--linea);border-bottom:1px solid var(--linea);padding:18px 0;font-size:16px;margin:10px 0 0}
 .grid{display:grid;gap:18px}
 .grid>*{min-width:0}
 @media(min-width:640px){.grid{grid-template-columns:1fr 1fr}}
 .grid label,.grid .lbl{display:block;font-weight:600;font-size:16px;margin:0 0 7px}
-input,select{width:100%;min-width:0;min-height:52px;border:1px solid var(--linea-2);border-radius:14px;padding:0 14px;background:var(--noche-2);color:var(--texto);font-size:16px}
+input,select{width:100%;min-width:0;min-height:52px;border:1px solid var(--linea-2);border-radius:var(--r);padding:0 14px;background:var(--noche-2);color:var(--texto);font-size:16px}
 .hint{font-size:14.5px;color:var(--tenue);margin-top:6px}
 .seg{display:flex;gap:9px}
-.grid .seg label{flex:1;display:flex;align-items:center;justify-content:center;gap:9px;min-height:52px;margin:0;border:1px solid var(--linea-2);border-radius:14px;cursor:pointer}
+.grid .seg label{flex:1;display:flex;align-items:center;justify-content:center;gap:9px;min-height:52px;margin:0;border:1px solid var(--linea-2);border-radius:var(--r);cursor:pointer}
 .seg input{width:20px;height:20px;min-height:0;accent-color:var(--agua)}
 .seg label:has(input:checked){border-color:var(--agua);background:var(--agua-osc)}
 .row{margin-top:22px}
 .pet-h{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
 .ev{display:grid;gap:8px;border-top:1px solid var(--linea);padding:18px 0;justify-items:start}
 .ev:last-child{padding-bottom:0}.pet-h+.ev{margin-top:16px}
-.ev .when{font:700 23px/1.2 var(--titulo);color:var(--miel)}
+.ev .when{font:500 30px/1.05 var(--titulo);color:var(--miel)}
 .ev .when:first-letter{text-transform:uppercase}
 .tag.late{color:var(--mal);border-color:var(--mal)}
-.box .card{background:var(--noche-2)}
-@media(min-width:700px){.box .cards{grid-template-columns:repeat(3,minmax(0,1fr))}.box .cards .acts{grid-template-columns:1fr}}
+.pet-h h2,.pet-h h3{overflow-wrap:anywhere;min-width:0}
 .err{color:var(--mal);font-weight:600;margin-top:14px}
 body{padding-bottom:0}
 </style>
 </head>
 <body>
-<header class="top"><div class="wrap"><a class="logo" href="/" aria-label="VetBA, inicio"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="18" fill="#4FD8CB"/><g fill="#071522"><ellipse cx="22" cy="24" rx="5" ry="6.5"/><ellipse cx="42" cy="24" rx="5" ry="6.5"/><ellipse cx="13" cy="35" rx="4.3" ry="5.5"/><ellipse cx="51" cy="35" rx="4.3" ry="5.5"/><path d="M32 33c-8 0-14 9-14 14 0 4 3 6 7 6 3 0 4.5-1.5 7-1.5s4 1.5 7 1.5c4 0 7-2 7-6 0-5-6-14-14-14z"/></g></svg>VetBA</a><nav class="nav" aria-label="Principal"><a href="/#directorio">Buscar</a><a href="/veterinarias">Barrios</a><a href="/recordatorios">Vacunas</a><a href="/#planes">Para profesionales</a><a class="b urg" href="/?urgencia=1">Tengo una urgencia</a></nav><a class="b so-movil" href="/#directorio" style="margin-left:auto">Buscar</a></div></header>
+<header class="top"><div class="wrap"><a class="logo" href="/" aria-label="VetBA, inicio"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="32" fill="#FFC46B"/><g fill="#060A20"><ellipse cx="22.5" cy="22" rx="4.8" ry="6.3"/><ellipse cx="41.5" cy="22" rx="4.8" ry="6.3"/><ellipse cx="13.6" cy="33" rx="4.2" ry="5.4"/><ellipse cx="50.4" cy="33" rx="4.2" ry="5.4"/><path d="M32 31c-7.6 0-13.4 8.6-13.4 13.4 0 3.800 2.900 5.700 6.700 5.700 2.900 0 4.300-1.400 6.700-1.400s3.800 1.400 6.700 1.400c3.800 0 6.700-1.900 6.700-5.700C45.400 39.600 39.600 31 32 31z"/></g></svg>VetBA</a><nav class="nav" aria-label="Principal"><a href="/#directorio">Buscar</a><a href="/veterinarias">Barrios</a><a href="/recordatorios">Vacunas</a><a href="/#profesionales">Sumá tu veterinaria</a><a class="b urg" href="/?urgencia=1">Tengo una urgencia</a></nav><a class="b so-movil" href="/#directorio" style="margin-left:auto">Buscar</a></div></header>
 
 <main class="reco">
-<section class="cab"><div class="fondo"><picture><source media="(max-width:700px)" srcset="/media/vacunas-m.webp"><img src="/media/vacunas.webp" alt="" width="1600" height="1000" fetchpriority="high"></picture></div><div class="wrap">
+<section class="cab"><div class="fondo"><picture><source media="(max-width:899px)" srcset="/media/vacunas-m.webp"><img src="/media/vacunas.webp" alt="" width="1500" height="1000" fetchpriority="high"></picture></div><p class="ilus">Foto ilustrativa</p><div class="wrap">
   <h1>Recordatorio de vacunas para tu mascota</h1>
   <p class="lead">Cargá las últimas fechas y te armamos las próximas para agendar en Google Calendar o en el calendario de tu celular. Gratis y sin registrarte.</p>
 </div></section>

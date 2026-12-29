@@ -6,6 +6,7 @@ Directorio de veterinarias, urgencias 24 h, peluquerías, pet shops y laboratori
 
 - `index.html` + `data.json` + `assets/` + `media/`: el sitio principal. HTML/CSS/JS vanilla, **sin build**.
   - `assets/vetba.css`: diseño compartido por todas las páginas. `assets/portada.css` y `assets/app.js`: solo la portada.
+  - `assets/ciudad.js`: el dibujo de Buenos Aires de noche (portada, mapa por hora, barrios y fichas). `assets/fondo.js` lo usa en las cabeceras con `assets/puntos.json`, que genera `npm run build:seo`.
   - `assets/horario.js`: la única lógica de abierto/cerrado, la usan la portada, los barrios y las fichas. Tiene la lista `FERIADOS` de 2027: **hay que actualizarla cada año**. En feriado, un lugar que no es 24 h nunca figura como abierto.
   - `media/`: fotos y videos, con origen y licencia en `docs/MEDIA.md`.
 - `scripts/revisar-24h.mjs`: revisa que los "24 horas" sean veterinarias y no datos dudosos.
