@@ -7,7 +7,7 @@
 // Reglas:
 //  - Dedupe con la misma regla que validar-data (lib/datos.mjs#sonDuplicados).
 //    Si un candidato coincide con un registro existente, solo COMPLETA campos vacíos.
-//  - Se excluyen los lugares cerrados permanentemente (Google).
+//  - Se excluyen los lugares cerrados permanentemente (Google) y los de sources/bajas.json.
 //  - zona según lib/datos.mjs#ZONAS_PARTIDO; partido = el de la descarga.
 //  - fuente: ["google"], ["osm"] o ambos.
 //  - No se inventa nada: un campo que la fuente no trae queda vacío
@@ -16,13 +16,14 @@
 import { existsSync, readdirSync, writeFileSync, mkdirSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { leerJSON, escribirData, sonDuplicados, clasificar, parsearOpeningHours, parsearHorarioGoogle, normalizarTelefono, ZONAS_PARTIDO, norm, PARTIDOS } from '../lib/datos.mjs';
+import { leerJSON, escribirData, sonDuplicados, clasificar, parsearOpeningHours, parsearHorarioGoogle, normalizarTelefono, ZONAS_PARTIDO, norm, PARTIDOS, leerBajas, estaDeBaja } from '../lib/datos.mjs';
 
 const ROOT = process.env.VETBA_ROOT || path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const P = (...x) => path.join(ROOT, ...x);
 const CHECK = process.argv.includes('--check');
 const data = leerJSON(P('data.json'));
 const SRC = P('sources');
+const bajas = leerBajas(path.join(SRC, 'bajas.json'));
 const archivos = existsSync(SRC) ? readdirSync(SRC) : [];
 const primero = (v) => (v ? String(v).split(';')[0].trim() : null);
 const digitos = (v) => (v ? String(v).replace(/\D/g, '') : null);
@@ -84,6 +85,7 @@ for (const f of archivos.filter((f) => /^apify-.*\.json$/.test(f))) {
 let maxId = Math.max(...data.map((r) => r.id));
 const agregados = [], completados = [], dudosos = [];
 for (const c of candidatos) {
+  if (estaDeBaja(c, bajas)) { descartados.push(c.nombre + ': dado de baja (sources/bajas.json)'); continue; }
   if (typeof c.lat !== 'number') { descartados.push(c.nombre + ': sin coordenadas'); continue; }
   const t = normalizarTelefono(c.telefono); if (t.valido) { c.telefono_e164 = t.e164; if (t.movil) c.celular = t.e164; }
   let match = null;

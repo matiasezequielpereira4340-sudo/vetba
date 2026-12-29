@@ -1,5 +1,5 @@
 // VetBA — funciones compartidas para validar, unir y reportar datos (sin dependencias).
-import { readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 
 export const slugify = (s) => String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '')
   .replace(/&/g, ' y ').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
@@ -9,6 +9,10 @@ export const barrioDe = (r) => (r.barrio !== undefined ? r.barrio : r.localidad)
 export function leerJSON(p) { return JSON.parse(readFileSync(p, 'utf8')); }
 // Un registro por línea: diffs legibles y archivo liviano.
 export function escribirData(p, data) { writeFileSync(p, '[\n' + data.map((r) => JSON.stringify(r)).join(',\n') + '\n]\n'); }
+
+// Lugares que pidieron no figurar o que no atienden al público (sources/bajas.json). No vuelven a entrar aunque las fuentes los traigan.
+export function leerBajas(p) { return existsSync(p) ? leerJSON(p) : []; }
+export const estaDeBaja = (r, bajas) => bajas.some((b) => (b.placeId && b.placeId === r.placeId) || (b.osm_id && b.osm_id === r.osm_id) || slugify(b.nombre) === slugify(r.nombre));
 
 export function metros(a, b) {
   const R = 6371000, rad = Math.PI / 180;

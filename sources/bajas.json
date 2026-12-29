@@ -1,0 +1,7 @@
+[
+{"slug":"triton-vet-srl","nombre":"Triton Vet SRL","placeId":"ChIJOT9xEbU0o5URvyV42u8GzXw","redirige_a":"/veterinarias/villa-maipu","fecha":"2026-12-28","motivo":"Pidieron la baja: no son veterinaria ni venden al público"},
+{"slug":"chinfield-s-a","nombre":"Chinfield s.a.","placeId":"ChIJjzDhFrCwvJUR-Eokeqm1_1M","redirige_a":"/veterinarias/munro","fecha":"2026-12-28","motivo":"Laboratorio que fabrica; no atiende a dueños de mascotas"},
+{"slug":"happy-pet-accesorios-venta-mayorista-de-productos-para","slugs_anteriores":["happy-pet-accesorios-venta-mayorista-de-productos-para-mascotas"],"nombre":"Happy Pet Accesorios - Venta Mayorista de Productos para mascotas","placeId":"ChIJCQmHQmC2vJURU2GNwKSixuQ","redirige_a":"/veterinarias/chacarita","fecha":"2026-12-28","motivo":"Solo venta mayorista, sin local al público"},
+{"slug":"distribuidora-carapachay","nombre":"Distribuidora Carapachay","osm_id":"node/11890185935","redirige_a":"/veterinarias/villa-adelina-vicente-lopez","fecha":"2026-12-28","motivo":"Venta al por mayor, sin dirección ni teléfono"},
+{"slug":"laboratorio-dr-rapela","slugs_anteriores":["laboratorio-dr-rapela-67"],"nombre":"Laboratorio Dr. Rapela","placeId":"ChIJ7Z6ADojJvJURQJbepkpgLp0","redirige_a":"/veterinarias/flores","fecha":"2026-12-28","motivo":"Laboratorio de análisis para personas; el veterinario es laboratorio-rapela-analisis-vet"}
+]
