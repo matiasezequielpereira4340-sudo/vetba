@@ -17,10 +17,10 @@ body{margin:0;font:400 17px/1.55 var(--cuerpo);color:var(--texto);background:var
 img,video{max-width:100%;display:block}
 a{color:var(--luz);text-underline-offset:4px;text-decoration-thickness:1px}
 button,input,select{font:inherit;color:inherit}
-h1,h2,h3{font-family:var(--titulo);font-weight:500;letter-spacing:-.012em;line-height:.98;margin:0;text-wrap:balance}
+h1,h2,h3{font-family:var(--titulo);font-weight:500;letter-spacing:-.012em;line-height:1.1;margin:0;text-wrap:balance}
 h1{font-size:clamp(46px,12.6vw,104px)}
 h2{font-size:clamp(42px,10.5vw,78px)}
-h3{font-size:27px;line-height:1.08;letter-spacing:0}
+h3{font-size:27px;line-height:1.12;letter-spacing:0}
 p{margin:0;text-wrap:pretty}
 [hidden]{display:none!important}
 :focus-visible{outline:2px solid var(--luz);outline-offset:3px;border-radius:3px}
@@ -121,7 +121,7 @@ p{margin:0;text-wrap:pretty}
 }
 .cab .ilus{position:absolute;right:20px;top:14px;z-index:3;font-size:14px;color:#E3E8FA;text-shadow:0 1px 6px #000}
 .cab h1{font-size:clamp(44px,11.4vw,88px);margin:14px 0 16px;overflow-wrap:anywhere}
-.cab h1.largo{font-size:clamp(34px,8.4vw,58px);line-height:1.02}
+.cab h1.largo{font-size:clamp(34px,8.4vw,58px)}
 .cab .lead{margin-bottom:22px}
 .cab .acts{max-width:560px;margin-top:22px}
 .bc{font-size:15.5px;color:var(--suave)}

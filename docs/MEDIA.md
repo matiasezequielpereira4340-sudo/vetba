@@ -7,7 +7,7 @@ Ninguna foto es de un local del directorio. En las cabeceras con foto dice "Foto
 
 | Archivo | Qué es | Autor | Licencia | Cambios | Origen |
 |---|---|---|---|---|---|
-| perro | Perro de la portada | Samantha Scholl | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) | recortada y con luz de noche | https://commons.wikimedia.org/wiki/File:Happy_dog_at_Anjuna_Beach_(Unsplash).jpg |
+| perro | Perro de la portada | Aaron Barnaby | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) | recortada, espejada y coloreada con luz de noche | https://commons.wikimedia.org/wiki/File:Monochrome_vegas_dog_(Unsplash).jpg |
 | gato | Gato de la portada | Evan Qu | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) | recortada | https://commons.wikimedia.org/wiki/File:Cat_in_a_sunny_patch_(Unsplash).jpg |
 | urgencia | Perro acostado | Mike Burke | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) | recortada | https://commons.wikimedia.org/wiki/File:Bel_Air,_Maryland_dog_(Unsplash).jpg |
 | peluqueria | Perro de pelo largo | Mpho Mojapelo | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) | recortada | https://commons.wikimedia.org/wiki/File:Walkhaven_Dog_Park,_Johannesburg,_South_Africa_(Unsplash).jpg |
