@@ -111,7 +111,7 @@ p{margin:0;text-wrap:pretty}
 .cab .fondo img{width:100%;height:100%;object-fit:cover;object-position:50% 35%}
 .cab .ciudad-fondo:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,var(--noche) 0%,rgba(6,10,32,.86) 34%,rgba(6,10,32,0) 74%)}
 .cab .fondo:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,var(--noche) 0%,rgba(6,10,32,.92) 38%,rgba(6,10,32,.12) 78%,rgba(6,10,32,.45) 100%)}
-@media(max-width:899px){.cab .fondo{inset:0 0 auto;height:min(54svh,430px)}.cab .fondo~.wrap{padding-top:min(40svh,320px)}}
+@media(max-width:899px){.cab .fondo{inset:0 0 auto;height:min(44svh,350px)}.cab .fondo~.wrap{padding-block:min(25svh,200px) 22px}}
 @media(min-width:900px){
   .cab .wrap{padding-block:150px 64px;min-height:560px;display:grid;align-content:end}
   .cab .wrap>*{max-width:760px}
@@ -214,6 +214,7 @@ p{margin:0;text-wrap:pretty}
 /* barrio */
 .bts{display:flex;flex-wrap:wrap;gap:10px}
 @media(max-width:559px){.bts .b{flex:1 1 100%}}
+@media(max-width:899px){.bts .urg{display:none}}
 .g24{background:var(--panel);border-radius:var(--r);padding:26px 22px 10px}
 .pagina .g24 h2{margin:0 0 12px;font-size:clamp(30px,6.4vw,44px)}
 .pagina .g24 h2+.lead{margin:0 0 10px;max-width:64ch}

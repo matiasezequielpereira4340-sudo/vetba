@@ -23,6 +23,7 @@
       msg.innerHTML = '';
       msg.append('Ordenadas desde ' + donde + ', en línea recta. ');
       var b = document.createElement('button'); b.type = 'button'; b.className = 'lnk'; b.textContent = saltos ? 'Volver a ver por zona' : 'Volver al orden inicial'; b.onclick = volver; msg.append(b);
+      msg.scrollIntoView({ block: 'start' });
     }
     function volver() {
       tarjetas.slice().reverse().forEach(function (t) { t.el.querySelector('.dist').hidden = true; t.marca.insertBefore(t.el, t.sigue); });
@@ -37,6 +38,10 @@
         function () { msg.textContent = 'No pudimos obtener tu ubicación. Elegí tu barrio de la lista.'; }, { timeout: 10000, maximumAge: 300000 });
     });
   }
+
+  /* ---------- barrio: el botón fijo se va cuando la guardia ya está a la vista ---------- */
+  var g = $('#guardia'), fab = $('.urg-fab');
+  if (g && fab) new IntersectionObserver(function (en) { fab.classList.toggle('oculto', en[0].isIntersecting); }, { rootMargin: '0px 0px -180px' }).observe(g);
 
   /* ---------- barrio: abiertas ahora, domingos, 24 h ---------- */
   var f = $('#filtros');

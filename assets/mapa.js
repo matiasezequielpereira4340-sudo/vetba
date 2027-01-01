@@ -15,6 +15,7 @@
       }
       if (!P) { var p = [+m.dataset.lat, +m.dataset.lng]; o.setView(p, 16); luz(p); return; }
       o.fitBounds(P.map(function (x) { return [x[0], x[1]]; }), { padding: [34, 34], maxZoom: 14 });
+      if (tactil) o.on('click zoomend', function () { o.dragging.enable(); }); // con el dedo, el mapa se mueve recién cuando lo tocás: así no traba la página
       P.forEach(function (x) {
         var d = document.createElement('div'), b = document.createElement('b'), a = document.createElement('a');
         b.textContent = x[2]; a.href = '/ficha/' + x[4]; a.textContent = 'Ver teléfono y cómo llegar';

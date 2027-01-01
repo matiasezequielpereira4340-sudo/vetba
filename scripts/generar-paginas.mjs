@@ -144,7 +144,7 @@ const cuerpo = (cab, resto, f) => cabecera(cab, f) + '<div class="wrap pagina">'
 const h1 = (t) => '<h1' + (t.length > 34 ? ' class="largo"' : '') + '>' + esc(t) + '</h1>';
 const medio = (rs) => { const g = rs.filter((r) => typeof r.lat === 'number'), lat = g.reduce((a, r) => a + r.lat, 0) / g.length, lng = g.reduce((a, r) => a + r.lng, 0) / g.length; return ciudadDe(lat, lng, Math.min(16, Math.max(4, 2.6 * Math.max(...g.map((r) => km({ lat, lng }, r)))))); };
 
-function page({ title, desc, canonical, body, jsonld = [], noindex = false }) {
+function page({ title, desc, canonical, body, jsonld = [], noindex = false, fab = ['/?urgencia=1', 'Tengo una urgencia'] }) {
   return `<!DOCTYPE html>
 <html lang="es-AR" data-estatica="1">
 <head>
@@ -177,13 +177,12 @@ ${jsonld.map((o) => '<script type="application/ld+json">' + JSON.stringify(o).re
 <main>
 ${body}
 </main>
-<a class="b urg urg-fab" href="/?urgencia=1">Tengo una urgencia</a>
-<footer><div class="wrap">
+${fab ? '<a class="b urg urg-fab" href="' + fab[0] + '">' + fab[1] + '</a>\n' : ''}<footer><div class="wrap">
 <p><a href="/">VetBA</a> · <a href="/veterinarias">Veterinarias por barrio</a> · <a href="/urgencias-24-horas">Urgencias 24 horas</a> · <a href="/recordatorios">Recordatorio de vacunas</a> · <a href="/terminos">Términos</a> · <a href="/privacidad">Privacidad</a></p>
 <div class="f-bottom"><p>Calificaciones y reseñas: Google. Los datos pueden cambiar, llamá antes de ir.${USA_OSM ? ' Parte de los datos de establecimientos: © <a href="https://www.openstreetmap.org/copyright">colaboradores de OpenStreetMap</a> (licencia ODbL).' : ''}</p><p>Las fotos son ilustrativas y no muestran los locales. <a href="/#creditos">Créditos</a></p></div>
 </div></footer>
 <script src="/assets/horario.js"></script>
-${body.includes("ciudad-fondo") ? '<script defer src="/assets/ciudad.js"></script>\n<script defer src="/assets/fondo.js"></script>\n' : ''}${/id="mapa(Ficha|Guardias)"/.test(body) ? '<script defer src="/assets/mapa.js"></script>\n' : ''}${/id="(cerca|filtros)"/.test(body) ? '<script defer src="/assets/listas.js"></script>\n' : ''}<script defer src="/assets/contador.js"></script>
+${body.includes("ciudad-fondo") ? '<script defer src="/assets/ciudad.js"></script>\n<script defer src="/assets/fondo.js"></script>\n' : ''}${/id="mapa(Ficha|Guardias)"/.test(body) ? '<script defer src="/assets/mapa.js"></script>\n' : ''}${/id="(cerca|filtros|guardia)"/.test(body) ? '<script defer src="/assets/listas.js"></script>\n' : ''}<script defer src="/assets/contador.js"></script>
 <script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>
@@ -276,7 +275,7 @@ const ficha = (r) => '<a href="/ficha/' + esc(r.slug) + '">' + esc(r.nombre) + '
 const corta = (t, resto) => { const c = t + resto + ' | VetBA'; return c.length <= 68 ? c : (t + resto).length <= 68 ? t + resto : t + ' | VetBA'; };
 // Fila de guardia: distancia, quién es y los dos botones.
 function filaGuardia(r, d, origen) {
-  return '<div class="fg"><div class="fg-d">' + (d == null ? 'En el barrio' : 'A ' + kmTxt(d).replace(/^a /, '')) + '</div><div class="fg-q"><h3>' + ficha(r) + '</h3><div class="meta">' + esc([r.direccion, lugarDe(r)].filter(Boolean).join(', ')) + '</div><div class="note">' + fuente24(r) + (r.nota_urgencia ? ' ' + esc(r.nota_urgencia) : '') + '</div></div>' + actions(r, origen) + '</div>';
+  return '<div class="fg"><div class="fg-d">' + (d == null ? 'En el barrio' : 'A ' + kmTxt(d).replace(/^a /, '')) + '</div><div class="fg-q"><h3>' + ficha(r) + '</h3><div class="meta">' + esc([r.direccion, lugarDe(r)].filter(Boolean).join(', ')) + '</div><div class="note">' + fuente24(r) + (r.nota_urgencia ? ' ' + esc(r.nota_urgencia) : '') + '</div></div>' + actions(r, origen).replace('>Llamar<', '>Llamar al ' + esc(telCorto(r.telefono)) + '<') + '</div>';
 }
 // Responde "veterinaria 24 horas en <barrio>": las del barrio y, si faltan, las más cercanas.
 function bloqueGuardia(lugar, rs, c, origen) {
@@ -335,11 +334,12 @@ for (const [b, rs] of porBarrio) {
   const itemList = { '@context': 'https://schema.org', '@type': 'ItemList', name: tit, numberOfItems: rs.length, itemListElement: [...vets, ...otros].map((r, i) => ({ '@type': 'ListItem', position: i + 1, url: fichaUrl(r), name: r.nombre })) };
   const otras = n < 5 ? cercanas(c, VETS.filter((r) => !vets.includes(r) && !es24(r)), n ? 4 : 6) : [];
   const cards = (l) => '<div class="cards">' + l.map((r) => card(r, 'barrio', { horario: true })).join('') + '</div>';
+  const verGuardia = n24 ? 'Ver guardia 24 h' : 'Guardia 24 h más cercana';
   const body = cuerpo(bc.html +
     h1(tit) +
     '<p class="lead">' + (n ? cuenta(rs).replace(/^./, (x) => x.toUpperCase()) + ' en ' + esc(b) + ' (' + esc(partidoB && partidoB !== b ? partidoB + ', ' + ZONA[zona] : ZONA[zona]) + ').' : 'No tenemos veterinarias cargadas en ' + esc(b) + ' (' + esc(ZONA[zona]) + '): hay ' + cuenta(otros) + '. Más abajo están las veterinarias más cercanas.') +
       (nh && nh < n ? ' ' + (nh === 1 ? 'Una publica' : nh + ' publican') + ' su horario.' : '') + ' Llamá antes de ir.</p>' +
-    '<p class="bts"><a class="b urg big" href="#guardia">' + (n24 ? 'Ver guardia 24 h' : 'Guardia 24 h más cercana') + '</a>' + (n ? '<a class="b big" href="#veterinarias">' + (n === 1 ? 'Ver la veterinaria' : 'Ver las ' + n + ' veterinarias') + '</a>' : '') + '</p>',
+    '<p class="bts"><a class="b urg big" href="#guardia">' + verGuardia + '</a>' + (n ? '<a class="b big" href="#veterinarias">' + (n === 1 ? 'Ver la veterinaria' : 'Ver las ' + n + ' veterinarias') + '</a>' : '') + '</p>',
     bloqueGuardia(b, rs, c, 'barrio') +
     (n ? '<h2 id="veterinarias">' + (n === 1 ? 'La veterinaria de ' : 'Las ' + n + ' veterinarias de ') + esc(b) + '</h2>' + (n > 4 && nh > 1 ? '<div class="filtros" id="filtros" hidden></div>' : '') + cards(vets) +
       '<h2>Para elegir en ' + esc(b) + '</h2>' + datosBarrio(b, vets) : '') +
@@ -347,7 +347,7 @@ for (const [b, rs] of porBarrio) {
     (otros.length ? '<h2>' + (n ? 'Peluquerías, pet shops y laboratorios en ' : 'Peluquerías y pet shops en ') + esc(b) + '</h2>' + cards(otros) : '') +
     '<h2>Barrios cercanos</h2><div class="links">' + vecinos(b).map((x) => { const k = porBarrio.get(x).filter((r) => r.tipo === 'veterinaria').length; return '<a href="/veterinarias/' + slugify(x) + '">Veterinarias en ' + esc(x) + (k ? '<small>' + k + '</small>' : '') + '</a>'; }).join('') + '</div>' +
     '<div class="box"><b>¿Tenés una veterinaria en ' + esc(b) + '?</b> <a href="' + esc(waLink(WHATSAPP_CONTACTO, 'Hola VetBA, tengo un negocio en ' + b + ' y quiero sumarlo o reclamar mi ficha.')) + '" target="_blank" rel="noopener">Sumala o reclamá tu ficha gratis</a>.</div>', medio(rs));
-  write('veterinarias/' + s + '/index.html', page({ title, desc, canonical: url, body, jsonld: [bc.ld, itemList] }));
+  write('veterinarias/' + s + '/index.html', page({ fab: ['#guardia', verGuardia], title, desc, canonical: url, body, jsonld: [bc.ld, itemList] }));
   urls.push({ loc: url, pr: '0.8' });
 }
 
@@ -427,7 +427,7 @@ for (const [z, rs] of Object.entries(zonas24)) {
     antesDeSalir + '<h2>La guardia más cercana a cada barrio</h2><p class="lead">Distancias en línea recta desde el centro de los lugares que tenemos cargados en cada barrio.</p><ul class="desde">' + desde + '</ul>' +
     parciales(deZona) + domingos(deZona) + '<h2>En el mapa</h2>' + mapaG(rs) + comoArmamos(rs) +
     (otras.length ? '<h2>Guardias en otras zonas</h2><div class="links">' + otras.map((x) => '<a href="/urgencias-24-horas/' + ZONA_SLUG(x) + '">' + esc(ZONA[x]) + '<small>' + zonas24[x].length + '</small></a>').join('') + '</div>' : ''), 'urgencia');
-  write('urgencias-24-horas/' + s + '/index.html', page({ title, desc: k + ' veterinarias de guardia las 24 horas en ' + nom + ' (' + lista(barrios.slice(0, 5)) + (barrios.length > 5 ? ' y más' : '') + '): teléfono, dirección y cómo llegar.', canonical: url, body, jsonld: [bc.ld, itemList] }));
+  write('urgencias-24-horas/' + s + '/index.html', page({ fab: null, title, desc: k + ' veterinarias de guardia las 24 horas en ' + nom + ' (' + lista(barrios.slice(0, 5)) + (barrios.length > 5 ? ' y más' : '') + '): teléfono, dirección y cómo llegar.', canonical: url, body, jsonld: [bc.ld, itemList] }));
   urls.push({ loc: url, pr: '0.9' });
 }
 {
@@ -440,7 +440,7 @@ for (const [z, rs] of Object.entries(zonas24)) {
     buscador + '<nav class="links saltos" aria-label="Zonas">' + Object.entries(zonas24).map(([z, rs]) => '<a href="#' + ZONA_SLUG(z) + '">' + esc(ZONA[z]) + '<small>' + rs.length + '</small></a>').join('') + '</nav><div id="zonas">' +
     Object.entries(zonas24).map(([z, rs]) => '<section id="' + ZONA_SLUG(z) + '"><h2>Guardias en ' + esc(ZONA[z]) + '</h2><div class="cards">' + rs.map(guardia).join('') + '</div><p class="mas"><a href="/urgencias-24-horas/' + ZONA_SLUG(z) + '">La guardia más cercana a cada barrio de ' + esc(ZONA[z]) + '</a></p></section>').join('') + '</div>' +
     antesDeSalir + parciales(data) + domingos(data) + '<h2>En el mapa</h2>' + mapaG(todas) + comoArmamos(GUARDIAS), 'urgencia');
-  write('urgencias-24-horas/index.html', page({ title, desc: k + ' veterinarias de guardia las 24 horas en Capital, zona norte, sur y oeste, con teléfono, dirección y cómo llegar. Revisadas el ' + fecha(REVISADO) + '.', canonical: url, body, jsonld: [bc.ld, itemList] }));
+  write('urgencias-24-horas/index.html', page({ fab: null, title, desc: k + ' veterinarias de guardia las 24 horas en Capital, zona norte, sur y oeste, con teléfono, dirección y cómo llegar. Revisadas el ' + fecha(REVISADO) + '.', canonical: url, body, jsonld: [bc.ld, itemList] }));
 }
 
 /* ---------------- fichas ---------------- */
