@@ -22,7 +22,7 @@
       orden.hidden = false; zonas.hidden = true; if (saltos) saltos.hidden = true;
       msg.innerHTML = '';
       msg.append('Ordenadas desde ' + donde + ', en línea recta. ');
-      var b = document.createElement('button'); b.type = 'button'; b.className = 'lnk'; b.textContent = saltos ? 'Volver a ver por zona' : 'Volver al orden inicial'; b.onclick = volver; msg.append(b);
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'lnk'; b.textContent = 'Volver a ver por zona'; b.onclick = volver; msg.append(b);
       msg.scrollIntoView({ block: 'start' });
     }
     function volver() {
@@ -30,13 +30,21 @@
       orden.hidden = true; zonas.hidden = false; if (saltos) saltos.hidden = false; desde.value = '';
       msg.textContent = 'Las ordenamos de la más cercana a la más lejana.'; desde.focus();
     }
-    desde.addEventListener('change', function () { if (!desde.value) return orden.hidden ? null : volver(); var p = desde.value.split(','); ordenar(+p[0], +p[1], desde.options[desde.selectedIndex].text); });
+    // En la página de una zona faltan guardias de zonas vecinas que pueden quedar más cerca: se ordena en la lista completa.
+    var irAOrdenar = function (q) { desde.value = ''; location.href = '/urgencias-24-horas?' + q; };
+    desde.addEventListener('change', function () { if (!saltos) { if (desde.value) irAOrdenar('desde=' + encodeURIComponent(desde.options[desde.selectedIndex].text)); return; } if (!desde.value) return orden.hidden ? null : volver(); var p = desde.value.split(','); ordenar(+p[0], +p[1], desde.options[desde.selectedIndex].text); });
     if (!('geolocation' in navigator)) ubicar.hidden = true;
     ubicar.addEventListener('click', function () {
+      if (!saltos) return irAOrdenar('ubicar=1');
       msg.textContent = 'Buscando tu ubicación…';
       navigator.geolocation.getCurrentPosition(function (p) { desde.value = ''; ordenar(p.coords.latitude, p.coords.longitude, 'tu ubicación'); },
         function () { msg.textContent = 'No pudimos obtener tu ubicación. Elegí tu barrio de la lista.'; }, { timeout: 10000, maximumAge: 300000 });
     });
+    if (saltos) {
+      var q = new URLSearchParams(location.search), pedido = q.get('desde');
+      if (pedido) { var op = todos('option', desde).filter(function (x) { return x.value && x.text === pedido; })[0]; if (op) { desde.value = op.value; desde.dispatchEvent(new Event('change')); } }
+      else if (q.get('ubicar')) ubicar.click();
+    }
   }
 
   /* ---------- barrio: el botón fijo se va cuando la guardia ya está a la vista ---------- */
