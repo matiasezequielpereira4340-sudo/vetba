@@ -59,7 +59,9 @@ npm run build:seo
 - Abierto siempre: `{"24h": true}` (no hace falta cargar los días).
 - Si un registro no tiene `horarios`, el sitio muestra **"Horario sin confirmar"** y nunca figura como abierto.
 - `horarios_dudosos`: horario sacado de circulación porque no cierra (por ejemplo, una peluquería que Google da como 24 h). No se muestra ni cuenta como abierto. Cuando se confirma, se pasa a `horarios`.
-- `h24_fuente: "web"` y `h24_detalle`: el "24 horas" está confirmado en la web del propio lugar. Sin este campo, el sitio aclara que figura así en Google.
+- `h24_fuente`: de dónde sale el "24 horas". `"web"` (lo dice su propia web), `"instagram"` (lo dice su propio Instagram) o `"google"` (solo figura así en Google, y el sitio lo aclara). Lo acompañan `h24_sitio` (dónde se leyó) y `h24_visto` (fecha). No se cargan a mano: salen de `sources/guardias-24h.json`, que es la revisión una por una. Para repetirla, se edita ese archivo y se corre `node scripts/revisar-24h.mjs && node scripts/slugs.mjs`.
+- `guardia_parcial: true`: atiende de noche algunos días. No cuenta como 24 horas y aparece aparte en la página de urgencias. `horarios_visto` es la fecha en que se leyó ese horario en Google.
+- `nota_urgencia`: aclaración que se muestra junto al dato de guardia (por ejemplo, dos direcciones distintas).
 - `a_domicilio: true`: atiende en la casa del cliente, no se ofrece "Cómo llegar".
 
 ## Campos opcionales nuevos (completar a medida que los establecimientos los informen)
@@ -99,7 +101,7 @@ Todos son opcionales. Los filtros y bloques asociados **solo aparecen si al meno
 |---|---|---|
 | `telefono_e164` | `validar-data.mjs` | `+541147771234` / `+5491123456789`. Si falta y la data está validada, el teléfono es inválido y **no** se muestra "Llamar". |
 | `celular` | `validar-data.mjs`, `contactos-web.mjs` | Móvil explícito (+54 9 o 15). **No es WhatsApp**: nunca se muestra como botón verde. |
-| `telefonos_alternativos` | fusión de duplicados | Teléfonos del registro fusionado, para no perderlos. |
+| `telefonos_alternativos` | fusión de duplicados, `revisar-24h.mjs` | Otros teléfonos del lugar. En las guardias se muestran debajo de los botones. |
 | `whatsapp` | OSM `contact:whatsapp`, link `wa.me`/`api.whatsapp.com` en su web, o el dueño | WhatsApp **confirmado**. |
 | `email`, `web`, `instagram`, `facebook` | OSM, Google (web), `contactos-web.mjs` | Instagram/Facebook solo si figuran en su propia web u OSM. |
 | `partido` | Nominatim (`validar-data.mjs --red`) o la descarga por partido | Solo GBA. Genera `/veterinarias/partido/<partido>`. |

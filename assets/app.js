@@ -52,13 +52,15 @@ const label = (s) => PAGOS[s] || cap(s);
 const barrioDe = (r) => r.barrio !== undefined ? r.barrio : r.localidad;
 const esPago = (r) => r.plan === 'pro' || r.plan === 'premium';
 const es24 = (r) => r.tipo === 'veterinaria' && !!(r.horarios && r.horarios['24h']);
+const loDiceElla = (r) => r.h24_fuente === 'web' || r.h24_fuente === 'instagram';
 const serviciosDe = (r) => (r.servicios || []).filter((s) => s !== '24hs' || es24(r));
 const estado = (r, now) => VB.estado(r.horarios, now);
 const badge = (r) => { const e = estado(r); return '<span class="st ' + e.k + '">' + esc(e.txt) + '</span>'; };
 const donde = (r) => { const b = barrioDe(r); return [r.direccion, b, r.partido && r.partido !== b ? r.partido : ''].filter(Boolean).map(esc).join(', '); };
 function fuenteHorario(r) {
   if (!r.horarios) return 'No tenemos el horario confirmado. Llamá antes de ir.';
-  if (es24(r)) return r.h24_fuente === 'web' ? 'Su propia web dice que atienden las 24 horas.' : 'Figura 24 h en Google (noviembre de 2026).';
+  if (es24(r)) return (r.h24_fuente === 'web' ? 'Su propia web dice que atiende las 24 horas.' : r.h24_fuente === 'instagram' ? 'Su Instagram dice que atiende las 24 horas.' : 'Figura 24 horas en Google. No encontramos que lo diga en una web propia.') + (r.nota_urgencia ? ' ' + esc(r.nota_urgencia) : '');
+  if (r.horarios_visto) return 'Horario que muestra Google, visto el ' + r.horarios_visto.split('-').map(Number).reverse().join('/') + '. En feriados puede cambiar.';
   return 'Horario publicado en Google u OpenStreetMap (noviembre de 2026). En feriados puede cambiar.';
 }
 
@@ -165,7 +167,7 @@ function listaUrgencia(solo24) {
   const now = VB.ahora();
   const l = abiertas(now).filter((r) => !solo24 || es24(r)).map((r) => ({ r: r, d: USER ? km(USER, r) : null, e: estado(r, now) }));
   const sinTel = (x) => x.r.telefono_e164 || x.r.whatsapp ? 0 : 1;
-  return l.sort((a, b) => sinTel(a) - sinTel(b) || (USER ? a.d - b.d : ((b.r.h24_fuente === 'web') - (a.r.h24_fuente === 'web')) || (es24(b.r) - es24(a.r)) || score(b.r) - score(a.r)));
+  return l.sort((a, b) => sinTel(a) - sinTel(b) || (USER ? a.d - b.d : (loDiceElla(b.r) - loDiceElla(a.r)) || (es24(b.r) - es24(a.r)) || score(b.r) - score(a.r)));
 }
 function urgCard(x, origen) {
   const r = x.r;

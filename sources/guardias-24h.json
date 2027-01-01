@@ -1,0 +1,42 @@
+{
+  "visto": "2027-01-01",
+  "como": "Cada veterinaria que figuraba 24 horas se buscó en su propia web o su Instagram y en Google. No se llamó a ninguna.",
+  "lugares": [
+    { "id": 1, "fuente": "web", "sitio": "leocan.com.ar/sucursales", "cambios": { "nombre": "Leocan Palermo", "telefono": "011 2143-5757", "telefonos_alternativos": ["011 2098-8987"] } },
+    { "id": 10, "fuente": "google" },
+    { "id": 22, "fuente": "web", "sitio": "cvpaunero.com", "cambios": { "nombre": "Centro Veterinario Paunero" } },
+    { "id": 28, "fuente": "web", "sitio": "clinicaveterinariadelsur.com.ar", "cambios": { "nombre": "Clínica Veterinaria del Sur" } },
+    { "id": 29, "fuente": "web", "sitio": "linaresveterinaria.com", "cambios": { "telefonos_alternativos": ["011 4634-1505"] } },
+    { "id": 34, "fuente": "web", "sitio": "boedovet.com", "cambios": { "nombre": "Centro Médico Veterinario Buenos Aires", "telefonos_alternativos": ["011 4700-4359"] } },
+    { "id": 35, "fuente": "web", "sitio": "wellvet.com.ar" },
+    { "id": 38, "fuente": "web", "sitio": "siv.com.ar" },
+    { "id": 39, "fuente": "google", "cambios": { "nombre": "Centro Asistencial Veterinario San Marcos", "web": "https://www.cavsanmarcos.com/" } },
+    { "id": 40, "fuente": "web", "sitio": "agendapro.com/site/ar/cmvetcentenario", "cambios": { "nombre": "CMVet Centenario" } },
+    { "id": 42, "fuente": "web", "sitio": "cvo.com.ar", "cambios": { "nombre": "CVO Centro Veterinario Olivos", "telefonos_alternativos": ["011 4791-5593"] } },
+    { "id": 68, "fuente": "web", "sitio": "centrovetavellaneda.com.ar", "cambios": { "nombre": "Centro Veterinario Avellaneda", "telefonos_alternativos": ["011 6270-8276"] } },
+    { "id": 73, "fuente": "instagram", "sitio": "instagram.com/hospitalveterinario.lanus", "cambios": { "nombre": "Hospital Veterinario Lanús" } },
+    { "id": 80, "fuente": "web", "sitio": "hvcolon.com.ar", "cambios": { "nombre": "Hospital Veterinario Colón Quilmes" } },
+    { "id": 85, "fuente": "web", "sitio": "veterinariadanke.com", "cambios": { "nombre": "Clínica Veterinaria Danke" } },
+    { "id": 92, "fuente": "web", "sitio": "invet.ar", "cambios": { "nota_urgencia": "Su web da la dirección Azcuénaga 599 y Google da Azcuénaga 702. Preguntá la altura cuando llames.", "telefonos_alternativos": ["011 6008-4781"] } },
+    { "id": 96, "fuente": "web", "sitio": "fixvet.com.ar" },
+    { "id": 98, "fuente": "web", "sitio": "centralveterinaria.com.ar" },
+    { "id": 105, "fuente": "google", "cambios": { "nombre": "Veterinaria 24 hs Berazategui" } },
+    { "id": 106, "fuente": "web", "sitio": "invet.ar", "cambios": { "nombre": "Invet San Miguel (ex Evet 24hs)" } },
+    { "id": 312, "fuente": "web", "sitio": "veteamerica.com.ar", "cambios": { "nombre": "Veterinaria América", "direccion": "Cornelio Saavedra 2030", "web": "https://veteamerica.com.ar/", "telefonos_alternativos": ["011 4754-5942"] } },
+    { "id": 361, "fuente": "instagram", "sitio": "instagram.com/vetpro_centroveterinario" },
+    { "id": 452, "fuente": "google", "cambios": { "nombre": "Clínica Veterinaria San Martín" } },
+    { "id": 469, "fuente": "web", "sitio": "hvhospitalveterinario.com", "visto": "2026-12-28" },
+    { "id": 718, "fuente": "google" },
+    { "id": 721, "fuente": "web", "sitio": "hospi-vet.com", "visto": "2026-12-28" }
+  ],
+  "ya_no_24h": [
+    { "id": 78, "cambios": { "nombre": "Hospital Veterinario Quilmes" }, "horarios": { "lun": ["00:00-24:00"], "mar": ["00:00-24:00"], "mie": ["00:00-24:00"], "jue": ["00:00-24:00"], "sab": ["00:30-20:00"], "dom": ["10:00-23:30"] } },
+    { "id": 89, "cambios": { "nombre": "ADAP24 Clínica Veterinaria Morón" }, "horarios": { "lun": ["08:00-24:00"], "mar": ["00:00-24:00"], "mie": ["08:00-24:00"], "jue": ["08:00-16:00"], "sab": ["08:00-24:00"], "dom": ["09:00-24:00"] } }
+  ],
+  "nuevas": [
+    { "id": 753, "nombre": "Leocan Belgrano 2", "tipo": "veterinaria", "direccion": "La Pampa 2755", "localidad": "Belgrano", "zona": "CABA", "lat": -34.5666096, "lng": -58.4576698, "telefono": "011 4786-4910", "telefonos_alternativos": ["011 4787-0701"], "rating": 4.2, "reseñas": 1870, "placeId": "ChIJcwMoaUm1vJUR99Gu_yHUlqU", "servicios": ["24hs"], "barrio": "Belgrano", "web": "https://leocan.com.ar/", "fuente": ["google"], "sitio": "leocan.com.ar/sucursales" },
+    { "id": 754, "nombre": "Invet Victoria", "tipo": "veterinaria", "direccion": "Av. del Libertador 2458", "localidad": "Victoria", "zona": "GBA Norte", "partido": "San Fernando", "lat": -34.4469881, "lng": -58.5426715, "telefono": "011 4036-6469", "rating": 5, "reseñas": 83, "placeId": "ChIJuxt0YsevvJURik3g_XYx-kY", "servicios": ["24hs"], "barrio": "Victoria", "web": "https://invet.ar/", "fuente": ["google"], "sitio": "invet.ar" },
+    { "id": 755, "nombre": "Hospital Veterinario Colón Temperley", "tipo": "veterinaria", "direccion": "Av. Hipólito Yrigoyen 10287", "localidad": "Temperley", "zona": "GBA Sur", "partido": "Lomas de Zamora", "lat": -34.7765349, "lng": -58.405799, "telefono": "011 6079-1244", "rating": 3.6, "reseñas": 2253, "placeId": "ChIJRwFl0-TSvJURZ01c2NJf9bI", "servicios": ["24hs"], "barrio": "Temperley", "web": "https://hvcolon.com.ar/", "fuente": ["google"], "sitio": "hvcolon.com.ar" },
+    { "id": 756, "nombre": "Hospital Veterinario Colón Adrogué", "tipo": "veterinaria", "direccion": "Av. Hipólito Yrigoyen 13964", "localidad": "Adrogué", "zona": "GBA Sur", "partido": "Almirante Brown", "lat": -34.8166749, "lng": -58.3957317, "telefono": "011 4294-4848", "rating": 3, "reseñas": 802, "placeId": "ChIJM6TmvmDTvJURZbHuihaVSic", "servicios": ["24hs"], "barrio": "Adrogué", "web": "https://hvcolon.com.ar/", "fuente": ["google"], "sitio": "hvcolon.com.ar" }
+  ]
+}
